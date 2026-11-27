@@ -1927,25 +1927,53 @@
       return rows;
     }
 
-    function openEventAction(evKey) {
+    function openEventProtocol(evKey) {
       if (evKey === 'swim') {
         switchTab('schede');
         setWorkoutLevel(6);
-        showToast('Aperto Modulo Piscina 25m');
+        showToast('Aperto Protocollo Vasca 25m');
       } else if (evKey === 'pullups') {
         switchTab('schede');
         setWorkoutLevel(5);
         showToast('Aperto Protocollo Trazioni da Zero (Step 1 → 3)');
       } else if (evKey === 'pushups') {
-        switchTab('timer');
-        startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work');
+        switchTab('schede');
+        setWorkoutLevel(0);
+        showToast('Aperto Protocollo Piegamenti (Base da Zero → Fasi)');
       } else if (evKey === 'burpees') {
-        switchTab('timer');
-        startCountdown(60, '🔥 TEST BURPEES (1 MINUTO)', 'work');
+        switchTab('schede');
+        setWorkoutLevel(2);
+        showToast('Aperto Protocollo Burpees (Ritmo & Minuto Reale)');
+      } else if (evKey === 'abs') {
+        switchTab('schede');
+        setWorkoutLevel(0);
+        showToast('Aperto Protocollo Core / Plank (Progressione Fasi)');
       } else {
         switchTab('schede');
-        showToast('Aperto programma lavoro tecnico');
+        setWorkoutLevel(1);
+        showToast('Aperta Progressione Tecnica sul Campo');
       }
+    }
+
+    function startEventTestTimer(evKey, label) {
+      const cleanLabel = String(label || 'PROVA').replace(/\s*\(.*?\)/g, '').toUpperCase();
+      switchTab('timer');
+      if (evKey === 'pushups') {
+        startCountdown(120, `💪 TEST ${cleanLabel} (2 MINUTI)`, 'work');
+      } else if (evKey === 'burpees' || evKey === 'pullups') {
+        startCountdown(60, `🔥 TEST ${cleanLabel} (1 MINUTO)`, 'work');
+      } else if (evKey === 'swim') {
+        startCountdown(45, `🏊 TEST ${cleanLabel} (45s)`, 'work');
+      } else if (evKey === 'abs') {
+        startCountdown(60, `🧱 TEST ${cleanLabel} (60s)`, 'work');
+      } else {
+        startCountdown(30, `⚡ TEST ${cleanLabel} (30s)`, 'work');
+      }
+      showToast(`Timer avviato per ${cleanLabel}`);
+    }
+
+    function openEventAction(evKey) {
+      openEventProtocol(evKey);
     }
 
     function renderPistaTab() {
@@ -1982,6 +2010,11 @@
 
       const container = document.getElementById('pacing-tables-container');
       const cards = [];
+
+      // Su smartphone resta a 1 colonna (a tutta larghezza), su tablet/PC (md/lg) affiancato su 2 colonne
+      if (container) {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      }
 
       if (state.genderFilter === 'both' || state.genderFilter === 'male') {
         const safeMMin = Math.max(30, c.run.mMin - state.safetyMarginSec);
@@ -2085,9 +2118,16 @@
         const isPassFail = c.scoringMode === 'pass_fail' || ev.mMin === ev.mMax;
         const showMale = state.genderFilter === 'both' || state.genderFilter === 'male';
         const showFemale = state.genderFilter === 'both' || state.genderFilter === 'female';
-        const actionBtnText = (evKey === 'pushups' || evKey === 'burpees')
-          ? '⏱️ Avvia Timer Prova'
-          : (evKey === 'pullups' ? '🏋️ Protocollo Trazioni Zero' : (evKey === 'swim' ? '🏊 Protocollo Vasca 25m' : '📋 Vedi Progressione'));
+        const protocolBtnText = evKey === 'swim'
+          ? '🏊 Protocollo Vasca 25m'
+          : (evKey === 'pullups'
+            ? '🏋️ Protocollo Trazioni Zero/Fasi'
+            : (evKey === 'pushups'
+              ? '💪 Protocollo Piegamenti Zero/Fasi'
+              : (evKey === 'burpees' ? '🔥 Protocollo Burpees Fasi' : '📋 Protocollo Fasi')));
+        const timerDurationLabel = evKey === 'pushups'
+          ? "2'00\""
+          : ((evKey === 'burpees' || evKey === 'pullups' || evKey === 'abs') ? "1'00\"" : (evKey === 'swim' ? '45"' : '30"'));
         const mRangeText = ev.unit === 's'
           ? `Max ${fmtVal(ev.mMin, ev.unit)} → Top <strong class="text-emerald-400">${fmtVal(ev.mMax, ev.unit)}</strong>`
           : `Min ${fmtVal(ev.mMin, ev.unit)} → Max <strong class="text-emerald-400">${fmtVal(ev.mMax, ev.unit)}</strong>`;
@@ -2115,9 +2155,14 @@
               ` : ''}
               ${ev.note ? `<p class="text-[11px] text-slate-400 pt-1 border-t border-tactical-800">${ev.note}</p>` : ''}
             </div>
-            <button onclick="openEventAction('${evKey}')" class="btn-press w-full mt-2 py-2 px-3 rounded-lg bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-300 font-bold text-[11px] transition">
-              ${actionBtnText}
-            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
+              <button onclick="openEventProtocol('${evKey}')" class="btn-press py-2 px-2.5 rounded-lg bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-300 font-bold text-[11px] transition truncate">
+                ${protocolBtnText}
+              </button>
+              <button onclick="startEventTestTimer('${evKey}', '${escapeHtml(ev.label)}')" class="btn-press py-2 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-[11px] transition">
+                ⏱️ Timer Prova (${timerDurationLabel})
+              </button>
+            </div>
           </div>
         `;
       }).join('');
