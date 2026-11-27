@@ -192,7 +192,7 @@
       </div>
       <div class="p-4 space-y-3 text-xs">
         <label class="block font-bold text-slate-300">Anteprima messaggio pronto per l'invio:</label>
-        <textarea id="wa-message-preview" rows="9" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl p-3 text-slate-100 font-mono text-xs leading-relaxed selectable-text outline-none focus:border-emerald-500"></textarea>
+        <textarea id="wa-message-preview" rows="10" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl p-3 text-slate-100 font-mono text-xs leading-relaxed selectable-text outline-none focus:border-emerald-500"></textarea>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <a id="wa-direct-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" onclick="handleWaLinkClick(event)" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-4 py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg text-center">
             <span>💬</span><span>Apri WhatsApp e Invia</span>
@@ -230,57 +230,56 @@
   </div>
 
   <!-- HEADER TATTICO CON SELETTORE CONCORSO -->
-  <header class="bg-tactical-900 border-b border-tactical-700 sticky top-0 z-30 shadow-xl">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-center justify-between gap-3">
+  <header class="bg-tactical-900/95 backdrop-blur-md border-b border-tactical-800 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-tactical-950 font-black text-xl shadow-lg">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-tactical-950 font-black text-lg shadow">
               ⏱️
             </div>
             <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-base sm:text-lg font-black tracking-tight text-white uppercase">Console Istruttore</h1>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">AGENTI & ISPETTORI</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase">Console Istruttore</h1>
                 <span id="role-mode-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600">👁️ SOLO LETTURA</span>
-                <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700">☁️ Locale</span>
+                <span id="fb-status-badge" class="hidden sm:inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700">☁️ Locale</span>
               </div>
-              <p class="text-xs text-slate-400 font-medium">Preparazione Atletica Concorsi — Vista Campo</p>
+              <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Agenti & Ispettori</p>
             </div>
           </div>
 
           <div class="flex items-center gap-1.5 md:hidden">
-            <button onclick="openAuthModal()" id="mobile-lock-btn" class="btn-press px-2.5 py-2 rounded-xl bg-tactical-800 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
+            <button onclick="openAuthModal()" id="mobile-lock-btn" class="btn-press px-2.5 py-1.5 rounded-xl bg-tactical-800 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
               🔒 Sblocca
             </button>
-            <button onclick="openConfigModal()" class="btn-press px-2.5 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-400 text-xs font-bold">
+            <button onclick="openConfigModal()" class="btn-press px-2.5 py-1.5 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-400 text-xs font-bold">
               ⚙️ Bando
             </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 flex-1 md:max-w-2xl justify-end flex-wrap sm:flex-nowrap">
-          <div class="relative flex-1 min-w-[160px]">
-            <select id="contest-selector" onchange="handleContestChange(this.value)" class="w-full appearance-none bg-tactical-800 border-2 border-amber-500/50 focus:border-amber-400 text-white font-bold text-sm rounded-xl px-3.5 py-2.5 pr-9 outline-none transition cursor-pointer">
+        <div class="flex items-center gap-2 flex-1 md:max-w-2xl justify-end">
+          <div class="relative flex-1 min-w-[170px]">
+            <select id="contest-selector" onchange="handleContestChange(this.value)" class="w-full appearance-none bg-tactical-800 border border-amber-500/50 focus:border-amber-400 text-white font-bold text-xs sm:text-sm rounded-xl px-3 py-2 pr-8 outline-none transition cursor-pointer">
             </select>
-            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-amber-400 font-bold">▼</div>
+            <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-amber-400 text-xs font-bold">▼</div>
           </div>
-          <button onclick="openAuthModal()" id="desktop-lock-btn" class="btn-press shrink-0 px-3 py-2.5 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 transition" title="Sblocca o blocca la modalità modifica con password">
+          <button onclick="openAuthModal()" id="desktop-lock-btn" class="hidden md:flex btn-press shrink-0 px-3 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-amber-500/40 text-amber-300 text-xs font-extrabold items-center gap-1.5 transition" title="Sblocca o blocca la modalità modifica con password">
             <span>🔒</span><span>Sblocca</span>
           </button>
-          <button onclick="openFirebaseModal()" class="btn-press shrink-0 px-3 py-2.5 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition" title="Configura sincronizzazione Firebase">
-            <span>☁️</span><span class="hidden sm:inline">Firebase</span>
+          <button onclick="openConfigModal()" class="hidden md:flex btn-press shrink-0 px-3 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-400 text-xs font-bold items-center gap-1.5 transition">
+            <span>⚙️</span><span>Bando</span>
           </button>
-          <button onclick="openConfigModal()" class="hidden md:flex btn-press shrink-0 px-3.5 py-2.5 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-tactical-700 text-amber-400 text-xs font-bold items-center gap-1.5 transition">
-            <span>⚙️</span><span>Edita / Nuovo</span>
+          <button onclick="openFirebaseModal()" class="btn-press shrink-0 px-2.5 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 text-xs font-bold flex items-center gap-1 transition" title="Sincronizzazione Cloud Firebase">
+            <span>☁️</span>
           </button>
-          <button onclick="triggerInstallApp()" id="install-app-btn" class="btn-press shrink-0 px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1.5 transition" title="Installa o aggiungi alla schermata Home">
-            <span>📥</span><span class="hidden sm:inline">Installa</span>
+          <button onclick="triggerInstallApp()" id="install-app-btn" class="btn-press shrink-0 px-2.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition" title="Installa o aggiungi alla schermata Home">
+            <span>📥</span><span class="hidden lg:inline">Installa</span>
           </button>
         </div>
       </div>
 
-      <div id="contest-summary-bar" class="mt-3 pt-2.5 border-t border-tactical-800 flex flex-wrap items-center gap-2 text-xs">
+      <div id="contest-summary-bar" class="mt-2 pt-2 border-t border-tactical-800/80 flex items-center gap-2 text-[11px] overflow-x-auto whitespace-nowrap pb-0.5">
       </div>
     </div>
   </header>
@@ -332,11 +331,6 @@
         </div>
       </div>
 
-      <div id="track-start-info" class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 flex items-center gap-3">
-        <span class="text-2xl">📍</span>
-        <div class="text-xs sm:text-sm text-amber-100 font-medium" id="track-start-text"></div>
-      </div>
-
       <div id="pacing-tables-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
 
       <div class="card-tactical p-4">
@@ -347,40 +341,62 @@
       </div>
     </section>
 
-    <!-- TAB 2: SCHEDE & PROGRESSIONE GRUPPI -->
+    <!-- TAB 2: SCHEDE & PROGRESSIONE METODOLOGICA DA ZERO A GARA -->
     <section id="tab-schede" class="hidden space-y-4">
       <div class="card-tactical p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">Seleziona Livello del Gruppo Allievi</h2>
-            <p class="text-xs text-slate-400">I ritmi delle ripetute sono calibrati automaticamente sul bando attivo.</p>
+            <h2 class="text-sm sm:text-base font-black uppercase tracking-wider text-white">Progressione Allenante — Dal Livello 0 alla Prova Finale</h2>
+            <p class="text-xs text-slate-400">Protocollo integrato 3 sedute/settimana calibrato automaticamente sulle prove e i tempi del bando attivo.</p>
           </div>
           <button onclick="copyWorkoutToWhatsApp()" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
             <span>📲</span><span>Invia Scheda su WhatsApp</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2">
-          <button onclick="setWorkoutLevel(0)" id="lvl-btn-0" class="lvl-btn btn-press p-3 rounded-xl border text-left transition">
-            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 1-4</div>
-            <div class="text-xs sm:text-sm font-black">0. Zero Assoluto</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-2">
+          <button onclick="setWorkoutLevel(0)" id="lvl-btn-0" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 1–4</div>
+            <div class="text-xs font-black">0. Zero Assoluto</div>
           </button>
-          <button onclick="setWorkoutLevel(1)" id="lvl-btn-1" class="lvl-btn btn-press p-3 rounded-xl border text-left transition">
-            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 5-8</div>
-            <div class="text-xs sm:text-sm font-black">1. Condizionamento</div>
+          <button onclick="setWorkoutLevel(1)" id="lvl-btn-1" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 5–8</div>
+            <div class="text-xs font-black">1. Condizionam.</div>
           </button>
-          <button onclick="setWorkoutLevel(2)" id="lvl-btn-2" class="lvl-btn btn-press p-3 rounded-xl border text-left transition">
-            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 9-12</div>
-            <div class="text-xs sm:text-sm font-black">2. Intermittente</div>
+          <button onclick="setWorkoutLevel(2)" id="lvl-btn-2" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 9–12</div>
+            <div class="text-xs font-black">2. Intermittente</div>
           </button>
-          <button onclick="setWorkoutLevel(3)" id="lvl-btn-3" class="lvl-btn btn-press p-3 rounded-xl border text-left transition">
-            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 13-16</div>
-            <div class="text-xs sm:text-sm font-black">3. Lattacido & Gara</div>
+          <button onclick="setWorkoutLevel(3)" id="lvl-btn-3" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 13–14</div>
+            <div class="text-xs font-black">3. Picco Lattacido</div>
           </button>
-          <button onclick="setWorkoutLevel(4)" id="lvl-btn-4" class="lvl-btn btn-press p-3 rounded-xl border text-left transition col-span-2 lg:col-span-1">
-            <div class="text-[10px] font-bold uppercase opacity-80">Piscina 25m</div>
-            <div class="text-xs sm:text-sm font-black">🏊 Modulo Acqua</div>
+          <button onclick="setWorkoutLevel(4)" id="lvl-btn-4" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Sett. 15–16</div>
+            <div class="text-xs font-black">4. Gittata & Gara</div>
           </button>
+          <button onclick="setWorkoutLevel(5)" id="lvl-btn-5" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition">
+            <div class="text-[10px] font-bold uppercase opacity-80">Step 1 → 3</div>
+            <div class="text-xs font-black">🏋️ Trazioni Zero</div>
+          </button>
+          <button onclick="setWorkoutLevel(6)" id="lvl-btn-6" class="lvl-btn btn-press p-2.5 rounded-xl border text-left transition col-span-2 md:col-span-1">
+            <div class="text-[10px] font-bold uppercase opacity-80">Vasca 25m</div>
+            <div class="text-xs font-black">🏊 Piscina 25m</div>
+          </button>
+        </div>
+
+        <!-- STRUTTURA RIGIDA DELLA SEDUTA GINNICA -->
+        <div class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-[11px] text-slate-300">
+          <div class="font-black text-amber-400 uppercase mb-1">📐 Ordine Rigido di Ogni Seduta Ginnica (3 Sedute Settimanali):</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">1. Risc.: 10' corsa lentissima + 5' mobilità</span>
+            <span class="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-500/30 text-sky-200">2. Corsa / Intermittente (gambe fresche)</span>
+            <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">3. Allunghi (solo Fase 1)</span>
+            <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/30 text-amber-200">4. Forza Pura (Trazioni / Piegamenti / Salti)</span>
+            <span class="px-2 py-0.5 rounded bg-rose-950/60 border border-rose-500/30 text-rose-200">5. Forza Esplosiva (Burpees)</span>
+            <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">6. Core (Plank)</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-200">7. Defaticamento: 5' camminata + stretching</span>
+          </div>
         </div>
       </div>
 
@@ -388,15 +404,15 @@
         <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3 flex items-center gap-2.5">
           <span class="text-lg">🔄</span>
           <div>
-            <span class="font-extrabold text-emerald-400">RECUPERO ATTIVO:</span>
-            <span class="text-slate-300"> Non ci si ferma. Corsa blanda, camminata veloce o nuoto sciolto.</span>
+            <span class="font-extrabold text-emerald-400">RECUPERO ATTIVO (🔄):</span>
+            <span class="text-slate-300"> Non ci si ferma. Corsa blanda, camminata veloce o nuoto lento.</span>
           </div>
         </div>
         <div class="bg-rose-950/50 border border-rose-500/30 rounded-xl p-3 flex items-center gap-2.5">
           <span class="text-lg">🛑</span>
           <div>
-            <span class="font-extrabold text-rose-400">RECUPERO PASSIVO:</span>
-            <span class="text-slate-300"> Ci si ferma completamente (in piedi, senza sedersi per non raffreddarsi).</span>
+            <span class="font-extrabold text-rose-400">RECUPERO PASSIVO (🛑):</span>
+            <span class="text-slate-300"> Ci si ferma completamente in piedi (senza sedersi per non raffreddare i muscoli).</span>
           </div>
         </div>
       </div>
@@ -409,9 +425,17 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="card-tactical p-5 flex flex-col justify-between space-y-5">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⏱️ Cronometro Pista & Intertempi</span>
-              <span id="sw-track-badge" class="text-xs font-mono font-bold bg-tactical-800 px-2.5 py-1 rounded-lg text-slate-300">Anello 250m</span>
+              <div class="flex items-center gap-1.5 bg-tactical-950 border border-tactical-700 rounded-xl px-2.5 py-1">
+                <span class="text-[11px] font-bold text-slate-400">Anello:</span>
+                <select id="sw-track-select" onchange="setTrackLength(Number(this.value))" class="bg-transparent text-amber-400 font-mono font-extrabold text-xs outline-none cursor-pointer">
+                  <option value="200" class="bg-tactical-900 text-white">200m</option>
+                  <option value="250" class="bg-tactical-900 text-white">250m</option>
+                  <option value="270" class="bg-tactical-900 text-white">270m</option>
+                  <option value="400" class="bg-tactical-900 text-white">400m</option>
+                </select>
+              </div>
             </div>
 
             <div class="bg-tactical-950 border-2 border-tactical-700 rounded-2xl p-6 text-center my-3 shadow-inner">
@@ -461,9 +485,9 @@
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">🔥 Prove a Tempo (Con Avviso Sonoro Finale)</div>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="startCountdown(60, '🔥 TEST BURPEES (1 MINUTO)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
+              <button onclick="startCountdown(60, '🔥 TEST BURPEES / GIBALA (1 MINUTO)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
                 <div class="font-mono font-black text-amber-400 text-base">01:00</div>
-                <div class="text-xs font-bold text-white">1' Burpees Max</div>
+                <div class="text-xs font-bold text-white">1' Burpees / Gibala 60"</div>
               </button>
               <button onclick="startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
                 <div class="font-mono font-black text-amber-400 text-base">02:00</div>
@@ -625,7 +649,7 @@
       <div class="card-tactical p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">🧑‍🎓 Allievi & Registro Test in Itinere</h2>
-          <p class="text-xs text-slate-400">Schede individuali, rilevazioni sul campo, storico progressi e confronto con il bando.</p>
+          <p class="text-xs text-slate-400">Schede individuali, fasi per singola prova, rilevazioni sul campo, storico progressi e confronto con il bando.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input type="text" id="athlete-search" oninput="renderAthletesTab()" placeholder="Cerca nome o cognome..." class="bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-xs text-white font-semibold outline-none focus:border-amber-500" />
@@ -696,7 +720,7 @@
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between">
         <div>
           <h3 id="athlete-modal-title" class="text-base font-black text-amber-400 uppercase">🧑‍🎓 Scheda Personale Allievo</h3>
-          <p class="text-xs text-slate-400">Inserisci anagrafica, concorso di riferimento e livello iniziale.</p>
+          <p class="text-xs text-slate-400">Inserisci anagrafica, concorso di riferimento e livello/fase per singola prova.</p>
         </div>
         <button onclick="closeAthleteModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
@@ -731,7 +755,8 @@
                 <option value="0">Fase 0 — Zero Assoluto (Sett. 1-4)</option>
                 <option value="1">Fase 1 — Condizionamento (Sett. 5-8)</option>
                 <option value="2">Fase 2 — Intermittente (Sett. 9-12)</option>
-                <option value="3">Fase 3/4 — Lattacido & Gara (Sett. 13-16)</option>
+                <option value="3">Fase 3 — Picco Lattacido (Sett. 13-14)</option>
+                <option value="4">Fase 4 — Gittata & Gara (Sett. 15-16)</option>
               </select>
             </div>
           </div>
@@ -749,7 +774,7 @@
         </div>
         <div>
           <label class="block font-bold text-slate-300 mb-1">Note Istruttore (infortuni, punti critici, obiettivi)</label>
-          <textarea id="ath-notes" rows="2" placeholder="Es. Parte da zero trazioni, buon ritmo sulla corsa, curare stacco salto in alto..." class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white outline-none focus:border-amber-500"></textarea>
+          <textarea id="ath-notes" rows="2" placeholder="Es. Parte da zero trazioni (Step 1), buon ritmo sulla corsa, curare stacco salto in alto..." class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white outline-none focus:border-amber-500"></textarea>
         </div>
       </div>
       <div class="p-4 border-t border-tactical-700 flex justify-end gap-2">
@@ -1098,7 +1123,7 @@
         run: { mMin: 240, mMax: 200, fMin: 240, fMax: 200 },
         events: {
           highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 120, mMax: 145, fMin: 120, fMax: 145, note: 'Tabella unica ATPI: min 120cm → max 145cm (fino a 3 pt)' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, mMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep (fino a 3 pt)' },
+          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, fMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep (fino a 3 pt)' },
           sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12, fMin: 16, fMax: 12, optional: true, note: 'Facoltativa ATPI (a scelta con Nuoto): non esclude, fino a 3 pt' },
           swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 22, fMax: 15, optional: true, note: 'Facoltativa ATPI (a scelta con 100m): non esclude, fino a 3 pt' },
           pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
@@ -1193,9 +1218,9 @@
         run: { mMin: 240, mMax: 200, fMin: 240, fMax: 200 },
         events: {
           highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 120, mMax: 145, fMin: 120, fMax: 145, note: 'Tabella unica ATPI: min 120cm → max 145cm' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, mMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep' },
+          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, fMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep' },
           sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12, fMin: 16, fMax: 12, optional: true, note: 'Facoltativa ATPI: non esclude, aggiunge punteggio incrementale' },
-          swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 22, mMax: 15, optional: true, note: 'Facoltativa ATPI: non esclude, aggiunge punteggio incrementale' },
+          swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 22, fMax: 15, optional: true, note: 'Facoltativa ATPI: non esclude, aggiunge punteggio incrementale' },
           pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
           longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
           burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
@@ -1213,7 +1238,7 @@
         events: {
           highjump: { active: true, label: 'Salto in Alto (Max 3 Tentativi)', unit: 'cm', mMin: 120, mMax: 120, fMin: 100, fMax: 100, note: 'Soglia: 120cm (M) / 100cm (F), max 3 tentativi' },
           pushups: { active: true, label: 'Piegamenti sulle Braccia (Max 2\')', unit: 'rep', mMin: 15, mMax: 15, fMin: 10, fMax: 10, note: 'Soglia: 15 rep (M) / 10 rep (F) in max 2\' senza interruzioni' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, mMax: 2, note: 'Non prevista per Vice Ispettori Polizia di Stato' },
+          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, fMax: 2, note: 'Non prevista per Vice Ispettori Polizia di Stato' },
           longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 215, fMin: 175, fMax: 175, note: '' },
           swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 25, fMin: 28, fMax: 28, note: '' },
           burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 18, fMin: 15, fMax: 15, note: '' },
@@ -1231,8 +1256,8 @@
         run: { mMin: 255, mMax: 255, fMin: 315, fMax: 315 },
         events: {
           highjump: { active: true, label: 'Salto in Alto (Sbarramento Secco)', unit: 'cm', mMin: 110, mMax: 110, fMin: 90, fMax: 90, note: 'Soglia secca: 110cm (M) / 90cm (F), max 3 tentativi' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Sbarramento Secco)', unit: 'rep', mMin: 12, mMax: 12, fMin: 7, mMax: 7, note: 'Soglia secca: 12 rep (M) / 7 rep (F) in max 2\' senza interruzioni' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, mMax: 2, note: 'Non prevista per Polizia Penitenziaria' },
+          pushups: { active: true, label: 'Piegamenti sulle Braccia (Sbarramento Secco)', unit: 'rep', mMin: 12, mMax: 12, fMin: 7, fMax: 7, note: 'Soglia secca: 12 rep (M) / 7 rep (F) in max 2\' senza interruzioni' },
+          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, fMax: 2, note: 'Non prevista per Polizia Penitenziaria' },
           longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 215, fMin: 175, fMax: 175, note: '' },
           swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 25, fMin: 28, fMax: 28, note: '' },
           burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 18, fMin: 15, fMax: 15, note: '' },
@@ -1345,9 +1370,6 @@
       }
     }
 
-    /* =====================================================================
-     * MODALITÀ SOLA LETTURA / SBLOCCO PASSWORD ISTRUTTORE
-     * ===================================================================== */
     function requireEditPermission(actionName = 'eseguire questa modifica') {
       if (state.editUnlocked) return true;
       showToast(`Modalità Sola Lettura attiva: inserisci la password per ${actionName}.`, 'warning');
@@ -1467,9 +1489,6 @@
       }
     }
 
-    /* =====================================================================
-     * INTEGRAZIONE FIREBASE FIRESTORE REST (SENZA BUNDLER, COMPATIBILE HTML)
-     * ===================================================================== */
     function openFirebaseModal() {
       const modal = document.getElementById('firebase-modal');
       const input = document.getElementById('fb-config-input');
@@ -1823,8 +1842,8 @@
         renderSchedeTab();
         renderAthletesTab();
         renderLapsList();
-        const badge = document.getElementById('sw-track-badge');
-        if (badge) badge.textContent = `Anello ${state.trackLength}m`;
+        const trackSel = document.getElementById('sw-track-select');
+        if (trackSel) trackSel.value = String(state.trackLength);
       } catch (err) {
         console.error('Errore durante il rendering dell\'app:', err);
         showToast(`Errore di visualizzazione: ${err && err.message ? err.message : 'dettaglio non disponibile'}`, 'warning');
@@ -1837,17 +1856,17 @@
       if (!bar || !c) return;
 
       const modeBadge = c.scoringMode === 'pass_fail'
-        ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-extrabold">🛑 SBARRAMENTO SECCO</span>`
-        : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold">📈 INCREMENTALE</span>`;
+        ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-extrabold shrink-0">🛑 SBARRAMENTO</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold shrink-0">📈 INCREMENTALE</span>`;
 
       const activeEvs = Object.values(c.events || {})
         .filter(e => e.active)
-        .map(e => `<span class="px-2 py-0.5 rounded-lg bg-tactical-800 text-slate-200 border border-tactical-700 font-semibold">${e.label}</span>`)
+        .map(e => `<span class="px-2 py-0.5 rounded-lg bg-tactical-800/80 text-slate-300 border border-tactical-700/80 font-medium shrink-0">${e.label.replace(/\s*\(.*?\)/g, '')}</span>`)
         .join('');
 
       bar.innerHTML = `
         ${modeBadge}
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono font-bold">
+        <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono font-bold shrink-0">
           🏃 ${c.runDistance}m: 🔵 ${formatTime(c.run.mMax)}–${formatTime(c.run.mMin)} | 🌸 ${formatTime(c.run.fMax)}–${formatTime(c.run.fMin)}
         </span>
         ${activeEvs}
@@ -1858,8 +1877,11 @@
       state.trackLength = meters;
       saveToStorage(false);
       renderPistaTab();
-      const badge = document.getElementById('sw-track-badge');
-      if (badge) badge.textContent = `Anello ${state.trackLength}m`;
+      const trackSel = document.getElementById('sw-track-select');
+      if (trackSel) trackSel.value = String(state.trackLength);
+      if (swLaps && swLaps.length > 0) {
+        recalculateStopwatchLaps();
+      }
       showToast(`Anello impostato su ${meters}m`);
     }
 
@@ -1908,8 +1930,12 @@
     function openEventAction(evKey) {
       if (evKey === 'swim') {
         switchTab('schede');
-        setWorkoutLevel(4);
+        setWorkoutLevel(6);
         showToast('Aperto Modulo Piscina 25m');
+      } else if (evKey === 'pullups') {
+        switchTab('schede');
+        setWorkoutLevel(5);
+        showToast('Aperto Protocollo Trazioni da Zero (Step 1 → 3)');
       } else if (evKey === 'pushups') {
         switchTab('timer');
         startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work');
@@ -1953,8 +1979,6 @@
           ? `Concorso a sbarramento secco: l'anticipo di ${state.safetyMarginSec}" crea un cuscinetto di sicurezza sul tempo limite di idoneità.`
           : `Concorso incrementale: l'anticipo di ${state.safetyMarginSec}" calcola un ritmo di sicurezza rispetto al minimo d'idoneità.`;
       }
-
-      document.getElementById('track-start-text').innerHTML = getTrackStartGuidance(c.runDistance, state.trackLength);
 
       const container = document.getElementById('pacing-tables-container');
       const cards = [];
@@ -2061,7 +2085,9 @@
         const isPassFail = c.scoringMode === 'pass_fail' || ev.mMin === ev.mMax;
         const showMale = state.genderFilter === 'both' || state.genderFilter === 'male';
         const showFemale = state.genderFilter === 'both' || state.genderFilter === 'female';
-        const actionBtnText = (evKey === 'pushups' || evKey === 'burpees') ? '⏱️ Avvia Timer Prova' : '📋 Vedi Lavoro Tecnico';
+        const actionBtnText = (evKey === 'pushups' || evKey === 'burpees')
+          ? '⏱️ Avvia Timer Prova'
+          : (evKey === 'pullups' ? '🏋️ Protocollo Trazioni Zero' : (evKey === 'swim' ? '🏊 Protocollo Vasca 25m' : '📋 Vedi Progressione'));
         const mRangeText = ev.unit === 's'
           ? `Max ${fmtVal(ev.mMin, ev.unit)} → Top <strong class="text-emerald-400">${fmtVal(ev.mMax, ev.unit)}</strong>`
           : `Min ${fmtVal(ev.mMin, ev.unit)} → Max <strong class="text-emerald-400">${fmtVal(ev.mMax, ev.unit)}</strong>`;
@@ -2103,44 +2129,190 @@
       renderSchedeTab();
     }
 
+    /* =====================================================================
+     * SEZIONE 2, 3 E 4 DEL PROTOCOLLO INTEGRALE (CON ADATTAMENTO DINAMICO BANDO)
+     * ===================================================================== */
+    function getDynamicStrengthBlocks(c, phaseIdx) {
+      const evs = c.events || {};
+      const blocks = [];
+
+      if (evs.pullups?.active) {
+        const pullupRules = [
+          `<strong>Protocollo "Prima Trazione" (Step 1):</strong> Eseguire gli esercizi dello <strong>STEP 1</strong> (Dead Hang + Trazioni scapolari). 🛑 Rec. passivo 1'30" da fermi.`,
+          `<strong>Sforzo Neuro-muscolare:</strong> 4 serie x Massime Trazioni possibili alla sbarra (se ancora a zero, continuare protocollo <strong>Step 2</strong>). 🛑 Rec. passivo 1'30" da fermi.`,
+          `<strong>Volume Specifico:</strong> 5 serie x Massime Trazioni alla sbarra (o Step 3 se in fase di sblocco). 🛑 Rec. passivo 1'30" da fermi.`,
+          `<strong>Stabilità & Resistenza:</strong> 4 serie x Massime Trazioni (lavoro di stabilità, senza arrivare al cedimento totale). 🛑 Rec. passivo 2'00" da fermi.`,
+          `<strong>Mantenimento Dinamico:</strong> 4 serie x Massime Trazioni post-corsa (mantenimento dinamico, senza cedimento). 🛑 Rec. passivo 2'00" da fermi.`
+        ];
+        blocks.push(`
+          <div class="bg-tactical-950 border border-amber-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-black text-amber-400">🏋️ FORZA PURA — Trazioni alla Sbarra</div>
+              <button onclick="setWorkoutLevel(5)" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30">Vedi Step 1→3</button>
+            </div>
+            <p class="text-slate-200">${pullupRules[phaseIdx]}</p>
+            <p class="text-[11px] font-mono text-slate-400">Target Bando: 🔵 M ${evs.pullups.mMin}–${evs.pullups.mMax} rep | 🌸 F ${evs.pullups.fMin}–${evs.pullups.fMax} rep</p>
+          </div>
+        `);
+      }
+
+      if (evs.pushups?.active) {
+        const pushupRules = [
+          `<strong>Base Tecnica:</strong> 4 serie x 8–10 Piegamenti sulle braccia (facilitati su rialzo/ginocchia se a zero, corpo teso). 🛑 Rec. passivo 1'15" da fermi.`,
+          `<strong>Costruzione Continua:</strong> 4 serie x 12–15 Piegamenti classici continui (petto a terra, senza pause). 🛑 Rec. passivo 1'15" da fermi.`,
+          `<strong>Densità Ritmo Gara:</strong> 5 serie x 60–75% del massimale a ritmo costante senza interruzioni (target M ≥${evs.pushups.mMin} / F ≥${evs.pushups.fMin}). 🛑 Rec. passivo 1'30".`,
+          `<strong>Tolleranza & Tenuta 2':</strong> 3 serie x 45"–60" di piegamenti continui a ritmo gara oppure 3 serie al 80–85% del target max. 🛑 Rec. passivo 2'00".`,
+          `<strong>Simulazione Prova Bando:</strong> 2–3 serie a ritmo esatto dell'esame (controllo profondità e zero pause) lontano dal cedimento. 🛑 Rec. passivo 2'00".`
+        ];
+        blocks.push(`
+          <div class="bg-tactical-950 border border-amber-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-black text-amber-400">💪 FORZA PURA — Piegamenti sulle Braccia</div>
+            <p class="text-slate-200">${pushupRules[phaseIdx]}</p>
+            <p class="text-[11px] font-mono text-slate-400">Target Bando: 🔵 M ${evs.pushups.mMin}–${evs.pushups.mMax} rep | 🌸 F ${evs.pushups.fMin}–${evs.pushups.fMax} rep</p>
+          </div>
+        `);
+      }
+
+      if (evs.burpees?.active || !evs.pushups?.active) {
+        const burpeeTitles = [
+          '3. FORZA ESPLOSIVA REATTIVA (Piegamenti facilitati)',
+          '4. COSTRUZIONE BASE BURPEES (Piegamenti a terra)',
+          '3. FORZA ESPLOSIVA METABOLICA (Burpees a Tempo)',
+          '3. SPECIFICITÀ CONCORSO (Burpees — Il Minuto Reale)',
+          '4. FORZA ESPLOSIVA METABOLICA (Burpees — Il Minuto Totale)'
+        ];
+        const burpeeRules = [
+          `4 serie x 10 Piegamenti sulle braccia (facilitati sulle ginocchia o su rialzo se non hanno forza). 🛑 Rec. passivo 1'15" da fermi.`,
+          `4 serie x 12 Piegamenti sulle braccia (flessioni classiche, petto a terra) per costruire la spinta dei burpees. 🛑 Rec. passivo 1'15" da fermi.`,
+          `4 serie da 30 secondi cercando di fare il massimo numero di Burpees completi (petto a terra + salto). Target: almeno 9–10 rep in 30". 🛑 Rec. passivo 1'30" da fermi.`,
+          `3 serie da 1 minuto esatto alla massima velocità. Obiettivo: superare stabilmente la soglia dei 18 Burpees nel minuto (chi è in forma punta a 22–25). 🛑 Rec. passivo 2'00" completi da fermi.`,
+          `3 serie da 1 minuto esatto alla massima velocità. Focus sulla tenuta del ritmo sopra i 18–20 burpees. 🛑 Rec. passivo 2'00" da fermi.`
+        ];
+        blocks.push(`
+          <div class="bg-tactical-950 border border-rose-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-black text-rose-400">🔥 ${burpeeTitles[phaseIdx]}</div>
+            <p class="text-slate-200">${burpeeRules[phaseIdx]}</p>
+            ${evs.burpees?.active ? `<p class="text-[11px] font-mono text-slate-400">Target Bando 1': 🔵 M ${evs.burpees.mMin}–${evs.burpees.mMax} | 🌸 F ${evs.burpees.fMin}–${evs.burpees.fMax}</p>` : ''}
+          </div>
+        `);
+      }
+
+      if (evs.highjump?.active || evs.longjump?.active) {
+        const jumpLabel = evs.highjump?.active ? `Salto in Alto (M ${evs.highjump.mMin}-${evs.highjump.mMax}cm | F ${evs.highjump.fMin}-${evs.highjump.fMax}cm)` : `Salto in Lungo (M ${evs.longjump.mMin}-${evs.longjump.mMax}cm | F ${evs.longjump.fMin}-${evs.longjump.fMax}cm)`;
+        const jumpRules = [
+          `<strong>Attivazione Elastica:</strong> 3x8 squat a corpo libero lenti + 3x10 molleggi sulle caviglie + skip basso tecnico. 🛑 Rec. 1'00".`,
+          `<strong>Pliometria Base & Tecnica:</strong> 4x5 balzi a piedi pari su gradino/ostacolo basso + rincorsa curva/stacco controllato. 🛑 Rec. 1'30".`,
+          `<strong>Esplosività & Valicamento:</strong> 5x3 stacchi esplosivi progressivi all'asticella/pedana (curare spinta braccia e arco/chiusura). 🛑 Rec. 1'30"–2'00".`,
+          `<strong>Altezze/Misure Gara:</strong> 4–5 prove alle misure ufficiali di idoneità e incremento (max 3 tentativi per misura come in esame). 🛑 Rec. 2'00".`,
+          `<strong>Rifinitura Tecnica:</strong> 3–4 salti puliti alla misura di sicurezza del bando senza affaticare le gambe. 🛑 Rec. 2'00".`
+        ];
+        blocks.push(`
+          <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-black text-sky-400">🦘 ESPLOSIVITÀ & TECNICA — ${jumpLabel}</div>
+            <p class="text-slate-200">${jumpRules[phaseIdx]}</p>
+          </div>
+        `);
+      }
+
+      if (evs.sprint100?.active) {
+        const sprintRules = [
+          `<strong>Tecnica di Corsa:</strong> 4x40m andature (skip, calciata, rullata) + 3 allunghi sciolti al 75%. 🔄 Rec. 1'00" camminando.`,
+          `<strong>Accelerazione Progressiva:</strong> 5x60m in progressione fluida (80–85%). 🛑 Rec. 1'30" da fermi.`,
+          `<strong>Partenze & Lanciati:</strong> 5x50m con partenza da fermo (reazione rapida) + 2x80m lanciati. 🛑 Rec. 2'00" completi.`,
+          `<strong>Specificità 100m:</strong> 4x100m al ritmo obiettivo (${evs.sprint100.mMin}"-${evs.sprint100.mMax}" M / ${evs.sprint100.fMin}"-${evs.sprint100.fMax}" F). 🛑 Rec. 3'00" completi.`,
+          `<strong>Rifinitura Alattacida:</strong> 3x60m esplosivi + 1x100m test cronometrato. 🛑 Rec. 3'00" completi.`
+        ];
+        blocks.push(`
+          <div class="bg-tactical-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-black text-emerald-400">⚡ VELOCITÀ PURA — Corsa Piana 100m</div>
+            <p class="text-slate-200">${sprintRules[phaseIdx]}</p>
+          </div>
+        `);
+      }
+
+      return blocks.join('');
+    }
+
     function renderSchedeTab() {
       const c = getActiveContest();
       const container = document.getElementById('workout-content');
 
-      [0, 1, 2, 3, 4].forEach(i => {
+      [0, 1, 2, 3, 4, 5, 6].forEach(i => {
         const btn = document.getElementById(`lvl-btn-${i}`);
         if (!btn) return;
         if (i === state.workoutLevel) {
-          btn.className = 'lvl-btn btn-press p-3 rounded-xl border text-left bg-amber-500 text-tactical-950 border-amber-400 shadow-lg transition';
+          btn.className = 'lvl-btn btn-press p-2.5 rounded-xl border text-left bg-amber-500 text-tactical-950 border-amber-400 shadow-lg transition';
         } else {
-          btn.className = 'lvl-btn btn-press p-3 rounded-xl border text-left bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500 transition';
+          btn.className = 'lvl-btn btn-press p-2.5 rounded-xl border text-left bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500 transition';
         }
       });
 
-      const paceMMin = formatPacePerKm(c.run.mMin, c.runDistance);
-      const paceMMax = formatPacePerKm(c.run.mMax, c.runDistance);
-      const paceFMin = formatPacePerKm(c.run.fMin, c.runDistance);
-      const paceFMax = formatPacePerKm(c.run.fMax, c.runDistance);
+      const m200Max = formatTime((c.run.mMax / c.runDistance) * 200);
+      const m200Min = formatTime((c.run.mMin / c.runDistance) * 200);
+      const f200Max = formatTime((c.run.fMax / c.runDistance) * 200);
+      const f200Min = formatTime((c.run.fMin / c.runDistance) * 200);
+
+      const m400Max = formatTime((c.run.mMax / c.runDistance) * 400);
+      const m400Min = formatTime((c.run.mMin / c.runDistance) * 400);
+      const f400Max = formatTime((c.run.fMax / c.runDistance) * 400);
+      const f400Min = formatTime((c.run.fMin / c.runDistance) * 400);
+
+      const m500Max = formatTime((c.run.mMax / c.runDistance) * 500);
+      const m500Min = formatTime((c.run.mMin / c.runDistance) * 500);
+      const f500Max = formatTime((c.run.fMax / c.runDistance) * 500);
+      const f500Min = formatTime((c.run.fMin / c.runDistance) * 500);
+
+      const m600Max = formatTime((c.run.mMax / c.runDistance) * 600);
+      const m600Min = formatTime((c.run.mMin / c.runDistance) * 600);
+      const f600Max = formatTime((c.run.fMax / c.runDistance) * 600);
+      const f600Min = formatTime((c.run.fMin / c.runDistance) * 600);
+
+      const m800Max = formatTime((c.run.mMax / c.runDistance) * 800);
+      const m800Min = formatTime((c.run.mMin / c.runDistance) * 800);
+      const f800Max = formatTime((c.run.fMax / c.runDistance) * 800);
+      const f800Min = formatTime((c.run.fMin / c.runDistance) * 800);
+
+      const m1000Max = formatTime((c.run.mMax / c.runDistance) * 1000);
+      const m1000Min = formatTime((c.run.mMin / c.runDistance) * 1000);
+      const f1000Max = formatTime((c.run.fMax / c.runDistance) * 1000);
+      const f1000Min = formatTime((c.run.fMin / c.runDistance) * 1000);
+
+      // Calcolo distanza in 60" al passo obiettivo bando
+      const mDist60Max = Math.round((1000 / ((c.run.mMax / c.runDistance) * 1000)) * 60);
+      const mDist60Min = Math.round((1000 / ((c.run.mMin / c.runDistance) * 1000)) * 60);
+      const fDist60Max = Math.round((1000 / ((c.run.fMax / c.runDistance) * 1000)) * 60);
+      const fDist60Min = Math.round((1000 / ((c.run.fMin / c.runDistance) * 1000)) * 60);
 
       if (state.workoutLevel === 0) {
         container.innerHTML = `
           <div class="card-tactical p-4 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm font-black uppercase text-amber-400">🟢 LIVELLO 0 — ZERO ASSOLUTO (Settimane 1–4)</h3>
-              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-emerald-400">Metodo Galloway + Base Forza</span>
-            </div>
-            <p class="text-xs text-slate-300">Obiettivo: costruire continuità respiratoria e articolare senza affanno eccessivo, preparando i tendini alle fasi successive.</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-sky-400">🏃 Corsa — Alternanza Corsa / Camminata</div>
-                <p class="text-slate-300"><strong>Sett. 1–2:</strong> 20'–25' alternando 2' corsa blanda + 1' camminata veloce (🔄 recupero attivo).</p>
-                <p class="text-slate-300"><strong>Sett. 3–4:</strong> 25'–30' alternando 4' corsa sciolta + 1' camminata veloce (🔄 recupero attivo).</p>
-                <p class="text-slate-400 font-mono text-[11px]">Riferimento ritmi bando: M ${paceMMax}–${paceMMin} | F ${paceFMax}–${paceFMin}</p>
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🟢 FASE 0: COSTRUZIONE DEL FONDO E CAPACITÀ AEROBICA (Settimane 1–4)</h3>
+                <p class="text-xs text-slate-400">Per candidati che partono da zero assoluto e non riescono a correre in modo continuo.</p>
               </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-emerald-400">Galloway 24–25' + Forza Base</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-1.5">
+                <div class="font-black text-sky-400">1. CORSA / CAMMINATA (Metodo ad Intervalli Galloway — 24–25' totali)</div>
+                <ul class="space-y-1 text-slate-200 list-disc list-inside">
+                  <li><strong>Settimana 1:</strong> 8 blocchi alternando → <strong>1' corsa lenta + 2' camminata veloce</strong>.</li>
+                  <li><strong>Settimana 2:</strong> 8 blocchi alternando → <strong>1'30" corsa lenta + 1'30" camminata</strong>.</li>
+                  <li><strong>Settimana 3:</strong> 6 blocchi alternando → <strong>2' corsa lenta + 2' camminata</strong>.</li>
+                  <li><strong>Settimana 4:</strong> 5 blocchi alternando → <strong>3' corsa lenta + 2' camminata</strong>.</li>
+                </ul>
+                <p class="text-emerald-300 font-bold pt-1">🔄 Recupero ATTIVO: la camminata inserita nel blocco, non ci si ferma mai.</p>
+                <p class="text-slate-400 font-mono text-[11px]">❤️ Cardio Target: Corsa 140–155 BPM / Camminata sotto 130 BPM.</p>
+              </div>
+
+              ${getDynamicStrengthBlocks(c, 0)}
+
               <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-amber-400">💪 Forza & Trazioni da Zero (Step 1–3)</div>
-                <p class="text-slate-300"><strong>Trazioni / Sbarra:</strong> 4 serie x max rep controllate (o tenuta isometria/eccentriche) • 🛑 Rec. passivo 1'30"–2'00".</p>
-                <p class="text-slate-300"><strong>Piegamenti / Burpees:</strong> 4 serie x 8–12 piegamenti o 6–10 burpees lenti • 🛑 Rec. passivo 1'15".</p>
+                <div class="font-black text-purple-400">4. CORE (Addominali)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 3 serie x 30 secondi di Plank addominale statico.</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi.</p>
               </div>
             </div>
           </div>
@@ -2149,19 +2321,34 @@
         container.innerHTML = `
           <div class="card-tactical p-4 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm font-black uppercase text-amber-400">🔵 LIVELLO 1 — CONDIZIONAMENTO (Settimane 5–8)</h3>
-              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-sky-400">Corsa Continua + Fartlek Girale</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-sky-400">🏃 Fartlek Girale & Allunghi</div>
-                <p class="text-slate-300"><strong>Seduta A:</strong> 25'–30' corsa continua in progressione controllata + 4 allunghi da 80m (🔄 rec. 1' camminando).</p>
-                <p class="text-slate-300"><strong>Seduta B:</strong> 8–10 cambi di ritmo su giro pista (1' ritmo medio + 1' corsa facile 🔄 attiva).</p>
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🔵 FASE 1: CONDIZIONAMENTO CONTINUO ED ALLUNGHI (Settimane 5–8)</h3>
+                <p class="text-xs text-slate-400">Avanzare qui solo quando si completano i 3 minuti di corsa continua della Fase 0.</p>
               </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-sky-400">Fartlek Girale 25' + Allunghi 80m</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-1.5">
+                <div class="font-black text-sky-400">1. CORSA (Fartlek "Girale" a tempo fisso)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 25 minuti totali di corsa continua. Alternare all'interno del blocco: <strong>3 minuti a ritmo allegro e 2 minuti a ritmo molto lento</strong>. Ripetere il ciclo per <strong>5 volte di fila senza fermarsi mai</strong>.</p>
+                <p class="text-emerald-300 font-bold">🔄 Recupero ATTIVO: i 2 minuti di corsa lenta.</p>
+                <p class="text-slate-400 font-mono text-[11px]">❤️ Cardio Target: Frazione allegra 160–170 BPM / Frazione lenta ~130 BPM.</p>
+                <p class="text-amber-300 font-semibold">* Pausa tecnica obbligatoria: Finiti i 25 minuti, fare 2–3 minuti di camminata prima dei blocchi successivi.</p>
+              </div>
+
+              <div class="bg-tactical-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-1.5">
+                <div class="font-black text-emerald-400">2. ALLUNGHI (Velocità fluida neuro-muscolare)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 5 allunghi da 80 metri in rettilineo. Accelerazione progressiva e fluida (all'80–85% della velocità massima, senza contrarsi).</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi tra gli allunghi.</p>
+              </div>
+
+              ${getDynamicStrengthBlocks(c, 1)}
+
               <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-amber-400">💪 Volume Forza & Tecnica Salti</div>
-                <p class="text-slate-300"><strong>Forza:</strong> 4–5 serie x 60–75% del massimale (trazioni/piegamenti/burpees) • 🛑 Rec. passivo 1'30"–2'00".</p>
-                <p class="text-slate-300"><strong>Salti:</strong> 3x5 balzi a piedi pari / stacchi elastici • 🛑 Rec. passivo 1'30".</p>
+                <div class="font-black text-purple-400">5. CORE (Addominali)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 3 serie x 45 secondi di Plank addominale statico.</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi.</p>
               </div>
             </div>
           </div>
@@ -2170,19 +2357,35 @@
         container.innerHTML = `
           <div class="card-tactical p-4 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm font-black uppercase text-amber-400">🟠 LIVELLO 2 — INTERMITTENTE (Settimane 9–12)</h3>
-              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-amber-300">Gibala + Frazioni 400m</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-amber-400">🏃 Ripetute Ritmo Bando (${c.runDistance}m)</div>
-                <p class="text-slate-300"><strong>Frazioni 400m:</strong> 5–6 x 400m al passo gara/sicurezza • 🛑 Rec. passivo 1'30"–2'00".</p>
-                <p class="text-slate-300"><strong>Intermittente:</strong> 2 serie x (8 x 30" veloce / 30" jog 🔄 attivo) • 🛑 2'30" tra serie.</p>
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🟠 FASE 2: INTRODUZIONE ALL'INTERMITTENTE E RITMO BURPEES (Settimane 9–12)</h3>
+                <p class="text-xs text-slate-400">Alternare nelle 3 sedute settimanali tra Opzione A (Gibala 2011) e Opzione B (Ripetute Medie Metriche).</p>
               </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-amber-300">Gibala 60" / 400m–500m</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="font-black text-sky-400">1. CORSA — Opzione A & Opzione B (${c.name})</div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1">
+                  <div class="font-bold text-amber-300">Opzione A (Metodo Gibala 2011 / Vecchio 200x5+5):</div>
+                  <p class="text-slate-200">10 serie da 60 secondi di corsa al ritmo obiettivo del bando (circa <strong>${mDist60Min}–${mDist60Max}m</strong> Uomini / <strong>${fDist60Min}–${fDist60Max}m</strong> Donne, oppure 200m esatti).</p>
+                  <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 60" da fermi in piedi (partenza e ripartenza ogni 2').</p>
+                  <p class="text-slate-400 font-mono text-[11px]">❤️ Cardio: Spinta 170–180 BPM / Recupero ~135 BPM.</p>
+                </div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1">
+                  <div class="font-bold text-amber-300">Opzione B (Ripetute Medie Metriche):</div>
+                  <p class="text-slate-200">• <strong>6 serie x 400m</strong> al ritmo gara (🔵 Uomini: Max ${m400Max} / Min ${m400Min} | 🌸 Donne: Max ${f400Max} / Min ${f400Min}). 🛑 Rec. passivo 1'40" da fermi.</p>
+                  <p class="text-slate-200">• Oppure <strong>6 serie x 500m</strong> (2 giri su pista 250m — 🔵 Uomini: Max ${m500Max} / Min ${m500Min} | 🌸 Donne: Max ${f500Max} / Min ${f500Min}). 🛑 Rec. passivo 2'00" da fermi.</p>
+                </div>
+              </div>
+
+              ${getDynamicStrengthBlocks(c, 2)}
+
               <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-emerald-400">🔥 Densità Forza & Resistenza Specifica</div>
-                <p class="text-slate-300"><strong>Burpees / Piegamenti:</strong> 4–5 serie a tempo (30"–45") con ritmo costante • 🛑 Rec. passivo 1'30".</p>
-                <p class="text-slate-300"><strong>Trazioni:</strong> 5 serie a ripetizioni pulite lontano dal cedimento • 🛑 Rec. passivo 2'00".</p>
+                <div class="font-black text-purple-400">4. CORE (Addominali)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 4 serie x 1 minuto di Plank addominale statico.</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi.</p>
               </div>
             </div>
           </div>
@@ -2191,19 +2394,129 @@
         container.innerHTML = `
           <div class="card-tactical p-4 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm font-black uppercase text-amber-400">🔴 LIVELLO 3 — LATTACIDO & GARA (Settimane 13–16)</h3>
-              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-rose-300">4x4 Norvegese + Simulazione</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-rose-400">🏁 Simulazione Gara & Tolleranza</div>
-                <p class="text-slate-300"><strong>4x4 Norvegese:</strong> 4 x 4' a ritmo sostenuto (88–92% FCmax) • 🔄 Rec. attivo 3' corsa lentissima/camminata.</p>
-                <p class="text-slate-300"><strong>Prova Completa ${c.runDistance}m:</strong> 1 test cronometrato ogni 10–14 giorni con anticipo di sicurezza.</p>
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🔴 FASE 3: PICCO LATTACIDO E TOLLERANZA ESTREMA AL MINUTO (Settimane 13–14)</h3>
+                <p class="text-xs text-slate-400">Eseguire questa sessione unificata 3 volte a settimana alternando Gibala Nativo e Piramide Lattacida.</p>
               </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-rose-300">Gibala 2009 + Piramide + 1' Reale</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-rose-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="font-black text-rose-400">1. CORSA — Gibala Nativo vs Piramide Lattacida</div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1">
+                  <div class="font-bold text-amber-300">Opzione A (Metodo Gibala 2009 Nativo):</div>
+                  <p class="text-slate-200">8–10 serie da 60 secondi di sprint sub-massimale (velocità superiore al bando: circa 270–280m su pista da 250m).</p>
+                  <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 75–90" da fermi in piedi. ❤️ Spinta 185–195 BPM / Rec. ~145–150 BPM.</p>
+                </div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1.5 font-mono text-[11px]">
+                  <div class="font-bold text-amber-300 font-sans text-xs">Opzione B (La Piramide Lattacida — Forchette Max / Min):</div>
+                  <p class="text-sky-300"><strong>🔵 MASCHI:</strong> 1000m [${m1000Max}–${m1000Min}] (rec 10') → 800m [${m800Max}–${m800Min}] (rec 8') → 600m [${m600Max}–${m600Min}] (rec 6') → 400m [${m400Max}–${m400Min}] (rec 4') → 200m [${m200Max}–${m200Min}]</p>
+                  <p class="text-pink-300"><strong>🌸 FEMMINE:</strong> 1000m [${f1000Max}–${f1000Min}] (rec 10') → 800m [${f800Max}–${f800Min}] (rec 8') → 600m [${f600Max}–${f600Min}] (rec 6') → 400m [${f400Max}–${f400Min}] (rec 4') → 200m [${f200Max}–${f200Min}]</p>
+                  <p class="text-slate-400 font-sans">Nota: Recuperi 🛑 PASSIVI da fermi/camminando (non sedersi per non raffreddare i muscoli).</p>
+                </div>
+              </div>
+
+              ${getDynamicStrengthBlocks(c, 3)}
+
               <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-amber-400">⚡ Picco Esplosivo & Precisione Soglia</div>
-                <p class="text-slate-300"><strong>Test 1' Burpees / 2' Piegamenti:</strong> 2–3 prove a ritmo gara con recupero completo 🛑 3'00".</p>
-                <p class="text-slate-300"><strong>Salto / Trazioni:</strong> richiami qualitativi a volume ridotto prima dello scarico finale.</p>
+                <div class="font-black text-purple-400">4. CORE (Addominali)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 3 serie x 45 secondi di Plank addominale statico.</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.workoutLevel === 4) {
+        container.innerHTML = `
+          <div class="card-tactical p-4 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🏁 FASE 4: CAPACITÀ DI GITTATA E SIMULAZIONE FINALE (Settimane 15–16)</h3>
+                <p class="text-xs text-slate-400">Sedute 1 e 2: Norvegese o Format Capannelle. Seduta 3: Simulazione Test Reale ${c.runDistance}m.</p>
+              </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-emerald-300">4x4 Norvegese + Capannelle + Test</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="font-black text-emerald-400">1. CORSA — Sedute 1 e 2 (Norvegese vs Format Capannelle)</div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1">
+                  <div class="font-bold text-amber-300">Opzione A (Protocollo 4x4 Norvegese):</div>
+                  <p class="text-slate-200">4 serie da 4 minuti di corsa continua ad alta intensità aerobica (~4 giri su pista 250m, 1.000m).</p>
+                  <p class="text-emerald-300 font-bold">🔄 Recupero ATTIVO di 3' corsa molto blanda o camminata veloce continua (senza fermarsi). ❤️ Spinta 175–185 BPM / Rec. 130–140 BPM.</p>
+                </div>
+                <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1 font-mono text-[11px]">
+                  <div class="font-bold text-amber-300 font-sans text-xs">Opzione B (Format Capannelle — 2/3 serie totali):</div>
+                  <p class="text-slate-200"><strong>Schema 1 [400m + 400m + 400m]:</strong> 🔵 M [${m400Max}–${m400Min}] | 🌸 F [${f400Max}–${f400Min}]</p>
+                  <p class="text-slate-200"><strong>Schema 2 [600m + 400m + 200m]:</strong> 🔵 M 600m [${m600Max}–${m600Min}] + 400m [${m400Max}–${m400Min}] + 200m [${m200Max}–${m200Min}] | 🌸 F 600m [${f600Max}–${f600Min}] + 400m [${f400Max}–${f400Min}] + 200m [${f200Max}–${f200Min}]</p>
+                  <p class="text-rose-300 font-sans font-bold">🛑 Recuperi: 45"–60" passivi tra frazioni e 3'00" completi tra serie.</p>
+                </div>
+              </div>
+
+              <div class="bg-tactical-950 border border-amber-500/40 rounded-xl p-3.5 space-y-1.5">
+                <div class="font-black text-amber-400">2. CORSA — Seduta 3 (Simulazione Test Reale ${c.runDistance}m)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> Prova cronometrata ufficiale sui <strong>${c.runDistance} metri</strong> senza interruzioni.</p>
+                <p class="text-slate-300">${getTrackStartGuidance(c.runDistance, state.trackLength)}</p>
+                <p class="text-emerald-300 font-mono font-bold pt-1">🎯 Tempi Limite Traguardo: 🔵 Uomini ≤ ${formatTime(c.run.mMin)} (Max ${formatTime(c.run.mMax)}) | 🌸 Donne ≤ ${formatTime(c.run.fMin)} (Max ${formatTime(c.run.fMax)})</p>
+              </div>
+
+              ${getDynamicStrengthBlocks(c, 4)}
+
+              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
+                <div class="font-black text-purple-400">5. CORE (Addominali)</div>
+                <p class="text-slate-200"><strong>Esercizio:</strong> 3 serie x 45 secondi di Plank addominale statico.</p>
+                <p class="text-rose-300 font-bold">🛑 Recupero PASSIVO di 1'00" da fermi.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.workoutLevel === 5) {
+        container.innerHTML = `
+          <div class="card-tactical p-4 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">🏋️ SEZIONE 3: PROTOCOLLO SPECIFICO DI AVANZAMENTO PER TRAZIONI DA ZERO</h3>
+                <p class="text-xs text-slate-400">Eseguire almeno 2 volte a settimana all'inizio del blocco di forza, distanziando le sedute.</p>
+              </div>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-amber-300">Step 1 → Step 2 → Step 3</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-sky-500/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="font-black text-sky-400 text-sm">STEP 1: PRESA E STABILITÀ SCAPOLARE</div>
+                  <p class="text-slate-200"><strong>Esercizio 1 (Dead Hang):</strong> 4 serie x Massimo tempo appesi con spalle attive. 🛑 Rec. tra le serie: <strong>1'30"</strong>.</p>
+                  <p class="text-amber-300 font-semibold">⏸ Pausa di transizione tra gli esercizi: 2'00".</p>
+                  <p class="text-slate-200"><strong>Esercizio 2 (Trazioni Scapolari):</strong> 4 serie x 10 ripetizioni controllate. 🛑 Rec. tra le serie: <strong>1'15"</strong>.</p>
+                </div>
+                <div class="bg-sky-950/60 border border-sky-500/40 rounded-lg p-2.5 text-sky-200 font-bold">
+                  🔒 TEST DI SBARRAMENTO PER STEP 2: Trattenere il Dead Hang per 45 secondi consecutivi con postura perfetta.
+                </div>
+              </div>
+
+              <div class="bg-tactical-950 border border-amber-500/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="font-black text-amber-400 text-sm">STEP 2: FORZA ECCENTRICA E TRAZIONE ORIZZONTALE</div>
+                  <p class="text-slate-200"><strong>Esercizio 1 (Trazioni Eccentriche):</strong> 5 serie x 3 discese rallentate da 5–7 secondi partendo dall'alto. 🛑 Rec. tra le serie: <strong>2'00"</strong>.</p>
+                  <p class="text-amber-300 font-semibold">⏸ Pausa di transizione tra Esercizio 1 ed Esercizio 2: 2'30".</p>
+                  <p class="text-slate-200"><strong>Esercizio 2 (Trazioni Orizzontali alla sbarra bassa):</strong> 4 serie x 8–10 ripetizioni a corpo teso. 🛑 Rec. tra le serie: <strong>1'30"</strong>.</p>
+                </div>
+                <div class="bg-amber-950/60 border border-amber-500/40 rounded-lg p-2.5 text-amber-200 font-bold">
+                  🔒 TEST DI SBARRAMENTO PER STEP 3: Completare una singola discesa eccentrica controllata di ben 10 secondi continui.
+                </div>
+              </div>
+
+              <div class="bg-tactical-950 border border-emerald-500/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="font-black text-emerald-400 text-sm">STEP 3: ISOMETRIA DI PICCO E ASSISTENZA DINAMICA</div>
+                  <p class="text-slate-200"><strong>Esercizio 1 (Isometria in alto — Mento sopra la sbarra):</strong> 4 serie x Massimo tempo trattenuto. 🛑 Rec. tra le serie: <strong>1'30"</strong>.</p>
+                  <p class="text-amber-300 font-semibold">⏸ Pausa di transizione tra Esercizio 1 ed Esercizio 2: 2'30".</p>
+                  <p class="text-slate-200"><strong>Esercizio 2 (Trazioni dinamiche assistite con elastico o spinta allenatore):</strong> 4 serie x 5 ripetizioni veloci. 🛑 Rec. tra le serie: <strong>2'00"</strong>.</p>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-500/40 rounded-lg p-2.5 text-emerald-200 font-bold">
+                  🎯 TARGET FINALE: Il mento supera la sbarra senza aiuti o oscillazioni = Prima trazione libera sbloccata!
+                </div>
               </div>
             </div>
           </div>
@@ -2212,19 +2525,27 @@
         container.innerHTML = `
           <div class="card-tactical p-4 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-sm font-black uppercase text-sky-400">🏊 MODULO PISCINA 25m — ACQUATICITÀ & APNEA</h3>
-              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-sky-300">Vasca 25m</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-sky-400">🤿 Apnea, Capovolta & Virate</div>
-                <p class="text-slate-300"><strong>Apnea subacquea:</strong> 6 x 8–12m subacquei rilassati con espiro controllato • 🛑 Rec. 1'00"–1'30".</p>
-                <p class="text-slate-300"><strong>Uscita rapida:</strong> curare capovolta/virata e spinta a parete senza alzare subito la testa.</p>
+              <div>
+                <h3 class="text-sm sm:text-base font-black uppercase text-sky-400">🏊 SEZIONE 4: PROTOCOLLO TECNICO DI ALLENAMENTO IN ACQUA (PISCINA 25mt)</h3>
+                <p class="text-xs text-slate-400">1 seduta specifica a settimana (es. Sabato mattina) in vasca 25m — Lavoro ANAEROBICO ALATTACIDO (alta intensità, basso volume).</p>
               </div>
-              <div class="bg-tactical-950 border border-tactical-700 rounded-xl p-3.5 space-y-1.5">
-                <div class="font-black text-emerald-400">⚡ Ripetute 25m Ritmo Prova</div>
-                <p class="text-slate-300"><strong>Frazioni 25m:</strong> 6–8 x 25m al target del bando (con o senza ostacolo/apnea) • 🛑 Rec. 1'30"–2'00".</p>
-                <p class="text-slate-300"><strong>Defaticamento:</strong> 100–150m nuoto sciolto 🔄 attivo.</p>
+              <span class="text-xs font-mono bg-tactical-800 px-2.5 py-1 rounded-lg text-sky-300">Vasca 25m • Acqua</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="font-black text-sky-400">1–3. RISCALDAMENTO & PIRAMIDI IPOSSICHE</div>
+                <p class="text-slate-200"><strong>1. Riscaldamento Generale:</strong> 100/200 metri misto (crawl–dorso–rana–crawl) sciolto a ritmo leggero.</p>
+                <p class="text-slate-200"><strong>2. Piramide Ipossica Dispari:</strong> respirazione bracciate andata ogni <strong>3–5–7–9–7–5–3</strong>, ritorno sempre ogni 2 bracciate. 🛑 Pausa tecnica: <strong>2'00"</strong> di riposo completo a bordo vasca.</p>
+                <p class="text-slate-200"><strong>3. Piramide Ipossica Pari:</strong> respirazione bracciate andata ogni <strong>4–6–8–10–8–6–4</strong>, ritorno sempre ogni 2 bracciate. 🛑 Pausa tecnica: <strong>3'00"</strong> di riposo completo a bordo vasca.</p>
+              </div>
+
+              <div class="bg-tactical-950 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
+                <div class="font-black text-emerald-400">4–7. VELOCITÀ, SIMULAZIONE & TUFFI</div>
+                <p class="text-slate-200"><strong>4. Blocco Velocità:</strong> 4–5 serie x 25m+25m (12,5m scatto massimale + 12,5m ritmo bando + 25m sciolto). 🛑 Pausa: <strong>1'30"</strong> da fermi tra le serie.</p>
+                <p class="text-slate-200"><strong>5. Simulazione Prova:</strong> 5–6 serie x 25m (9m stile + capovolta + minimo 8mt apnea subacquea + sprint finale se previsto). 🛑 Pausa: <strong>2'30"</strong> completi tra le serie.</p>
+                <p class="text-slate-200"><strong>6. Defaticamento:</strong> 200 metri continui nuoto lentissimo rana o dorso elementare.</p>
+                <p class="text-amber-300 font-bold"><strong>7. Ingresso Verticale:</strong> 4 o 5 tuffi a candela dal bordo/blocco.</p>
               </div>
             </div>
           </div>
@@ -2235,32 +2556,45 @@
     function copyWorkoutToWhatsApp() {
       const c = getActiveContest();
       const lvlNames = [
-        'Livello 0 — Zero Assoluto (Sett. 1-4)',
-        'Livello 1 — Condizionamento (Sett. 5-8)',
-        'Livello 2 — Intermittente (Sett. 9-12)',
-        'Livello 3 — Lattacido & Gara (Sett. 13-16)',
-        'Modulo Piscina 25m'
+        'Fase 0 — Zero Assoluto (Sett. 1–4)',
+        'Fase 1 — Condizionamento & Allunghi (Sett. 5–8)',
+        'Fase 2 — Intermittente & Ritmo Burpees (Sett. 9–12)',
+        'Fase 3 — Picco Lattacido & Minuto Reale (Sett. 13–14)',
+        'Fase 4 — Gittata & Simulazione Gara (Sett. 15–16)',
+        'Protocollo Trazioni da Zero (Step 1 → 3)',
+        'Modulo Piscina 25m — Acquaticità'
       ];
       const levelDetails = {
         0: [
-          '🏃 *Corsa (Galloway):* 20\'-30\' alternando 2\'-4\' corsa blanda + 1\' camminata veloce (🔄 recupero attivo).',
-          '💪 *Forza Base:* 4 serie trazioni/propedeutiche (🛑 rec. 1\'30"-2\'00") + 4x8-12 piegamenti o 6-10 burpees lenti (🛑 rec. 1\'15").'
+          '🏃 *1. Corsa/Camminata (Galloway 24-25\'):* Sett.1: 8x(1\' corsa + 2\' camm.) | Sett.2: 8x(1\'30"+1\'30") | Sett.3: 6x(2\'+2\') | Sett.4: 5x(3\'+2\') 🔄 Attivo (140-155 BPM).',
+          '🏋️ *2. Forza Pura:* Step 1 Prima Trazione (Dead Hang + Scapolari, 🛑 1\'30") o piegamenti facilitati 4x10 (🛑 1\'15").',
+          '🧱 *3. Core:* 3x30" Plank statico (🛑 1\'00").'
         ],
         1: [
-          '🏃 *Corsa & Fartlek:* 25\'-30\' corsa continua + 4 allunghi 80m (🔄 rec. 1\') oppure 8-10 cambi ritmo (1\' medio / 1\' facile 🔄 attivo).',
-          '💪 *Forza & Salti:* 4-5 serie al 60-75% su prove concorso (🛑 rec. 1\'30"-2\'00") + 3x5 balzi/stacchi elastici (🛑 rec. 1\'30").'
+          '🏃 *1. Corsa (Fartlek Girale 25\'):* 5 cicli continui di 3\' allegri (160-170 BPM) + 2\' lenti (~130 BPM) 🔄 Attivo + 2-3\' camminata.',
+          '⚡ *2. Allunghi:* 5x80m progressivi 80-85% (🛑 1\'00" da fermi).',
+          '💪 *3. Forza & Core:* 4xMax Trazioni (o Step 2, 🛑 1\'30") + 4x12 Piegamenti petto a terra (🛑 1\'15") + 3x45" Plank (🛑 1\'00").'
         ],
         2: [
-          `🏃 *Ripetute (${c.runDistance}m):* 5-6x400m a ritmo bando/sicurezza (🛑 rec. passivo 1\'30"-2\'00") oppure 2x(8x30" veloci / 30" jog 🔄 attivo).`,
-          '🔥 *Densità & Forza:* 4-5 serie a tempo (30"-45" burpees/piegamenti) + 5 serie trazioni pulite lontano dal cedimento (🛑 rec. 1\'30"-2\'00").'
+          `🏃 *1. Corsa:* Opzione A: Gibala 10x60" ritmo bando (🛑 60" da fermi) | Opzione B: 6x400m (🛑 1\'40") o 6x500m (🛑 2\'00").`,
+          '🏋️ *2. Forza & Burpees:* 5xMax Trazioni (🛑 1\'30") + 4x30" Burpees veloci (target 9-10 rep, 🛑 1\'30") + 4x1\' Plank (🛑 1\'00").'
         ],
         3: [
-          `🏁 *Gara & Lattacido:* 4x4\' Norvegese (88-92% FCmax, 🔄 rec. attivo 3\') + test ${c.runDistance}m con anticipo -${state.safetyMarginSec}".`,
-          '⚡ *Picco Specifico:* 2-3 prove a tempo (1\' burpees / 2\' piegamenti, 🛑 rec. 3\'00") + richiami tecnici salto/trazioni senza sfinimento.'
+          '🏃 *1. Corsa:* Opzione A: Gibala Nativo 8-10x60" sub-massimali (🛑 75-90") | Opzione B: Piramide 1000-800-600-400-200m (rec. 10\'-8\'-6\'-4\').',
+          '🔥 *2. Forza & Minuto Reale:* 4xMax Trazioni no cedimento (🛑 2\'00") + 3x1\' Burpees max velocità (>18-22 rep, 🛑 2\'00") + 3x45" Plank (🛑 1\'00").'
         ],
         4: [
-          '🤿 *Apnea & Virate:* 6x8-12m subacquei rilassati (🛑 rec. 1\'00"-1\'30") + capovolta/spinta parete controllata.',
-          '⚡ *Ripetute 25m:* 6-8x25m ritmo target concorso (🛑 rec. 1\'30"-2\'00") + 100-150m nuoto sciolto 🔄 attivo.'
+          `🏁 *1. Corsa:* Sedute 1-2: 4x4\' Norvegese (🔄 3\' attivi) oppure Capannelle [400+400+400] / [600+400+200] (🛑 45-60" / 3\') | Seduta 3: Test Reale ${c.runDistance}m.`,
+          '💪 *2. Forza & Tenuta:* 4xMax Trazioni no cedimento (🛑 2\'00") + 3x1\' Burpees (>18-20 rep, 🛑 2\'00") + 3x45" Plank (🛑 1\'00").'
+        ],
+        5: [
+          '🏋️ *Step 1 (Presa):* 4xMax Dead Hang (🛑 1\'30") + 4x10 Trazioni Scapolari (🛑 1\'15"). 🔒 Sbarramento: 45" Dead Hang.',
+          '🏋️ *Step 2 (Eccentrica):* 5x3 Discese 5-7" (🛑 2\'00") + 4x8-10 Orizzontali (🛑 1\'30"). 🔒 Sbarramento: 1 discesa 10".',
+          '🏋️ *Step 3 (Picco):* 4xMax Isometria mento sopra sbarra (🛑 1\'30") + 4x5 Assistite veloci (🛑 2\'00") → Prima trazione libera!'
+        ],
+        6: [
+          '🏊 *1–3. Acqua (25m):* Risc. 100-200m misto + Piramide Ipossica Dispari (3-5-7-9-7-5-3, 🛑 2\') + Pari (4-6-8-10-8-6-4, 🛑 3\').',
+          '⚡ *4–7. Velocità & Gara:* 4-5x(25m+25m, 🛑 1\'30") + 5-6x25m simulazione (9m stile + capovolta + min. 8m apnea + sprint, 🛑 2\'30") + 200m defat. + 4-5 tuffi a candela.'
         ]
       };
 
@@ -2271,12 +2605,12 @@
 
       const details = (levelDetails[state.workoutLevel] || []).join('\n');
       const text = `🏋️‍♂️ *SCHEDA ALLENAMENTO — ${c.name.toUpperCase()}*\n` +
-        `📌 *Livello:* ${lvlNames[state.workoutLevel]}\n` +
+        `📌 *Modulo:* ${lvlNames[state.workoutLevel]}\n` +
         `🏟️ *Pista:* ${state.trackLength}m | *Distanza Gara:* ${c.runDistance}m (Anticipo -${state.safetyMarginSec}")\n` +
         `🔵 *Corsa Maschi:* Max ${formatTime(c.run.mMax)} / Min ${formatTime(c.run.mMin)}\n` +
         `🌸 *Corsa Femmine:* Max ${formatTime(c.run.fMax)} / Min ${formatTime(c.run.fMin)}\n` +
         (activeEventsText ? `\n🎯 *Altre Prove Bando:*\n${activeEventsText}\n` : '') +
-        `\n📋 *Lavoro del Giorno:*\n${details}\n\n` +
+        `\n📋 *Programma del Giorno:*\n${details}\n\n` +
         `🔄 *Recupero Attivo:* non ci si ferma.\n` +
         `🛑 *Recupero Passivo:* fermo in piedi (no seduto).`;
 
@@ -2387,7 +2721,25 @@
         clearInterval(swInterval);
         btn.textContent = '▶ RIPRENDI';
         btn.className = 'btn-press py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-lg';
+        document.getElementById('stopwatch-lap-info').textContent = 'Cronometro in pausa — Premi RIPRENDI o RESET';
       }
+    }
+
+    function recalculateStopwatchLaps() {
+      const c = getActiveContest();
+      swLaps = swLaps.map(l => {
+        const distCovered = Math.min(c.runDistance, l.lapNum * state.trackLength);
+        const mTargetSec = (c.run.mMin / c.runDistance) * distCovered;
+        const fTargetSec = (c.run.fMin / c.runDistance) * distCovered;
+        const elapsedSec = l.totalMs / 1000;
+        return {
+          ...l,
+          distCovered,
+          mDiffSec: Math.round(elapsedSec - mTargetSec),
+          fDiffSec: Math.round(elapsedSec - fTargetSec)
+        };
+      });
+      renderLapsList();
     }
 
     function recordLap() {
@@ -2735,14 +3087,16 @@
       'Fase 0 — Zero Assoluto (Sett. 1-4)',
       'Fase 1 — Condizionamento (Sett. 5-8)',
       'Fase 2 — Intermittente (Sett. 9-12)',
-      'Fase 3/4 — Lattacido & Gara (Sett. 13-16)'
+      'Fase 3 — Picco Lattacido (Sett. 13-14)',
+      'Fase 4 — Gittata & Gara (Sett. 15-16)'
     ];
 
     const SHORT_PHASE_LABELS = [
-      'Fase 0 (Base/Zero)',
+      'Fase 0 (Zero)',
       'Fase 1 (Condiz.)',
       'Fase 2 (Intermitt.)',
-      'Fase 3/4 (Gara)'
+      'Fase 3 (Lattacido)',
+      'Fase 4 (Gara)'
     ];
 
     const ALL_PHASE_EVENT_META = [
@@ -2770,9 +3124,9 @@
     function getAthleteEventLevel(athlete, eventKey) {
       if (athlete && athlete.eventLevels && athlete.eventLevels[eventKey] !== undefined && athlete.eventLevels[eventKey] !== null) {
         const parsed = parseInt(athlete.eventLevels[eventKey], 10);
-        if (!isNaN(parsed)) return Math.min(3, Math.max(0, parsed));
+        if (!isNaN(parsed)) return Math.min(4, Math.max(0, parsed));
       }
-      return Math.min(3, Math.max(0, parseInt(athlete?.level ?? 0, 10) || 0));
+      return Math.min(4, Math.max(0, parseInt(athlete?.level ?? 0, 10) || 0));
     }
 
     function renderAthleteEventLevelsForm(existingEventLevels = null) {
@@ -2929,15 +3283,15 @@
 
     function getGapActionPlan(eventKey, contest) {
       const plans = {
-        run: `Intensifica frazioni ritmo gara (Gibala / 400m) + 1 lavoro aerobico continuo o 4x4 Norvegese; controlla i passaggi in pista con l'anticipo di sicurezza.`,
-        sprint100: `Inserisci allunghi progressivi (60-80m), partenze dai blocchi o in piedi con reazione visiva/acustica e curvilinea/rettilineo a tecnica decontratta con recupero passivo completo.`,
-        pushups: `Aumenta il volume tecnico a terra (serie a ripetizioni controllate lontano dal cedimento, ritmo costante e pausa passiva 1'15"-1'30") + core/spalle.`,
-        highjump: `Inserisci sedute di pliometria leggera, stacchi reattivi, skip/balzi elastici e tecnica di stacco/valicamento senza affaticare eccessivamente le gambe.`,
+        run: `Intensifica frazioni ritmo gara (Gibala 2011/2009, 400m/500m, Piramide Lattacida e 4x4 Norvegese / Capannelle); controlla i passaggi in pista con l'anticipo di sicurezza.`,
+        sprint100: `Inserisci allunghi progressivi (80m all'80-85%), partenze da fermo con reazione rapida e ripetute sui 60-100m con recupero passivo completo.`,
+        pushups: `Aumenta il volume tecnico a terra (4x10-12 petto a terra, poi serie continue al 60-75% lontano dal cedimento con pausa passiva 1'15"-1'30") + Plank core.`,
+        highjump: `Inserisci pliometria leggera, stacchi reattivi, skip/balzi elastici e tecnica di stacco/valicamento senza affaticare eccessivamente le gambe.`,
         longjump: `Lavora su balzi a piedi pari, esplosività arti inferiori, spinta d'anca/braccia e precisione in stacco e chiusura in avanti.`,
-        pullups: `Attiva o intensifica il protocollo alla sbarra (Step 1-3, eccentriche/orizzontali o serie controllate con pausa passiva 1'30"-2'00" evitando il cedimento).`,
-        swim: `Dedica 1 seduta in vasca da 25m su virate/capovolta, apnea subacquea (min. 8m se prevista) e scatti frazionati 12,5m + 12,5m con recuperi completi.`,
-        burpees: `Lavora su serie a tempo (30" poi 1') con ritmo regolare e pausa passiva 1'30"-2'00" per tolleranza al lattato e fluidità petto-a-terra + salto.`,
-        abs: `Inserisci blocchi mirati di core/addominali a ritmo costante o isometria/dinamica con recuperi controllati e postura pulita.`
+        pullups: `Attiva o intensifica il Protocollo Trazioni da Zero (Step 1: Dead Hang 45" + Scapolari → Step 2: Eccentriche 5-7" + Orizzontali → Step 3: Isometria + Assistite, rec. 1'30"-2'00").`,
+        swim: `Dedica 1 seduta in vasca da 25m: Piramide Ipossica Dispari (3-5-7-9-7-5-3) e Pari (4-6-8-10-8-6-4), blocco velocità 25m+25m e simulazione 9m stile + capovolta + min. 8m apnea subacquea.`,
+        burpees: `Progressione metabolica: prima 4x12 piegamenti petto a terra, poi 4x30" Burpees veloci (target 9-10 rep, rec. 1'30"), infine 3x1' reale alla massima velocità (>18-22 rep, rec. 2'00").`,
+        abs: `Inserisci blocchi mirati di Plank addominale statico (3x30" → 3x45" → 4x1' con recupero passivo 1'00" da fermi) per stabilità totale.`
       };
       return plans[eventKey] || `Aumenta la frequenza specifica di lavoro su questa prova del bando (${contest.name}) monitorando i progressi nei prossimi test.`;
     }
@@ -3026,7 +3380,7 @@
             return {
               key: req.key,
               label: req.label,
-              status: req.optional ? 'improve' : 'improve',
+              status: 'improve',
               badge: req.optional ? '✨ BONUS PARZIALE' : '⚠️ IDONEO / GAP PUNTEGGIO MAX',
               badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
               gapText: `Rilevato ${lastTest.displayValue} → Gap per Max (${req.fmt(req.maxVal)}): +${diffToMax}"`,
@@ -3236,7 +3590,7 @@
           document.getElementById('ath-surname').value = '';
           document.getElementById('ath-gender').value = state.genderFilter === 'female' ? 'female' : 'male';
           document.getElementById('ath-age').value = '';
-          const defaultLvl = state.workoutLevel <= 3 ? state.workoutLevel : 0;
+          const defaultLvl = state.workoutLevel <= 4 ? state.workoutLevel : 0;
           document.getElementById('ath-level').value = String(defaultLvl);
           document.getElementById('ath-contest').value = state.activeContestId;
           document.getElementById('ath-notes').value = '';
@@ -3716,7 +4070,7 @@
       if (isIos) {
         showToast('Su iPhone/iPad: tocca Condividi (↑) → "Aggiungi a schermata Home".', 'warning');
       } else {
-        showToast('Usa "💾 Scarica .HTML" per salvarla sul dispositivo oppure menu browser (⋮) → "Aggiungi a schermata Home".', 'warning');
+        showToast('Premi Ctrl+S per salvarla sul PC oppure menu browser (⋮) → "Aggiungi a schermata Home".', 'warning');
       }
     }
 
