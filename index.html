@@ -413,7 +413,7 @@
             <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">1. Risc.: 10' corsa lentissima + 5' mobilità</span>
             <span class="px-2 py-0.5 rounded bg-sky-950/60 border border-sky-500/30 text-sky-200">2. Corsa / Intermittente (gambe fresche)</span>
             <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">3. Allunghi (solo Fase 1)</span>
-            <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/30 text-amber-200">4. Forza Pura (Trazioni / Piegamenti / Salti / Facoltative)</span>
+            <span class="px-2 py-0.5 rounded bg-amber-950/60 border border-amber-500/30 text-amber-200">4. Forza Pura (Trazioni / Piegamenti / Salti)</span>
             <span class="px-2 py-0.5 rounded bg-rose-950/60 border border-rose-500/30 text-rose-200">5. Forza Esplosiva (Burpees)</span>
             <span class="px-2 py-0.5 rounded bg-tactical-800 border border-tactical-700">6. Core (Plank)</span>
             <span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-200">7. Defaticamento: 5' camminata + stretching</span>
@@ -467,7 +467,7 @@
                 <option value="rip_500">Fase 2 • Ripetute 500m: 6 serie [Corsa + 2'00" Passivo 🛑]</option>
               </optgroup>
               <optgroup label="🔴 Fase 3 — Piramidale Lattacido, Gibala & 1' Reale">
-                <option value="piramidale_lattacido" selected>🔴 Fase 3 • Piramidale [1000m rec 10' → 800m rec 8' → 600m rec 6' → 400m rec 4' → 200m 🛑]</option>
+                <option value="piramidale_lattacido">🔴 Fase 3 • Piramidale [1000m rec 10' → 800m rec 8' → 600m rec 6' → 400m rec 4' → 200m 🛑]</option>
                 <option value="gibala60_nativo">Fase 3 • Gibala 2009 Nativo: 10 serie [60" Sprint Sub-Max + 75" Passivo 🛑]</option>
                 <option value="burpees1m">Fase 3 • Burpees 1' Reale: 3 serie [60" Max + 120" Passivo 🛑]</option>
               </optgroup>
@@ -483,12 +483,12 @@
 
         <div id="guided-protocol-info" class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div id="guided-protocol-desc">Seleziona o avvia il protocollo per seguire fasi e recuperi in automatico.</div>
-          <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg shrink-0">Ciclo 1/1</span>
+          <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg shrink-0">Blocco 1/8</span>
         </div>
 
         <div id="guided-phase-box" class="bg-tactical-950 border-2 border-amber-500/50 rounded-2xl p-5 sm:p-6 text-center transition-colors">
           <div id="guided-phase-label" class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 mb-1">FASE PRONTA</div>
-          <div id="guided-phase-display" class="font-mono text-5xl sm:text-6xl font-black text-white">04:20</div>
+          <div id="guided-phase-display" class="font-mono text-5xl sm:text-6xl font-black text-white">01:00</div>
           <div id="guided-next-hint" class="text-xs text-slate-400 mt-2">Premi AVVIA per partire</div>
         </div>
 
@@ -781,6 +781,20 @@
             <option value="male">🔵 Solo Maschi</option>
             <option value="female">🌸 Solo Femmine</option>
           </select>
+          <button onclick="exportBackupJson()" class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 font-bold text-xs px-3 py-2 rounded-xl">
+            📤 Backup
+          </button>
+          <label class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-emerald-500/40 text-emerald-300 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
+            📥 Ripristina
+            <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+          </label>
+          <button onclick="exportAthletesCsv()" class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-amber-500/40 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl">
+            📊 Esporta CSV
+          </button>
+          <label class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-purple-500/40 text-purple-300 font-bold text-xs px-3 py-2 rounded-xl cursor-pointer">
+            📄 Importa CSV
+            <input type="file" accept=".csv,text/csv" onchange="importAthletesCsv(event)" class="hidden" />
+          </label>
           <button onclick="toggleBackupCsvDrawer()" id="backup-csv-toggle-btn" class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 font-extrabold text-xs px-3 py-2 rounded-xl">
             💾 Backup & CSV ▼
           </button>
@@ -1281,7 +1295,7 @@
         run: { mMin: 240, mMax: 200, fMin: 240, fMax: 200 },
         events: {
           highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 120, mMax: 145, fMin: 120, fMax: 145, note: 'Tabella unica ATPI: min 120cm → max 145cm (fino a 3 pt)' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, fMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep (fino a 3 pt)' },
+          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 25, mMax: 45, note: 'Tabella unica ATPI: min 25 → max 45 rep (fino a 3 pt)' },
           sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12, fMin: 16, fMax: 12, optional: true, note: 'Facoltativa ATPI (a scelta con Nuoto): non esclude, fino a 3 pt' },
           swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 22, fMax: 15, optional: true, note: 'Facoltativa ATPI (a scelta con 100m): non esclude, fino a 3 pt' },
           pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
@@ -2434,14 +2448,13 @@
     }
 
     function renderRunExerciseCard(c, runSel, m200Max, m200Min, f200Max, f200Min, m400Max, m400Min, f400Max, f400Min, m500Max, m500Min, f500Max, f500Min, m600Max, m600Min, f600Max, f600Min, m800Max, m800Min, f800Max, f800Min, m1000Max, m1000Min, f1000Max, f1000Min, mDist60Max, mDist60Min, fDist60Max, fDist60Min) {
-      const runDist = Number(c.runDistance) || 1000;
       const selectHtml = `
         <select aria-label="Fase o tipo di lavoro corsa" onchange="setCardExerciseSelection('run', this.value)" class="bg-tactical-900 border border-sky-500/50 text-sky-200 font-bold text-[11px] rounded-lg px-2 py-1 outline-none cursor-pointer">
           <option value="0" ${runSel === '0' ? 'selected' : ''}>Fase 0 • Galloway (Sett. 1–4)</option>
           <option value="1" ${runSel === '1' ? 'selected' : ''}>Fase 1 • Fartlek Girale 25'</option>
           <option value="2" ${runSel === '2' ? 'selected' : ''}>Fase 2 • Gibala 2011 / 400–500m</option>
           <option value="3" ${runSel === '3' ? 'selected' : ''}>Fase 3 • Gibala 2009 / Piramide</option>
-          <option value="4" ${runSel === '4' ? 'selected' : ''}>Fase 4 • 4x4 Norvegese / Prova ${runDist}m</option>
+          <option value="4" ${runSel === '4' ? 'selected' : ''}>Fase 4 • 4x4 Norvegese / Capannelle / Test</option>
         </select>
       `;
 
@@ -2500,15 +2513,15 @@
             <p class="text-emerald-300 font-bold">🔄 Recupero ATTIVO di 3' corsa molto blanda o camminata veloce continua (senza fermarsi). ❤️ Spinta 175–185 BPM / Rec. 130–140 BPM.</p>
           </div>
           <div class="bg-tactical-900/90 border border-tactical-800 rounded-lg p-2.5 space-y-1 font-mono text-[11px]">
-            <div class="font-bold text-amber-300 font-sans text-xs">Opzione B (Format Pista / Capannelle — 2/3 serie totali):</div>
+            <div class="font-bold text-amber-300 font-sans text-xs">Opzione B (Format Capannelle — 2/3 serie totali):</div>
             <p class="text-slate-200"><strong>Schema 1 [400m + 400m + 400m]:</strong> 🔵 M [${m400Max}–${m400Min}] | 🌸 F [${f400Max}–${f400Min}]</p>
             <p class="text-slate-200"><strong>Schema 2 [600m + 400m + 200m]:</strong> 🔵 M 600m [${m600Max}–${m600Min}] + 400m [${m400Max}–${m400Min}] + 200m [${m200Max}–${m200Min}] | 🌸 F 600m [${f600Max}–${f600Min}] + 400m [${f400Max}–${f400Min}] + 200m [${f200Max}–${f200Min}]</p>
             <p class="text-rose-300 font-sans font-bold">🛑 Recuperi: 45"–60" passivi tra frazioni e 3'00" completi tra serie.</p>
           </div>
           <div class="bg-tactical-900/90 border border-amber-500/30 rounded-lg p-2.5 space-y-1">
-            <div class="font-bold text-amber-300">Simulazione Test Reale ${runDist}m (Seduta 3):</div>
-            <p class="text-slate-300">${getTrackStartGuidance(runDist, state.trackLength)}</p>
-            <p class="text-emerald-300 font-mono font-bold">🎯 Target ${runDist}m: 🔵 M ≤ ${formatTime(c.run.mMin)} (Max ${formatTime(c.run.mMax)}) | 🌸 F ≤ ${formatTime(c.run.fMin)} (Max ${formatTime(c.run.fMax)})</p>
+            <div class="font-bold text-amber-300">Simulazione Test Reale ${c.runDistance}m (Seduta 3):</div>
+            <p class="text-slate-300">${getTrackStartGuidance(c.runDistance, state.trackLength)}</p>
+            <p class="text-emerald-300 font-mono font-bold">🎯 Target: 🔵 M ≤ ${formatTime(c.run.mMin)} (Max ${formatTime(c.run.mMax)}) | 🌸 F ≤ ${formatTime(c.run.fMin)} (Max ${formatTime(c.run.fMax)})</p>
           </div>
         `;
       }
@@ -2516,7 +2529,7 @@
       return `
         <div class="bg-tactical-950 border border-sky-500/30 rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="font-black text-sky-400">🏃 CORSA & RITMI (${runDist}m)</div>
+            <div class="font-black text-sky-400">🏃 CORSA & RITMI</div>
             ${selectHtml}
           </div>
           ${bodyHtml}
@@ -2526,7 +2539,6 @@
 
     function renderStrengthExerciseCard(c, strSel) {
       const evs = c.events || {};
-      const optionalEvents = Object.values(evs).filter(e => e.active && e.optional);
       const selectHtml = `
         <select aria-label="Fase o step forza pura" onchange="setCardExerciseSelection('strength', this.value)" class="bg-tactical-900 border border-amber-500/50 text-amber-200 font-bold text-[11px] rounded-lg px-2 py-1 outline-none cursor-pointer">
           <option value="0" ${strSel === '0' ? 'selected' : ''}>Fase 0 • Base Iniziale</option>
@@ -2534,7 +2546,6 @@
           <option value="2" ${strSel === '2' ? 'selected' : ''}>Fase 2 • Densità / Ritmo</option>
           <option value="3" ${strSel === '3' ? 'selected' : ''}>Fase 3 • Stabilità / Tenuta</option>
           <option value="4" ${strSel === '4' ? 'selected' : ''}>Fase 4 • Mantenimento / Gara</option>
-          <option value="optional" ${strSel === 'optional' ? 'selected' : ''}>✨ Prove Facoltative Bando</option>
           <option value="step1" ${strSel === 'step1' ? 'selected' : ''}>Trazioni Zero • Step 1 (Presa)</option>
           <option value="step2" ${strSel === 'step2' ? 'selected' : ''}>Trazioni Zero • Step 2 (Eccentrica)</option>
           <option value="step3" ${strSel === 'step3' ? 'selected' : ''}>Trazioni Zero • Step 3 (Picco)</option>
@@ -2542,19 +2553,7 @@
       `;
 
       let contentHtml = '';
-      if (strSel === 'optional') {
-        if (optionalEvents.length > 0) {
-          contentHtml = optionalEvents.map(ev => `
-            <div class="bg-tactical-900/90 border border-sky-500/30 rounded-lg p-2.5 space-y-1">
-              <div class="font-bold text-sky-300">✨ ${escapeHtml(ev.label)}</div>
-              <p class="text-slate-200 font-mono text-[11px]">🔵 M: ${ev.mMin}${ev.unit} → ${ev.mMax}${ev.unit} | 🌸 F: ${ev.fMin}${ev.unit} → ${ev.fMax}${ev.unit}</p>
-              ${ev.note ? `<p class="text-[11px] text-slate-400">${escapeHtml(ev.note)}</p>` : ''}
-            </div>
-          `).join('');
-        } else {
-          contentHtml = `<p class="text-slate-300">Nessuna prova facoltativa prevista per <strong>${escapeHtml(c.name)}</strong>. Concentrati sulle prove obbligatorie del bando.</p>`;
-        }
-      } else if (strSel === 'step1') {
+      if (strSel === 'step1') {
         contentHtml = `
           <p class="text-slate-200"><strong>Esercizio 1 (Dead Hang):</strong> 4 serie x Massimo tempo appesi con spalle attive. 🛑 Rec. tra le serie: <strong>1'30"</strong>.</p>
           <p class="text-amber-300 font-semibold">⏸ Pausa di transizione tra gli esercizi: 2'00".</p>
@@ -2897,7 +2896,7 @@
           '🔥 *2. Forza & Minuto Reale:* 4xMax Trazioni no cedimento (🛑 2\'00") + 3x1\' Burpees max velocità (>18-22 rep, 🛑 2\'00") + 3x45" Plank (🛑 1\'00").'
         ],
         4: [
-          `🏁 *1. Corsa:* Sedute 1-2: 4x4\' Norvegese (🔄 3\' attivi) oppure schema pista [400+400+400] / [600+400+200] (🛑 45-60" / 3\') | Seduta 3: Test Reale ${c.runDistance}m.`,
+          `🏁 *1. Corsa:* Sedute 1-2: 4x4\' Norvegese (🔄 3\' attivi) oppure Capannelle [400+400+400] / [600+400+200] (🛑 45-60" / 3\') | Seduta 3: Test Reale ${c.runDistance}m.`,
           '💪 *2. Forza & Tenuta:* 4xMax Trazioni no cedimento (🛑 2\'00") + 3x1\' Burpees (>18-20 rep, 🛑 2\'00") + 3x45" Plank (🛑 1\'00").'
         ],
         5: [
@@ -3450,29 +3449,29 @@
         ]
       },
       capannelle_400x3: {
-        name: 'Fase 4 • Schema Pista [400+400+400m]',
+        name: 'Fase 4 • Format Capannelle [400+400+400m]',
         cycles: 3,
         summary: '3 serie di [400m + 400m + 400m]: recupero 🛑 PASSIVO 50" tra frazioni e 3\'00" tra serie.',
         steps: [
-          { sec: 95, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 1/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
+          { sec: 95, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 1/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
           { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50" TRA FRAZIONI', nextText: 'Poi FRAZIONE 2/3 (400m)' },
-          { sec: 95, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 2/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
+          { sec: 95, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 2/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
           { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50" TRA FRAZIONI', nextText: 'Poi FRAZIONE 3/3 (400m)' },
-          { sec: 95, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 3/3 (400m)', nextText: 'Poi 3\'00" Recupero Passivo 🛑 tra serie' },
-          { sec: 180, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 3\'00" TRA SERIE', nextText: 'Poi prossima serie' }
+          { sec: 95, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 3/3 (400m)', nextText: 'Poi 3\'00" Recupero Passivo 🛑 tra serie' },
+          { sec: 180, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 3\'00" TRA SERIE', nextText: 'Poi prossima serie Capannelle' }
         ]
       },
       capannelle_642: {
-        name: 'Fase 4 • Schema Pista [600+400+200m]',
+        name: 'Fase 4 • Format Capannelle [600+400+200m]',
         cycles: 3,
         summary: '3 serie di [600m + 400m + 200m]: recupero 🛑 PASSIVO 50" tra frazioni e 3\'00" tra serie.',
         steps: [
-          { sec: 145, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 1/3 (600m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
+          { sec: 145, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 1/3 (600m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
           { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50" TRA FRAZIONI', nextText: 'Poi FRAZIONE 2/3 (400m)' },
-          { sec: 95, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 2/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
+          { sec: 95, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 2/3 (400m)', nextText: 'Poi 50" Recupero Passivo 🛑 tra frazioni' },
           { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50" TRA FRAZIONI', nextText: 'Poi FRAZIONE 3/3 (200m)' },
-          { sec: 45, mode: 'work', label: '🏁 SCHEMA PISTA — FRAZIONE 3/3 (200m)', nextText: 'Poi 3\'00" Recupero Passivo 🛑 tra serie' },
-          { sec: 180, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 3\'00" TRA SERIE', nextText: 'Poi prossima serie' }
+          { sec: 45, mode: 'work', label: '🏁 CAPANNELLE — FRAZIONE 3/3 (200m)', nextText: 'Poi 3\'00" Recupero Passivo 🛑 tra serie' },
+          { sec: 180, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 3\'00" TRA SERIE', nextText: 'Poi prossima serie Capannelle' }
         ]
       },
       test_finale_1200: {
@@ -4203,7 +4202,7 @@
 
     function getGapActionPlan(eventKey, contest) {
       const plans = {
-        run: `Intensifica frazioni ritmo gara (Gibala 2011/2009, 400m/500m, Piramide Lattacida e 4x4 Norvegese / format pista); controlla i passaggi in pista con l'anticipo di sicurezza.`,
+        run: `Intensifica frazioni ritmo gara (Gibala 2011/2009, 400m/500m, Piramide Lattacida e 4x4 Norvegese / Capannelle); controlla i passaggi in pista con l'anticipo di sicurezza.`,
         sprint100: `Inserisci allunghi progressivi (80m all'80-85%), partenze da fermo con reazione rapida e ripetute sui 60-100m con recupero passivo completo.`,
         pushups: `Aumenta il volume tecnico a terra (4x10-12 petto a terra, poi serie continue al 60-75% lontano dal cedimento con pausa passiva 1'15"-1'30") + Plank core.`,
         highjump: `Inserisci pliometria leggera, stacchi reattivi, skip/balzi elastici e tecnica di stacco/valicamento senza affaticare eccessivamente le gambe.`,
@@ -5279,7 +5278,6 @@
           selectorFn();
         }
         renderAll();
-        renderGuidedProtocolUI(false);
         if (state.firebaseConfig) {
           pullFromFirebaseNow();
         }
