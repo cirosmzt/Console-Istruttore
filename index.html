@@ -177,6 +177,12 @@
           <label class="block font-bold text-slate-300 mb-1">Spazio / Codice Workspace Condiviso</label>
           <input type="text" id="fb-workspace-input" value="istruttore_principale" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-mono outline-none" />
         </div>
+        <div class="bg-tactical-950/90 border border-sky-500/25 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+          <div class="font-black text-sky-300 uppercase">Come far comunicare PC e Telefono:</div>
+          <div>1. Apri questa finestra sia su <strong>PC</strong> che su <strong>Telefono</strong>.</div>
+          <div>2. Incolla lo <strong>stesso</strong> <code>firebaseConfig</code> e scrivi lo <strong>stesso</strong> Nome spazio (es. <code>ciro_campo</code>).</div>
+          <div>3. Premi <strong>Salva &amp; Connetti</strong> su entrambi, poi usa <strong>🔄 Allinea</strong> o <strong>⬇ Scarica Ora</strong>.</div>
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-tactical-800">
           <button onclick="disconnectFirebase()" class="btn-press px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30 font-bold">Disconnetti Cloud</button>
           <div class="flex items-center gap-2">
@@ -238,32 +244,32 @@
   <header class="bg-tactical-900/95 backdrop-blur-md border-b border-tactical-800 sticky top-0 z-30 shadow-lg">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-tactical-950 font-black text-lg shadow">
-              ⏱️
-            </div>
-            <div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase">Console Istruttore</h1>
-            <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">v2.6</span>
-            <span id="role-mode-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600">👁️ SOLO LETTURA</span>
-            <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700">☁️ Locale</span>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500 flex items-center justify-center text-tactical-950 font-black text-lg shadow">
+            ⏱️
           </div>
-          <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v2.6</span></p>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v2.6</span>
+              <span id="role-mode-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 shrink-0">👁️ SOLO LETTURA</span>
+              <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v2.6</span></p>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 flex-wrap no-print">
-          <select id="contest-selector" onchange="onContestSelectorChange(this.value)" class="bg-tactical-950 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl px-2.5 py-2 outline-none max-w-[200px] sm:max-w-[260px]"></select>
-          <button onclick="openAuthModal()" id="desktop-lock-btn" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-300 border border-amber-500/40 font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
+          <select id="contest-selector" onchange="onContestSelectorChange(this.value)" class="bg-tactical-950 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl px-2.5 py-2 outline-none flex-1 md:flex-initial min-w-0 sm:max-w-[260px]"></select>
+          <button onclick="openAuthModal()" id="desktop-lock-btn" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-300 border border-amber-500/40 font-extrabold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0">
             <span>🔒</span><span>Sblocca</span>
           </button>
-          <button onclick="openFirebaseModal()" class="btn-press bg-sky-950/70 hover:bg-sky-900/70 text-sky-300 border border-sky-500/40 font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5" title="Configura spazio Cloud Firebase">
+          <button onclick="openFirebaseModal()" class="btn-press bg-sky-950/70 hover:bg-sky-900/70 text-sky-300 border border-sky-500/40 font-extrabold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0" title="Configura spazio Cloud Firebase">
             <span>☁️</span><span>Cloud</span>
           </button>
-          <button onclick="syncNowBetweenDevices()" id="sync-now-btn" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 shadow" title="Allinea dati tra PC e smartphone">
+          <button onclick="syncNowBetweenDevices()" id="sync-now-btn" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shadow shrink-0" title="Allinea dati tra PC e smartphone">
             <span>🔄</span><span>Allinea</span>
           </button>
-          <button onclick="openConfigModal()" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-slate-200 border border-tactical-700 font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5" title="Configura o crea bando">
+          <button onclick="openConfigModal()" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-slate-200 border border-tactical-700 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0" title="Configura o crea bando">
             <span>⚙️</span><span class="hidden sm:inline">Bando</span>
           </button>
         </div>
