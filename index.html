@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Console Istruttore" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v2.6)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v2.7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,11 +251,11 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v2.6</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v2.7</span>
               <span id="role-mode-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 shrink-0">👁️ SOLO LETTURA</span>
               <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</span>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v2.6</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v2.7</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -884,12 +884,12 @@
             </div>
           </div>
         </div>
-        <div id="ath-hr-preview-box" class="bg-tactical-950/90 border border-rose-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div>
-            <span class="font-black text-rose-400 uppercase">❤️ Frequenza Cardiaca Massima (220 - Età):</span>
-            <span id="ath-hr-preview-value" class="font-mono font-black text-white ml-1.5">— BPM</span>
+        <div class="bg-tactical-950/80 border border-tactical-700 rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="font-black text-amber-400 uppercase tracking-wider text-[11px]">🎯 Livello / Fase & Risultato Test per Singola Prova</span>
+            <span class="text-[10px] text-slate-400">Calibrato sulle prove del concorso</span>
           </div>
-          <span id="ath-hr-preview-zones" class="text-[11px] font-mono text-slate-400">Inserisci data di nascita o età</span>
+          <div id="ath-event-levels-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
         <div>
           <label class="block font-bold text-slate-300 mb-1">Fase Generale / Base</label>
@@ -1153,7 +1153,7 @@
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '2.6';
+    const APP_VERSION = '2.7';
     const DEFAULT_CONTESTS = [
       {
         id: 'vvf',
@@ -1704,7 +1704,6 @@
         contests: state.contests,
         athletes: state.athletes,
         activeContestId: state.activeContestId,
-        trackLength: state.trackLength,
         safetyMarginSec: state.safetyMarginSec
       });
     }
@@ -1867,7 +1866,6 @@
           contests: Array.isArray(data.contests) && data.contests.length > 0 ? data.contests : state.contests,
           athletes: Array.isArray(data.athletes) ? data.athletes : state.athletes,
           activeContestId: data.activeContestId || state.activeContestId,
-          trackLength: data.trackLength || state.trackLength,
           safetyMarginSec: data.safetyMarginSec !== undefined ? data.safetyMarginSec : state.safetyMarginSec
         });
 
@@ -1878,7 +1876,6 @@
           if (!state.selectedAthleteId && state.athletes.length > 0) state.selectedAthleteId = state.athletes[0].id;
         }
         if (data.activeContestId) state.activeContestId = data.activeContestId;
-        if (data.trackLength) state.trackLength = data.trackLength;
         if (data.safetyMarginSec !== undefined) state.safetyMarginSec = data.safetyMarginSec;
 
         state.firebaseStatus = 'connected';
@@ -2281,10 +2278,12 @@
     }
 
     function setTrackLength(meters) {
-      state.trackLength = meters;
-      saveToStorage(false);
+      state.trackLength = Number(meters) || 250;
+      const swSel = document.getElementById('sw-track-select');
+      if (swSel) swSel.value = String(state.trackLength);
+      saveToStorage(true);
       renderPistaTab();
-      showToast(`Anello impostato su ${meters}m`);
+      showToast(`Anello impostato su ${state.trackLength}m`);
     }
 
     function setGenderFilter(gender) {
@@ -2787,51 +2786,134 @@
       listEl.innerHTML = filtered.map(a => `
         <button onclick="selectAthlete('${a.id}')" class="w-full text-left btn-press p-3.5 rounded-2xl border transition ${a.id === state.selectedAthleteId ? 'bg-amber-500/15 border-amber-500' : 'card-tactical'}">
           <div class="font-black text-sm text-white">${a.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(a.name)} ${escapeHtml(a.surname)}</div>
-          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0} • ${(a.tests || []).length} test</div>
+          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0}${a.age ? ` • ${a.age} anni` : ''} • ${(a.tests || []).length} test</div>
         </button>
       `).join('');
       const sel = state.athletes.find(a => a.id === state.selectedAthleteId) || filtered[0];
       const c = state.contests.find(x => x.id === sel.contestId) || getActiveContest();
+      const phaseNames = ['Fase 0 (Base)', 'Fase 1 (Condiz.)', 'Fase 2 (Interm.)', 'Fase 3 (Lattacido)', 'Fase 4 (Gara)'];
+      const eventItems = [
+        { key: 'run', label: `🏃 Corsa (${c.runDistance}m)` },
+        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({ key: k, label: ev.label }))
+      ];
+      const evResults = sel.eventResults || {};
+      const evLevels = sel.eventLevels || {};
+
       detailEl.innerHTML = `
-        <div class="card-tactical p-4 sm:p-5 space-y-3 text-xs">
+        <div class="card-tactical p-4 sm:p-5 space-y-3.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tactical-700 pb-3">
             <div>
-              <h3 class="text-base font-black text-white">${escapeHtml(sel.name)} ${escapeHtml(sel.surname)}</h3>
+              <h3 class="text-base font-black text-white">${sel.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(sel.name)} ${escapeHtml(sel.surname)}</h3>
               <div class="text-slate-400">Concorso: <strong class="text-slate-200">${escapeHtml(c.name)}</strong></div>
+              <div class="text-[11px] text-slate-300 mt-0.5 font-mono">
+                ${sel.birthdate ? `Nascita: ${escapeHtml(sel.birthdate)} • ` : ''}${sel.age ? `Età: <strong>${sel.age} anni</strong> • ` : ''}${sel.fcMax ? `FCmax: <strong class="text-rose-400">${sel.fcMax} BPM</strong> • ` : ''}Fase Base: <strong class="text-amber-300">${phaseNames[sel.level || 0] || 'Fase 0'}</strong>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="openTestModal('${sel.id}')" class="btn-press bg-emerald-600 text-white font-black px-3 py-1.5 rounded-xl">+ Nuovo Test</button>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="sendAthleteCardToWhatsApp('${sel.id}')" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 rounded-xl shadow">📲 WhatsApp</button>
+              <button onclick="openTestModal('${sel.id}')" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black px-3 py-1.5 rounded-xl">+ Nuovo Test</button>
               <button onclick="openAthleteModal('${sel.id}')" class="btn-press bg-tactical-800 text-amber-300 border border-tactical-700 font-bold px-3 py-1.5 rounded-xl">✏️ Modifica</button>
               <button onclick="deleteAthlete('${sel.id}')" class="btn-press bg-rose-950/60 text-rose-300 border border-rose-500/30 font-bold px-3 py-1.5 rounded-xl">Elimina</button>
             </div>
           </div>
-          <p class="text-slate-200">${escapeHtml(sel.notes || 'Nessuna nota.')}</p>
-          <div class="space-y-2 pt-2">
-            <div class="font-black text-emerald-400 uppercase">Storico Test (${(sel.tests || []).length})</div>
-            ${(sel.tests || []).map(t => `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex justify-between"><span>${escapeHtml(t.date)} • <strong>${escapeHtml(t.eventKey)}</strong>: <span class="text-amber-300 font-mono">${escapeHtml(t.displayValue)}</span></span><span class="text-slate-400">${escapeHtml(t.notes || '')}</span></div>`).join('') || '<div class="text-slate-500">Nessun test registrato.</div>'}
+
+          <div class="space-y-2">
+            <div class="font-black text-amber-400 uppercase text-[11px]">🎯 Specchietto Prove Concorso — Fase & Risultato Rilevato</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${eventItems.map(item => {
+                const ph = evLevels[item.key] !== undefined ? parseInt(evLevels[item.key], 10) : (sel.level || 0);
+                const resVal = evResults[item.key] ? String(evResults[item.key]).trim() : '';
+                return `
+                  <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-200 truncate">${escapeHtml(item.label)}</div>
+                      <div class="text-[11px] text-amber-300">${phaseNames[ph] || 'Fase 0'}</div>
+                    </div>
+                    <div class="shrink-0 font-mono font-black px-2.5 py-1 rounded-lg ${resVal ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-tactical-900 text-slate-500 border border-tactical-800'}">
+                      ${resVal ? escapeHtml(resVal) : '—'}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-tactical-950/70 border border-tactical-800 rounded-xl p-2.5 text-slate-200">
+            <span class="font-bold text-slate-400">Note Istruttore:</span> ${escapeHtml(sel.notes || 'Nessuna nota.')}
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="font-black text-emerald-400 uppercase">Storico Test in Itinere (${(sel.tests || []).length})</div>
+            ${(sel.tests || []).map(t => `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex flex-wrap justify-between gap-2"><span>${escapeHtml(t.date)} • <strong>${escapeHtml(t.eventKey)}</strong>: <span class="text-amber-300 font-mono">${escapeHtml(t.displayValue)}</span></span><span class="text-slate-400">${escapeHtml(t.notes || '')}</span></div>`).join('') || '<div class="text-slate-500">Nessun test registrato.</div>'}
           </div>
         </div>
       `;
+    }
+
+    function sendAthleteCardToWhatsApp(athleteId) {
+      const a = state.athletes.find(x => x.id === athleteId);
+      if (!a) return;
+      const c = state.contests.find(x => x.id === a.contestId) || getActiveContest();
+      const phaseNames = ['Fase 0 (Base)', 'Fase 1 (Condizionamento)', 'Fase 2 (Intermittente)', 'Fase 3 (Picco Lattacido)', 'Fase 4 (Gara)'];
+      const eventItems = [
+        { key: 'run', label: `Corsa (${c.runDistance}m)` },
+        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({ key: k, label: ev.label }))
+      ];
+      const evLevels = a.eventLevels || {};
+      const evResults = a.eventResults || {};
+
+      const lines = [
+        `🧑‍🎓 *SCHEDA ALLIEVO — CONSOLE ISTRUTTORE*`,
+        `👤 *Allievo:* ${a.name} ${a.surname} (${a.gender === 'male' ? 'Maschio' : 'Femmina'})`,
+        a.birthdate ? `🎂 *Data di nascita:* ${a.birthdate}${a.age ? ` (${a.age} anni)` : ''}` : (a.age ? `🎂 *Età:* ${a.age} anni` : ''),
+        a.fcMax ? `❤️ *FCmax (220-età):* ${a.fcMax} BPM` : '',
+        `🎖️ *Concorso:* ${c.name}`,
+        `📊 *Fase Generale:* ${phaseNames[a.level || 0] || 'Fase 0'}`,
+        ``,
+        `🎯 *PROVE & RISULTATI TEST:*`,
+        ...eventItems.map(item => {
+          const ph = evLevels[item.key] !== undefined ? parseInt(evLevels[item.key], 10) : (a.level || 0);
+          const res = evResults[item.key] ? String(evResults[item.key]).trim() : 'da rilevare';
+          return `• ${item.label}: *${res}* (${phaseNames[ph] || 'Fase 0'})`;
+        }),
+        a.notes ? `\n📝 *Note Istruttore:* ${a.notes}` : '',
+        (a.tests && a.tests.length > 0)
+          ? `\n⏱️ *Ultimi Test in Itinere:*\n` + a.tests.slice(0, 5).map(t => `- ${t.date} [${t.eventKey}]: ${t.displayValue}${t.notes ? ` (${t.notes})` : ''}`).join('\n')
+          : ''
+      ].filter(Boolean);
+
+      openWaShareModal(`📲 Invia Scheda di ${a.name} ${a.surname} su WhatsApp`, lines.join('\n'));
     }
 
     function selectAthlete(id) { state.selectedAthleteId = id; saveToStorage(false); renderAthletesTab(); }
 
     function computeAgeFromBirthdate(birthStr) {
       if (!birthStr) return null;
-      const parts = String(birthStr).split('-');
-      if (parts.length !== 3) return null;
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10) - 1;
-      const d = parseInt(parts[2], 10);
-      if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+      const clean = String(birthStr).trim();
+      let y, m, d;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+        const parts = clean.split('-');
+        y = parseInt(parts[0], 10);
+        m = parseInt(parts[1], 10) - 1;
+        d = parseInt(parts[2], 10);
+      } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(clean)) {
+        const parts = clean.split('/');
+        d = parseInt(parts[0], 10);
+        m = parseInt(parts[1], 10) - 1;
+        y = parseInt(parts[2], 10);
+      } else {
+        return null;
+      }
+      if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d) || y < 1940 || y > 2020) return null;
       const dob = new Date(y, m, d);
+      if (Number.isNaN(dob.getTime())) return null;
       const now = new Date();
       let age = now.getFullYear() - dob.getFullYear();
       const monthDiff = now.getMonth() - dob.getMonth();
       if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < dob.getDate())) {
         age--;
       }
-      return age >= 10 && age <= 80 ? age : null;
+      return age >= 10 && age <= 85 ? age : null;
     }
 
     function updateAthleteAgeAndHrPreview() {
@@ -2840,13 +2922,14 @@
       const hrValEl = document.getElementById('ath-hr-preview-value');
       const hrZonesEl = document.getElementById('ath-hr-preview-zones');
 
-      const computedFromDob = computeAgeFromBirthdate(birthInput ? birthInput.value : '');
+      const birthVal = birthInput ? birthInput.value : '';
+      const computedFromDob = computeAgeFromBirthdate(birthVal);
       if (computedFromDob !== null && ageInput) {
         ageInput.value = String(computedFromDob);
       }
 
       const ageVal = ageInput ? parseInt(ageInput.value, 10) : NaN;
-      if (!Number.isNaN(ageVal) && ageVal >= 10 && ageVal <= 80) {
+      if (!Number.isNaN(ageVal) && ageVal >= 10 && ageVal <= 85) {
         const fcMax = Math.max(120, 220 - ageVal);
         const z2Min = Math.round(fcMax * 0.65);
         const z2Max = Math.round(fcMax * 0.75);
@@ -2873,7 +2956,22 @@
       updateAthleteAgeAndHrPreview();
     }
 
-    function renderAthleteEventLevelsForm(existingEventLevels = {}) {
+    function getEventResultPlaceholder(key) {
+      const placeholders = {
+        run: 'Tempo (es. 4:15)',
+        pullups: 'Rep (es. 11)',
+        swim: 'Tempo (es. 23")',
+        burpees: 'Rep 1\' (es. 24)',
+        pushups: 'Rep (es. 25)',
+        highjump: 'Altezza (es. 130 cm)',
+        longjump: 'Misura (es. 225 cm)',
+        sprint100: 'Tempo (es. 13.2")',
+        abs: 'Rep (es. 45)'
+      };
+      return placeholders[key] || 'Risultato test';
+    }
+
+    function renderAthleteEventLevelsForm(existingEventLevels = {}, existingEventResults = {}) {
       const container = document.getElementById('ath-event-levels-container');
       const contestSel = document.getElementById('ath-contest');
       if (!container) return;
@@ -2903,12 +3001,16 @@
         const currentPhase = existingEventLevels[item.key] !== undefined
           ? parseInt(existingEventLevels[item.key], 10)
           : (parseInt(document.getElementById('ath-level')?.value || '0', 10) || 0);
+        const currentResult = existingEventResults[item.key] !== undefined ? String(existingEventResults[item.key]) : '';
         return `
-          <div class="bg-tactical-900 border border-tactical-800 rounded-lg p-2 flex flex-col gap-1">
+          <div class="bg-tactical-900 border border-tactical-800 rounded-lg p-2.5 flex flex-col gap-1.5">
             <label for="ath-ev-lvl-${escapeHtml(item.key)}" class="font-bold text-slate-200 truncate" title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</label>
-            <select data-event-level-key="${escapeHtml(item.key)}" id="ath-ev-lvl-${escapeHtml(item.key)}" class="bg-tactical-950 border border-tactical-700 rounded-md px-2 py-1 text-amber-300 font-bold text-[11px] outline-none">
-              ${phaseOptions.map(po => `<option value="${po.val}" ${po.val === currentPhase ? 'selected' : ''}>${po.text}</option>`).join('')}
-            </select>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select data-event-level-key="${escapeHtml(item.key)}" id="ath-ev-lvl-${escapeHtml(item.key)}" class="bg-tactical-950 border border-tactical-700 rounded-md px-2 py-1.5 text-amber-300 font-bold text-[11px] outline-none">
+                ${phaseOptions.map(po => `<option value="${po.val}" ${po.val === currentPhase ? 'selected' : ''}>${po.text}</option>`).join('')}
+              </select>
+              <input type="text" data-event-result-key="${escapeHtml(item.key)}" id="ath-ev-res-${escapeHtml(item.key)}" value="${escapeHtml(currentResult)}" placeholder="${escapeHtml(getEventResultPlaceholder(item.key))}" class="bg-tactical-950 border border-emerald-500/40 focus:border-emerald-400 rounded-md px-2 py-1.5 text-emerald-300 font-mono font-bold text-[11px] outline-none" />
+            </div>
           </div>
         `;
       }).join('');
@@ -2931,7 +3033,7 @@
         if (ageInput) ageInput.value = a.age !== undefined && a.age !== null && a.age !== '' ? String(a.age) : '';
         document.getElementById('ath-level').value = String(a.level || 0);
         sel.value = a.contestId || state.activeContestId;
-        renderAthleteEventLevelsForm(a.eventLevels || {});
+        renderAthleteEventLevelsForm(a.eventLevels || {}, a.eventResults || {});
         document.getElementById('ath-notes').value = a.notes || '';
       } else {
         document.getElementById('ath-edit-id').value = '';
@@ -2942,7 +3044,7 @@
         if (ageInput) ageInput.value = '';
         document.getElementById('ath-level').value = '0';
         sel.value = state.activeContestId;
-        renderAthleteEventLevelsForm({});
+        renderAthleteEventLevelsForm({}, {});
         document.getElementById('ath-notes').value = '';
       }
       updateAthleteAgeAndHrPreview();
@@ -2967,12 +3069,18 @@
       const computedAge = computeAgeFromBirthdate(birthdate);
       const parsedAge = computedAge !== null ? computedAge : (ageInput && ageInput.value.trim() !== '' ? parseInt(ageInput.value, 10) : null);
       const age = parsedAge !== null && !Number.isNaN(parsedAge) ? parsedAge : null;
-      const fcMax = age !== null && age >= 10 && age <= 80 ? Math.max(120, 220 - age) : null;
+      const fcMax = age !== null && age >= 10 && age <= 85 ? Math.max(120, 220 - age) : null;
 
       const eventLevels = {};
       document.querySelectorAll('#ath-event-levels-container [data-event-level-key]').forEach(el => {
         const key = el.getAttribute('data-event-level-key');
         if (key) eventLevels[key] = parseInt(el.value, 10) || 0;
+      });
+
+      const eventResults = {};
+      document.querySelectorAll('#ath-event-levels-container [data-event-result-key]').forEach(el => {
+        const key = el.getAttribute('data-event-result-key');
+        if (key) eventResults[key] = String(el.value || '').trim();
       });
 
       const payload = {
@@ -2984,6 +3092,7 @@
         fcMax,
         level: parseInt(document.getElementById('ath-level').value, 10) || 0,
         eventLevels,
+        eventResults,
         contestId: document.getElementById('ath-contest').value,
         notes: document.getElementById('ath-notes').value.trim()
       };
