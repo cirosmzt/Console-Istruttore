@@ -77,6 +77,36 @@
     .btn-press:active {
       transform: scale(0.97);
     }
+    /* Selettore protocolli timer */
+    .gp-tab {
+      flex: 0 0 auto;
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: .5rem .75rem; border-radius: .75rem;
+      border: 1px solid #24314a; background: #0f1623; color: #94a3b8;
+      text-align: left; line-height: 1.15; min-width: 5.5rem;
+      transition: border-color .15s, background .15s;
+    }
+    .gp-tab b { font-size: .8rem; font-weight: 900; color: #e2e8f0; }
+    .gp-tab small { font-size: .62rem; font-weight: 700; letter-spacing: .02em; }
+    .gp-tab-on { background: #182234; border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+    .gp-tab-on b { color: var(--c); }
+    .gp-card {
+      display: block; width: 100%; text-align: left;
+      border: 1px solid #24314a; border-left: 4px solid var(--c);
+      background: #0f1623; border-radius: .85rem; padding: .7rem .8rem;
+      transition: border-color .15s, background .15s;
+    }
+    .gp-card:hover { background: #141d2e; }
+    .gp-card-on { background: #182234; border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+    .gp-chip {
+      display: inline-flex; align-items: center; gap: .25rem;
+      font-size: .68rem; font-weight: 800; line-height: 1;
+      padding: .3rem .5rem; border-radius: .5rem; border: 1px solid transparent;
+    }
+    .gp-chip-hr   { background: rgba(244,63,94,.14);  color: #fda4af; border-color: rgba(244,63,94,.35); }
+    .gp-chip-hrr  { background: rgba(148,163,184,.12); color: #cbd5e1; border-color: rgba(148,163,184,.3); }
+    .gp-chip-act  { background: rgba(16,185,129,.14); color: #6ee7b7; border-color: rgba(16,185,129,.35); }
+    .gp-chip-pas  { background: rgba(244,63,94,.14);  color: #fda4af; border-color: rgba(244,63,94,.35); }
     @media print {
       body {
         background-color: #ffffff !important;
@@ -360,50 +390,43 @@
     <!-- TAB 3: TIMER DA CAMPO -->
     <section id="tab-timer" class="hidden space-y-4">
       <div class="card-tactical p-4 sm:p-5 border-amber-500/40 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">🎯 Cronometro Protocollo Guidato (Lavoro + Recupero Attivo/Passivo)</h3>
-            <p class="text-xs text-slate-400">Scegli il protocollo con fase e settimane di riferimento: aggiorna subito durata, cicli, recuperi 🔄/🛑 e bip a fine fase.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <select id="guided-protocol-select" onchange="selectGuidedProtocol(this.value)" class="bg-tactical-950 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl px-3 py-2 outline-none cursor-pointer max-w-full">
-              <optgroup label="🟢 Fase 0 — Costruzione del Fondo (Sett. 1–4)">
-                <option value="galloway_s1">Fase 0 (Sett. 1–4) • Galloway S1: 8x [1' Corsa + 2' Cammino 🔄]</option>
-                <option value="galloway_s2">Fase 0 (Sett. 1–4) • Galloway S2: 8x [1'30" Corsa + 1'30" Cammino 🔄]</option>
-                <option value="galloway_s3">Fase 0 (Sett. 1–4) • Galloway S3: 6x [2' Corsa + 2' Cammino 🔄]</option>
-                <option value="galloway_s4">Fase 0 (Sett. 1–4) • Galloway S4: 5x [3' Corsa + 2' Cammino 🔄]</option>
-              </optgroup>
-              <optgroup label="🔵 Fase 1 — Condizionamento Continuo (Sett. 5–8)">
-                <option value="girale">Fase 1 (Sett. 5–8) • Fartlek "Girale": 5x [3' Allegri + 2' Lenti 🔄]</option>
-              </optgroup>
-              <optgroup label="🟠 Fase 2 — Intermittente &amp; Medie Metriche (Sett. 9–12)">
-                <option value="gibala60_bando">Fase 2 (Sett. 9–12) • Gibala 2011: 10x [60" Ritmo Bando + 60" Passivo 🛑]</option>
-                <option value="rip_400">Fase 2 (Sett. 9–12) • Ripetute 400m: 6x [400m + 1'40" Passivo 🛑]</option>
-                <option value="rip_500">Fase 2 (Sett. 9–12) • Ripetute 500m: 6x [500m + 2'00" Passivo 🛑]</option>
-              </optgroup>
-              <optgroup label="🔴 Fase 3 — Picco Lattacido &amp; 1' Reale (Sett. 13–16)">
-                <option value="piramidale_lattacido" selected>Fase 3 (Sett. 13–16) • Piramidale [1000m→800m→600m→400m→200m 🛑]</option>
-                <option value="gibala60_nativo">Fase 3 (Sett. 13–16) • Gibala 2009: 10x [60" Sub-Max + 75" Passivo 🛑]</option>
-                <option value="burpees1m">Fase 3 (Sett. 13–16) • Burpees 1' Reale: 3x [60" Max + 120" Passivo 🛑]</option>
-              </optgroup>
-              <optgroup label="🏁 Fase 4 — Rifinitura &amp; Simulazione Gara (Sett. 17–20)">
-                <option value="norvegese">Fase 4 (Sett. 17–20) • 4x4 Norvegese: 4x [4' Spinta + 3' Attivo 🔄]</option>
-                <option value="capannelle_400x3">Fase 4 (Sett. 17–20) • Capannelle [400+400+400m • rec 50" / 3'00" 🛑]</option>
-                <option value="capannelle_642">Fase 4 (Sett. 17–20) • Capannelle [600+400+200m • rec 50" / 3'00" 🛑]</option>
-                <option value="test_finale_1200">Fase 4 (Sett. 17–20) • Simulazione Prova Finale (Gara Continua)</option>
-              </optgroup>
-            </select>
+        <div>
+          <h3 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">🎯 Cronometro Protocollo Guidato (Lavoro + Recupero Attivo/Passivo)</h3>
+          <p class="text-xs text-slate-400">Scegli fase e protocollo: il timer mostra durata, serie, recuperi 🔄/🛑 e frequenza cardiaca target (BPM).</p>
+        </div>
+
+        <!-- SELETTORE PROTOCOLLI (fasi + schede) -->
+        <div>
+          <button id="gp-toggle" type="button" onclick="toggleGuidedPicker()" aria-expanded="false"
+            class="btn-press w-full flex items-center justify-between gap-3 text-left bg-tactical-950 border border-amber-500/50 rounded-2xl px-4 py-3">
+            <span class="min-w-0">
+              <span id="gp-sel-phase" class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-400"></span>
+              <span id="gp-sel-title" class="block text-sm sm:text-base font-black text-white truncate"></span>
+              <span id="gp-sel-struct" class="block font-mono text-xs font-bold text-amber-300 truncate"></span>
+            </span>
+            <span class="shrink-0 flex flex-col items-center text-amber-400 text-[10px] font-extrabold uppercase">
+              <span id="gp-chevron" class="text-xl leading-none transition-transform">▾</span>
+              Cambia
+            </span>
+          </button>
+          <div id="gp-panel" class="hidden mt-2 bg-tactical-950 border border-tactical-700 rounded-2xl p-3 space-y-3">
+            <div id="gp-phase-tabs" class="flex gap-2 overflow-x-auto pb-1" role="tablist"></div>
+            <div id="gp-phase-head" class="text-[11px] text-slate-400 px-1"></div>
+            <div id="gp-proto-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
           </div>
         </div>
 
         <div id="guided-protocol-info" class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div id="guided-protocol-desc">Seleziona o avvia il protocollo per seguire fasi e recuperi in automatico.</div>
-          <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg shrink-0">Fase 3 • Ciclo 1/3</span>
+          <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg shrink-0"></span>
         </div>
+
+        <div id="guided-protocol-meta" class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-xs space-y-2 hidden"></div>
 
         <div id="guided-phase-box" class="bg-tactical-950 border-2 border-amber-500/50 rounded-2xl p-5 sm:p-6 text-center transition-colors">
           <div id="guided-phase-label" class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 mb-1">FASE PRONTA</div>
           <div id="guided-phase-display" class="font-mono text-5xl sm:text-6xl font-black text-white">04:20</div>
+          <div id="guided-hr-display" class="hidden mt-2 text-sm sm:text-base font-black tracking-wide"></div>
           <div id="guided-next-hint" class="text-xs text-slate-400 mt-2">Premi AVVIA per partire</div>
         </div>
 
@@ -1945,6 +1968,69 @@
             { sec: 180, mode: 'passive', label: '🛑 RECUPERO LUNGO — 3\'00"', nextText: 'Poi ciclo successivo' }
           ]
         },
+        allunghi80: {
+          name: 'Fase 1 (Sett. 5–8) • Allunghi 80m',
+          phaseNum: 1,
+          phaseCycles: 2,
+          cycles: 5,
+          summary: 'Fase 1 (Sett. 5–8) — 5 allunghi da 80m in rettilineo (accelerazione progressiva e fluida all\'80–85%, senza contrarsi) + 1\'00" Passivo 🛑.',
+          steps: [
+            { sec: 15, mode: 'work', hr: '', label: '🔵 FASE 1 (SETT. 5–8) • ALLUNGO 80m (progressivo 80–85%)', nextText: 'Poi 1\'00" Recupero Passivo 🛑' },
+            { sec: 60, mode: 'passive', hr: '', label: '🛑 RECUPERO PASSIVO — 1\'00" DA FERMI', nextText: 'Poi allungo successivo' }
+          ]
+        },
+        scarico_m4: {
+          name: 'Scarico • Seduta −4',
+          phaseNum: 5,
+          phaseCycles: 4,
+          cycles: 4,
+          summary: `Scarico Seduta −4 (8–10 gg prima) — ultimo richiamo ritmo gara: 4–5 × 200m al passo bando (~${fmtMinSec(pacePerMeter * 200)}) + 2'00" Passivo 🛑. Niente cedimento.`,
+          steps: [
+            { sec: Math.max(20, Math.round(pacePerMeter * 200)), mode: 'work', hr: '', label: `⚪ SCARICO −4 • 200m AL PASSO BANDO (~${fmtMinSec(pacePerMeter * 200)})`, nextText: 'Poi 2\'00" Recupero Passivo 🛑' },
+            { sec: 120, mode: 'passive', hr: '', label: '🛑 RECUPERO PASSIVO — 2\'00" DA FERMI', nextText: 'Poi prossimo 200m' }
+          ]
+        },
+        scarico_m3: {
+          name: 'Scarico • Seduta −3',
+          phaseNum: 5,
+          phaseCycles: 4,
+          cycles: 1,
+          summary: 'Scarico Seduta −3 (6–7 gg prima) — 20\' corsa lenta regolare in zona aerobica (130–140 BPM) + 5 allunghi da 80m (80–85%) con 1\'00" camminando a ritroso 🔄.',
+          steps: [
+            { sec: 1200, mode: 'work', hr: '130–140', label: '⚪ SCARICO −3 • 20\' CORSA LENTA AEROBICA', nextText: 'Poi 5 allunghi da 80m' },
+            ...[1, 2, 3, 4, 5].flatMap(n => {
+              const out = [{ sec: 15, mode: 'work', hr: '', label: `⚪ SCARICO −3 • ALLUNGO ${n}/5 — 80m (80–85%)`, nextText: n < 5 ? 'Poi 1\'00" cammino a ritroso 🔄' : 'Fine seduta 🏁' }];
+              if (n < 5) out.push({ sec: 60, mode: 'active', hr: '', label: '🔄 RECUPERO ATTIVO — 1\'00" CAMMINANDO A RITROSO', nextText: `Poi allungo ${n + 1}/5` });
+              return out;
+            })
+          ]
+        },
+        scarico_m2: {
+          name: 'Scarico • Seduta −2',
+          phaseNum: 5,
+          phaseCycles: 4,
+          cycles: 3,
+          summary: `Scarico Seduta −2 (3–4 gg prima) — rifinitura neuro-muscolare: 3 × 200m al ritmo gara o poco più veloci (~${fmtMinSec(pacePerMeter * 200)}) + 2'30" Passivo 🛑.`,
+          steps: [
+            { sec: Math.max(20, Math.round(pacePerMeter * 200)), mode: 'work', hr: '', label: `⚪ SCARICO −2 • 200m RITMO GARA (~${fmtMinSec(pacePerMeter * 200)})`, nextText: 'Poi 2\'30" Recupero Passivo 🛑' },
+            { sec: 150, mode: 'passive', hr: '', label: '🛑 RECUPERO PASSIVO — 2\'30" DA FERMI', nextText: 'Poi prossimo 200m' }
+          ]
+        },
+        scarico_m1: {
+          name: 'Scarico • Seduta −1',
+          phaseNum: 5,
+          phaseCycles: 4,
+          cycles: 1,
+          summary: 'Scarico Seduta −1 (1–2 gg prima) — 12–15\' corsa lentissima rigenerante + 4 allunghi da 50–60m sciolti e decontratti, 1\'00" camminando 🔄.',
+          steps: [
+            { sec: 780, mode: 'work', hr: '', label: '⚪ SCARICO −1 • 13\' CORSA LENTISSIMA RIGENERANTE', nextText: 'Poi 4 allunghi da 50–60m' },
+            ...[1, 2, 3, 4].flatMap(n => {
+              const out = [{ sec: 12, mode: 'work', hr: '', label: `⚪ SCARICO −1 • ALLUNGO ${n}/4 — 50–60m (sciolto)`, nextText: n < 4 ? 'Poi 1\'00" cammino 🔄' : 'Fine seduta 🏁' }];
+              if (n < 4) out.push({ sec: 60, mode: 'active', hr: '', label: '🔄 RECUPERO ATTIVO — 1\'00" CAMMINANDO', nextText: `Poi allungo ${n + 1}/4` });
+              return out;
+            })
+          ]
+        },
         test_finale_1200: {
           name: 'Fase 4 (Sett. 17–20) • Simulazione Prova Finale',
           phaseNum: 4,
@@ -1960,21 +2046,236 @@
       return map[key] || map.piramidale_lattacido;
     }
 
+    // ============================================================
+    //  CATALOGO PROTOCOLLI CORSA (fasi, FC target, recuperi) — da programmi_corsa.docx / Protocollo VVF
+    // ============================================================
+    const GP_PHASES = [
+      { n: 0, emoji: '🟢', short: 'Fase 0', weeks: 'Sett. 1–4',   title: 'Costruzione del Fondo',        color: '#10b981', keys: ['galloway_s1', 'galloway_s2', 'galloway_s3', 'galloway_s4'] },
+      { n: 1, emoji: '🔵', short: 'Fase 1', weeks: 'Sett. 5–8',   title: 'Condizionamento & Allunghi',   color: '#38bdf8', keys: ['girale', 'allunghi80'] },
+      { n: 2, emoji: '🟠', short: 'Fase 2', weeks: 'Sett. 9–12',  title: 'Intermittente & Medie Metriche', color: '#fb923c', keys: ['gibala60_bando', 'rip_400', 'rip_500'] },
+      { n: 3, emoji: '🔴', short: 'Fase 3', weeks: 'Sett. 13–16', title: 'Picco Lattacido & 1\' Reale',  color: '#f43f5e', keys: ['piramidale_lattacido', 'gibala60_nativo', 'burpees1m'] },
+      { n: 4, emoji: '🏁', short: 'Fase 4', weeks: 'Sett. 17–20', title: 'Rifinitura & Simulazione Gara', color: '#facc15', keys: ['norvegese', 'capannelle_400x3', 'capannelle_642', 'test_finale_1200'] },
+      { n: 5, emoji: '⚪', short: 'Scarico', weeks: 'Ultime 4 sedute', title: 'Scarico Pre-Test',        color: '#94a3b8', keys: ['scarico_m4', 'scarico_m3', 'scarico_m2', 'scarico_m1'] }
+    ];
+
+    // hrWork / hrRec = BPM target (stringa, null = non indicato nel protocollo)
+    // recType: 'active' (🔄 non ci si ferma) | 'passive' (🛑 da fermi) | 'none'
+    const GP_META = {
+      galloway_s1: { title: 'Galloway Sett. 1', struct: `8× [1' Corsa + 2' Cammino]`,       hrWork: '140–155', hrRec: '< 130', hrWorkLbl: 'Corsa', hrRecLbl: 'Cammino', recType: 'active',  recTxt: `2' cammino veloce` },
+      galloway_s2: { title: 'Galloway Sett. 2', struct: `8× [1'30" Corsa + 1'30" Cammino]`, hrWork: '140–155', hrRec: '< 130', hrWorkLbl: 'Corsa', hrRecLbl: 'Cammino', recType: 'active',  recTxt: `1'30" cammino` },
+      galloway_s3: { title: 'Galloway Sett. 3', struct: `6× [2' Corsa + 2' Cammino]`,       hrWork: '140–155', hrRec: '< 130', hrWorkLbl: 'Corsa', hrRecLbl: 'Cammino', recType: 'active',  recTxt: `2' cammino` },
+      galloway_s4: { title: 'Galloway Sett. 4', struct: `5× [3' Corsa + 2' Cammino]`,       hrWork: '140–155', hrRec: '< 130', hrWorkLbl: 'Corsa', hrRecLbl: 'Cammino', recType: 'active',  recTxt: `2' cammino` },
+      girale: {
+        title: 'Fartlek "Girale" (25\')', struct: `5× [3' Allegro + 2' Lento]`,
+        hrWork: '160–170', hrRec: '~130', hrWorkLbl: 'Allegro', hrRecLbl: 'Lento', recType: 'active', recTxt: `2' corsa lenta`,
+        note: `Corsa continua senza mai fermarsi. Finiti i 25': 2–3' di camminata prima dei blocchi successivi.`
+      },
+      allunghi80: {
+        title: 'Allunghi 80m', struct: `5× allungo 80m (80–85%)`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `1'00" da fermi`,
+        note: `Accelerazione progressiva e fluida in rettilineo, senza contrarsi. Il timer segna ~15" per allungo.`
+      },
+      gibala60_bando: {
+        title: 'Gibala 2011 • Ritmo Bando', struct: `10× [60" Ritmo Bando + 60" Passivo]`,
+        hrWork: '170–180', hrRec: '~135', hrWorkLbl: 'Spinta', hrRecLbl: 'Recupero', recType: 'passive', recTxt: `60" da fermi in piedi`,
+        note: `60" al ritmo obiettivo del bando: ≈245m sul campo da 250m (oppure 200m esatti). Partenza ogni 2'.`
+      },
+      rip_400: {
+        title: 'Ripetute 400m', struct: `6× 400m al ritmo gara`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `1'40" da fermi`,
+        ref: { m: `Max 1'25" – Min 1'38"`, f: `Max 1'40" – Min 1'53"` }
+      },
+      rip_500: {
+        title: 'Ripetute 500m', struct: `6× 500m (2 giri da 250m)`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `2'00" da fermi`,
+        ref: { m: `Max 1'46" – Min 2'03"`, f: `Max 2'05" – Min 2'21"` }
+      },
+      piramidale_lattacido: {
+        title: 'Piramide Lattacida', struct: `1000 → 800 → 600 → 400 → 200m`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `10' → 8' → 6' → 4'`,
+        note: `Recuperi da fermi o camminando: non sedersi, per non raffreddare i muscoli.`,
+        ref: {
+          m: `1000m 3'32"–4'06" · 800m 2'48"–3'15" · 600m 2'03"–2'24" · 400m 1'20"–1'34" · 200m 38"–45"`,
+          f: `1000m 4'10"–4'43" · 800m 3'18"–3'44" · 600m 2'27"–2'46" · 400m 1'36"–1'49" · 200m 46"–53"`
+        }
+      },
+      gibala60_nativo: {
+        title: 'Gibala 2009 • Nativo', struct: `10× [60" Sub-Max + 75" Passivo]`,
+        hrWork: '185–195', hrRec: '145–150', hrWorkLbl: 'Spinta', hrRecLbl: 'Recupero', recType: 'passive', recTxt: `75–90" da fermi`,
+        note: `8–10 serie. Sprint sub-massimale, più veloce del bando: ≈270–280m sul campo da 250m.`
+      },
+      burpees1m: {
+        title: 'Burpees • Il Minuto Reale', struct: `3× [60" Burpees + 2' Passivo]`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `2'00" da fermi`,
+        note: `Obiettivo: stabilmente oltre 18 burpees nel minuto; i ragazzi in forma puntano a 22–25.`
+      },
+      norvegese: {
+        title: 'Protocollo 4×4 Norvegese', struct: `4× [4' Spinta + 3' Attivo]`,
+        hrWork: '175–185', hrRec: '130–140', hrWorkLbl: 'Spinta', hrRecLbl: 'Recupero', recType: 'active', recTxt: `3' corsa blanda / cammino veloce`,
+        note: `Alta intensità aerobica, ~4 giri (1.000m) sul campo da 250m. FC stabile per tutti i 4'.`
+      },
+      capannelle_400x3: {
+        title: 'Capannelle 400+400+400m', struct: `2× [400 + 400 + 400m]`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `45–60" tra frazioni · 3'00" tra serie`,
+        note: `2–3 serie totali.`,
+        ref: { m: `ogni 400m: Max 1'25" – Min 1'38"`, f: `ogni 400m: Max 1'40" – Min 1'53"` }
+      },
+      capannelle_642: {
+        title: 'Capannelle 600+400+200m', struct: `2× [600 + 400 + 200m]`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `45–60" tra frazioni · 3'00" tra serie`,
+        note: `2–3 serie totali.`,
+        ref: {
+          m: `600m 2'07"–2'27" · 400m 1'25"–1'38" · 200m 42"–49"`,
+          f: `600m 2'30"–2'49" · 400m 1'40"–1'53" · 200m 50"–57"`
+        }
+      },
+      test_finale_1200: {
+        title: 'Simulazione Test Reale', struct: `1× 1.200m continui`,
+        hrWork: null, hrRec: null, recType: 'none', recTxt: `nessun recupero`,
+        note: `Prova cronometrata ufficiale senza interruzioni (campo da 250m: partenza dalla linea dei 200m + 4 giri esatti).`,
+        ref: { m: `Max 4'15" – Limite 4'55"`, f: `Max 5'00" – Limite 5'40"` }
+      },
+      scarico_m4: {
+        title: 'Seduta −4 • Richiamo Ritmo Gara', struct: `4–5× 200m al passo bando`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `2'00" da fermi`,
+        note: `8–10 giorni prima del test. Niente cedimento muscolare. Il timer parte con 4 serie.`
+      },
+      scarico_m3: {
+        title: 'Seduta −3 • Aerobico & Sciolti', struct: `20' lenta + 5× allungo 80m`,
+        hrWork: '130–140', hrRec: null, hrWorkLbl: 'Corsa lenta', recType: 'active', recTxt: `1'00" camminando a ritroso`,
+        note: `6–7 giorni prima del test. Zero trazioni, zero burpees.`
+      },
+      scarico_m2: {
+        title: 'Seduta −2 • Rifinitura Neuro-muscolare', struct: `3× 200m ritmo gara`,
+        hrWork: null, hrRec: null, recType: 'passive', recTxt: `2'30" da fermi`,
+        note: `3–4 giorni prima del test. Ritmo gara o poco più veloci.`
+      },
+      scarico_m1: {
+        title: 'Seduta −1 • Attivazione Finale', struct: `12–15' lentissima + 4× allungo 50–60m`,
+        hrWork: null, hrRec: null, recType: 'active', recTxt: `1'00" camminando`,
+        note: `1–2 giorni prima del test. Zero trazioni, zero burpees. Il timer parte con 13' di corsa.`
+      }
+    };
+
+    function gpPhaseOf(key) {
+      return GP_PHASES.find(p => p.keys.includes(key)) || GP_PHASES[0];
+    }
+    function gpTotalSec(key) {
+      const p = buildGuidedProtocolSteps(key);
+      return p.steps.reduce((a, st) => a + st.sec, 0) * (p.cycles || 1);
+    }
+    function gpFmtDur(sec) {
+      const m = Math.round(sec / 60);
+      return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}` : `${m}'`;
+    }
+    function gpChipsHtml(m) {
+      const chips = [];
+      if (m.hrWork) chips.push(`<span class="gp-chip gp-chip-hr">❤️ ${escapeHtml(m.hrWorkLbl || 'Lavoro')} ${escapeHtml(m.hrWork)} BPM</span>`);
+      if (m.hrRec) chips.push(`<span class="gp-chip gp-chip-hrr">↘ ${escapeHtml(m.hrRecLbl || 'Recupero')} ${escapeHtml(m.hrRec)} BPM</span>`);
+      if (m.recType === 'active') chips.push(`<span class="gp-chip gp-chip-act">🔄 Rec. attivo • ${escapeHtml(m.recTxt)}</span>`);
+      else if (m.recType === 'passive') chips.push(`<span class="gp-chip gp-chip-pas">🛑 Rec. passivo • ${escapeHtml(m.recTxt)}</span>`);
+      else chips.push(`<span class="gp-chip gp-chip-hrr">🏁 ${escapeHtml(m.recTxt)}</span>`);
+      return chips.join('');
+    }
+
+    let gpPickerPhase = 3;
+    function toggleGuidedPicker(force) {
+      const panel = document.getElementById('gp-panel');
+      if (!panel) return;
+      const open = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      const btn = document.getElementById('gp-toggle');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const chev = document.getElementById('gp-chevron');
+      if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+      if (open) {
+        gpPickerPhase = gpPhaseOf(gpKey).n;
+        renderGuidedPicker();
+      }
+    }
+    function gpSetPhaseTab(n) {
+      gpPickerPhase = n;
+      renderGuidedPicker();
+    }
+    function gpPickProtocol(key) {
+      selectGuidedProtocol(key);
+      toggleGuidedPicker(false);
+    }
+
+    function renderGuidedPicker() {
+      const cur = GP_META[gpKey] || {};
+      const curPh = gpPhaseOf(gpKey);
+      const selPhase = document.getElementById('gp-sel-phase');
+      const selTitle = document.getElementById('gp-sel-title');
+      const selStruct = document.getElementById('gp-sel-struct');
+      if (selPhase) { selPhase.textContent = `${curPh.emoji} ${curPh.short} • ${curPh.weeks}`; selPhase.style.color = curPh.color; }
+      if (selTitle) selTitle.textContent = cur.title || gpKey;
+      if (selStruct) selStruct.textContent = cur.struct || '';
+
+      const panel = document.getElementById('gp-panel');
+      if (!panel || panel.classList.contains('hidden')) return;
+
+      const tabs = document.getElementById('gp-phase-tabs');
+      const head = document.getElementById('gp-phase-head');
+      const list = document.getElementById('gp-proto-list');
+      if (tabs) {
+        tabs.innerHTML = GP_PHASES.map(p => `
+          <button type="button" role="tab" aria-selected="${p.n === gpPickerPhase}" onclick="gpSetPhaseTab(${p.n})"
+            class="gp-tab btn-press ${p.n === gpPickerPhase ? 'gp-tab-on' : ''}" style="--c:${p.color}">
+            <b>${p.emoji} ${escapeHtml(p.short)}</b>
+            <small>${escapeHtml(p.weeks)}</small>
+          </button>`).join('');
+      }
+      const ph = GP_PHASES.find(p => p.n === gpPickerPhase) || GP_PHASES[0];
+      if (head) head.innerHTML = `<span class="font-extrabold" style="color:${ph.color}">${escapeHtml(ph.title)}</span> — ${ph.keys.length} ${ph.keys.length === 1 ? 'protocollo' : 'protocolli'}`;
+      if (list) {
+        list.innerHTML = ph.keys.map(k => {
+          const m = GP_META[k];
+          const on = k === gpKey;
+          return `
+            <button type="button" onclick="gpPickProtocol('${k}')" class="gp-card btn-press ${on ? 'gp-card-on' : ''}" style="--c:${ph.color}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:${ph.color}">${escapeHtml(ph.short)} • ${escapeHtml(ph.weeks)}</div>
+                  <div class="text-sm font-black text-white leading-tight">${escapeHtml(m.title)}</div>
+                </div>
+                <span class="shrink-0 font-mono text-[11px] font-bold text-slate-400">${on ? '✓ ' : ''}⏱ ~${gpFmtDur(gpTotalSec(k))}</span>
+              </div>
+              <div class="mt-1.5 font-mono text-[13px] font-bold text-amber-300">${escapeHtml(m.struct)}</div>
+              <div class="mt-2 flex flex-wrap gap-1.5">${gpChipsHtml(m)}</div>
+            </button>`;
+        }).join('');
+      }
+    }
+
+    function renderGuidedMeta() {
+      const box = document.getElementById('guided-protocol-meta');
+      if (!box) return;
+      const m = GP_META[gpKey];
+      if (!m) { box.classList.add('hidden'); return; }
+      let html = `<div class="flex flex-wrap gap-1.5">${gpChipsHtml(m)}</div>`;
+      if (m.ref) {
+        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+          <div class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5"><span class="font-black text-sky-300">🔵 Maschi</span> <span class="text-slate-200 font-mono">${escapeHtml(m.ref.m)}</span></div>
+          <div class="rounded-lg border border-pink-500/30 bg-pink-500/10 px-2.5 py-1.5"><span class="font-black text-pink-300">🌸 Femmine</span> <span class="text-slate-200 font-mono">${escapeHtml(m.ref.f)}</span></div>
+        </div><div class="text-[10px] text-slate-500">Forchette di riferimento del protocollo Vigili del Fuoco (1.200m). Il timer usa il target del concorso attivo.</div>`;
+      }
+      if (m.note) html += `<div class="text-[11px] text-slate-400">💡 ${escapeHtml(m.note)}</div>`;
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+    }
+
+    function gpStepHr(proto, step) {
+      if (!step) return '';
+      if (typeof step.hr === 'string') return step.hr ? step.hr : '';
+      const m = GP_META[gpKey] || {};
+      return step.mode === 'work' ? (m.hrWork || '') : (m.hrRec || '');
+    }
+
     function getPhaseCycleOrderForProtocol(key) {
-      const orders = {
-        0: ['galloway_s1', 'galloway_s2', 'galloway_s3', 'galloway_s4'],
-        1: ['girale'],
-        2: ['gibala60_bando', 'rip_400', 'rip_500'],
-        3: ['piramidale_lattacido', 'gibala60_nativo', 'burpees1m'],
-        4: ['norvegese', 'capannelle_400x3', 'capannelle_642', 'test_finale_1200']
-      };
-      const proto = buildGuidedProtocolSteps(key);
-      const pNum = proto.phaseNum ?? 0;
-      const list = orders[pNum] || [key];
-      const idx = Math.max(0, list.indexOf(key));
-      const totalCycles = proto.phaseCycles || list.length || 1;
-      const currentPhaseCycle = Math.min(totalCycles, idx + 1);
-      return { phaseNum: pNum, currentPhaseCycle, totalCycles, nextProtocolKey: list[idx + 1] || null };
+      const ph = gpPhaseOf(key);
+      const idx = Math.max(0, ph.keys.indexOf(key));
+      return { phaseNum: ph.n, phaseShort: ph.short, currentPhaseCycle: idx + 1, totalCycles: ph.keys.length, nextProtocolKey: null };
     }
 
     let gpKey = 'piramidale_lattacido', gpCycle = 1, gpStepIdx = 0, gpRemaining = 260, gpRunning = false, gpInterval = null;
@@ -1989,12 +2290,12 @@
       gpCycle = 1;
       gpStepIdx = 0;
       gpRemaining = proto.steps[0]?.sec || 60;
+      renderGuidedMeta();
       renderGuidedProtocolUI(false);
+      renderGuidedPicker();
     }
 
     function renderGuidedProtocolUI(done = false) {
-      const sel = document.getElementById('guided-protocol-select');
-      if (sel && sel.value !== gpKey) sel.value = gpKey;
       const proto = buildGuidedProtocolSteps(gpKey);
       const step = proto.steps[gpStepIdx] || proto.steps[0];
       const phaseInfo = getPhaseCycleOrderForProtocol(gpKey);
@@ -2004,14 +2305,30 @@
       const badge = document.getElementById('guided-cycle-badge');
       const hint = document.getElementById('guided-next-hint');
       const box = document.getElementById('guided-phase-box');
+      const hrEl = document.getElementById('guided-hr-display');
 
       if (desc) desc.textContent = proto.summary;
-      if (badge) badge.textContent = `Fase ${phaseInfo.phaseNum} • Ciclo ${phaseInfo.currentPhaseCycle}/${phaseInfo.totalCycles}`;
-      if (lbl) lbl.textContent = done ? `✅ FASE ${phaseInfo.phaseNum} • CICLO ${phaseInfo.currentPhaseCycle}/${phaseInfo.totalCycles} COMPLETATO!` : step.label;
+      if (badge) {
+        badge.textContent = (proto.cycles || 1) > 1
+          ? `${phaseInfo.phaseShort} • Serie ${gpCycle}/${proto.cycles}`
+          : `${phaseInfo.phaseShort} • Passo ${gpStepIdx + 1}/${proto.steps.length}`;
+      }
+      if (lbl) lbl.textContent = done ? `✅ ${phaseInfo.phaseShort.toUpperCase()} • PROTOCOLLO COMPLETATO!` : step.label;
       if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
       if (disp) {
         const s = Math.max(0, Math.round(gpRemaining));
         disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
+      }
+      if (hrEl) {
+        const hr = done ? '' : gpStepHr(proto, step);
+        if (hr) {
+          const isWork = step.mode === 'work';
+          hrEl.textContent = `❤️ ${isWork ? 'TARGET' : 'RECUPERO'} ${hr} BPM`;
+          hrEl.className = `mt-2 text-sm sm:text-base font-black tracking-wide ${isWork ? 'text-rose-300' : 'text-slate-300'}`;
+        } else {
+          hrEl.textContent = '';
+          hrEl.className = 'hidden mt-2 text-sm sm:text-base font-black tracking-wide';
+        }
       }
       if (box) {
         const modeClass = step.mode === 'passive'
@@ -2033,16 +2350,6 @@
         gpCycle++;
         gpStepIdx = 0;
         gpRemaining = proto.steps[0].sec;
-        renderGuidedProtocolUI(false);
-        return true;
-      }
-      const phaseInfo = getPhaseCycleOrderForProtocol(gpKey);
-      if (phaseInfo.nextProtocolKey) {
-        const nextProto = buildGuidedProtocolSteps(phaseInfo.nextProtocolKey);
-        gpKey = phaseInfo.nextProtocolKey;
-        gpCycle = 1;
-        gpStepIdx = 0;
-        gpRemaining = nextProto.steps[0]?.sec || 60;
         renderGuidedProtocolUI(false);
         return true;
       }
