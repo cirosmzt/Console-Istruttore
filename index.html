@@ -531,7 +531,7 @@
 
         <div class="card-tactical p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⏳ Timer Recuperi &amp; Prove a Tempo</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⏳ Timer Recuperi (Passivi &amp; Attivi)</span>
             <span id="cd-mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-tactical-800 text-slate-300">In attesa</span>
           </div>
 
@@ -541,28 +541,6 @@
             <div class="mt-3 flex justify-center gap-2">
               <button onclick="toggleCountdown()" id="cd-toggle-btn" class="btn-press px-5 py-2 rounded-xl bg-amber-500 text-tactical-950 font-black text-xs uppercase">Pausa / Riprendi</button>
               <button onclick="stopCountdown()" class="btn-press px-4 py-2 rounded-xl bg-tactical-800 text-slate-300 font-bold text-xs uppercase border border-tactical-700">Stop</button>
-            </div>
-          </div>
-
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">🔥 Prove a Tempo &amp; Sbarramento Trazioni</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="startCountdown(60, '🔥 TEST BURPEES / GIBALA (1 MINUTO)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
-                <div class="font-mono font-black text-amber-400 text-base">01:00</div>
-                <div class="text-xs font-bold text-white">1' Burpees / Gibala 60"</div>
-              </button>
-              <button onclick="startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
-                <div class="font-mono font-black text-amber-400 text-base">02:00</div>
-                <div class="text-xs font-bold text-white">2' Piegamenti Concorso</div>
-              </button>
-              <button onclick="startCountdown(45, '🔒 SBARRAMENTO STEP 2: DEAD HANG (45s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
-                <div class="font-mono font-black text-sky-400 text-base">00:45</div>
-                <div class="text-xs font-bold text-white">Dead Hang 45" (Step 2)</div>
-              </button>
-              <button onclick="startCountdown(10, '🔒 SBARRAMENTO STEP 3: ECCENTRICA (10s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
-                <div class="font-mono font-black text-sky-400 text-base">00:10</div>
-                <div class="text-xs font-bold text-white">Discesa 10" (Step 3)</div>
-              </button>
             </div>
           </div>
 
@@ -739,6 +717,31 @@
         </div>
       </div>
 
+      <div class="card-tactical p-4 space-y-2">
+        <div class="text-[11px] font-black uppercase tracking-wider text-amber-400">⏱️ Timer Prove a Tempo &amp; Sbarramento (si avviano nel Timer)</div>
+          <div>
+                        <div class="grid grid-cols-2 gap-2">
+              <button onclick="switchTab('timer'); startCountdown(60, '🔥 TEST BURPEES (1 MINUTO)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
+                <div class="font-mono font-black text-amber-400 text-base">01:00</div>
+                <div class="text-xs font-bold text-white">1' Burpees (test)</div>
+              </button>
+              <button onclick="switchTab('timer'); startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
+                <div class="font-mono font-black text-amber-400 text-base">02:00</div>
+                <div class="text-xs font-bold text-white">2' Piegamenti Concorso</div>
+              </button>
+              <button onclick="switchTab('timer'); startCountdown(45, '🔒 SBARRAMENTO STEP 2: DEAD HANG (45s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
+                <div class="font-mono font-black text-sky-400 text-base">00:45</div>
+                <div class="text-xs font-bold text-white">Dead Hang 45" (Step 2)</div>
+              </button>
+              <button onclick="switchTab('timer'); startCountdown(10, '🔒 SBARRAMENTO STEP 3: ECCENTRICA (10s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
+                <div class="font-mono font-black text-sky-400 text-base">00:10</div>
+                <div class="text-xs font-bold text-white">Discesa 10" (Step 3)</div>
+              </button>
+            </div>
+          </div>
+
+      </div>
+
       <div id="trazioni-protocol-content" class="space-y-4"></div>
     </section>
 
@@ -774,7 +777,7 @@
       </button>
       <button onclick="switchTab('timer')" id="nav-timer" class="nav-btn btn-press py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white transition">
         <span class="text-sm sm:text-base">⏱️</span>
-        <span class="text-[9px] sm:text-[11px] font-bold tracking-tight truncate max-w-full">Timer Protocolli</span>
+        <span class="text-[9px] sm:text-[11px] font-bold tracking-tight truncate max-w-full">Timer Corsa</span>
       </button>
       <button onclick="openStrengthProtocol(null)" id="nav-trazioni" class="nav-btn btn-press py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white transition">
         <span class="text-sm sm:text-base">🏋️</span>
@@ -1806,7 +1809,7 @@
           phaseNum: 0,
           phaseCycles: 4,
           cycles: 8,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 1/4 — 8 blocchi: 1\'00" Corsa blanda + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
+          summary: 'Fase 0 (Sett. 1–4) — 8 blocchi: 1\'00" Corsa blanda + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
           steps: [
             { sec: 60, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S1 — CORSA BLANDA (1\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
             { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
@@ -1817,7 +1820,7 @@
           phaseNum: 0,
           phaseCycles: 4,
           cycles: 8,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 2/4 — 8 blocchi: 1\'30" Corsa blanda + 1\'30" Cammino veloce (Recupero Attivo 🔄).',
+          summary: 'Fase 0 (Sett. 1–4) — 8 blocchi: 1\'30" Corsa blanda + 1\'30" Cammino veloce (Recupero Attivo 🔄).',
           steps: [
             { sec: 90, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S2 — CORSA BLANDA (1\'30")', nextText: 'Poi 1\'30" Cammino Veloce 🔄' },
             { sec: 90, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (1\'30")', nextText: 'Poi blocco successivo Corsa' }
@@ -1828,7 +1831,7 @@
           phaseNum: 0,
           phaseCycles: 4,
           cycles: 6,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 3/4 — 6 blocchi: 2\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
+          summary: 'Fase 0 (Sett. 1–4) — 6 blocchi: 2\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
           steps: [
             { sec: 120, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S3 — CORSA (2\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
             { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
@@ -1839,7 +1842,7 @@
           phaseNum: 0,
           phaseCycles: 4,
           cycles: 5,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 4/4 — 5 blocchi: 3\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
+          summary: 'Fase 0 (Sett. 1–4) — 5 blocchi: 3\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
           steps: [
             { sec: 180, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S4 — CORSA (3\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
             { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
@@ -1850,7 +1853,7 @@
           phaseNum: 1,
           phaseCycles: 1,
           cycles: 5,
-          summary: 'Fase 1 (Sett. 5–8) • Ciclo 1/1 — 5 cicli da 5\': 3\'00" Ritmo Allegro + 2\'00" Corsa Lenta Rigenerante (🔄).',
+          summary: 'Fase 1 (Sett. 5–8) — 5 cicli da 5\': 3\'00" Ritmo Allegro + 2\'00" Corsa Lenta Rigenerante (🔄).',
           steps: [
             { sec: 180, mode: 'work', label: '🔵 FASE 1 (SETT. 5–8) • GIRALE — 3\' RITMO ALLEGRO', nextText: 'Poi 2\'00" Corsa Lenta 🔄' },
             { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — 2\' CORSA LENTA', nextText: 'Poi 3\'00" Ritmo Allegro' }
@@ -1861,7 +1864,7 @@
           phaseNum: 2,
           phaseCycles: 3,
           cycles: 10,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 1/3 — 10 serie: 60" al ritmo target bando (${formatPacePerKm(targetRunSec, dist)}) + 60" Passivo 🛑.`,
+          summary: `Fase 2 (Sett. 9–12) — 10 serie: 60" al ritmo target bando (${formatPacePerKm(targetRunSec, dist)}) + 60" Passivo 🛑.`,
           steps: [
             { sec: 60, mode: 'work', label: '🟠 FASE 2 (SETT. 9–12) • GIBALA 2011 — 60" RITMO BANDO', nextText: 'Poi 60" Recupero Passivo 🛑' },
             { sec: 60, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 60" DA FERMI', nextText: 'Poi serie successiva 60" Corsa' }
@@ -1872,7 +1875,7 @@
           phaseNum: 2,
           phaseCycles: 3,
           cycles: 6,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 2/3 — 6 ripetute da 400m (target ~${fmtMinSec(pacePerMeter * 400)}) + 1\'40" Passivo 🛑.`,
+          summary: `Fase 2 (Sett. 9–12) — 6 ripetute da 400m (target ~${fmtMinSec(pacePerMeter * 400)}) + 1\'40" Passivo 🛑.`,
           steps: [
             { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: `🟠 FASE 2 (SETT. 9–12) • RIPETUTA 400m (Target ~${fmtMinSec(pacePerMeter * 400)})`, nextText: 'Poi 1\'40" Recupero Passivo 🛑' },
             { sec: 100, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 1\'40"', nextText: 'Poi prossima ripetuta 400m' }
@@ -1883,7 +1886,7 @@
           phaseNum: 2,
           phaseCycles: 3,
           cycles: 6,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 3/3 — 6 ripetute da 500m (target ~${fmtMinSec(pacePerMeter * 500)}) + 2\'00" Passivo 🛑.`,
+          summary: `Fase 2 (Sett. 9–12) — 6 ripetute da 500m (target ~${fmtMinSec(pacePerMeter * 500)}) + 2\'00" Passivo 🛑.`,
           steps: [
             { sec: Math.max(55, Math.round(pacePerMeter * 500)), mode: 'work', label: `🟠 FASE 2 (SETT. 9–12) • RIPETUTA 500m (Target ~${fmtMinSec(pacePerMeter * 500)})`, nextText: 'Poi 2\'00" Recupero Passivo 🛑' },
             { sec: 120, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 2\'00"', nextText: 'Poi prossima ripetuta 500m' }
@@ -1894,7 +1897,7 @@
           phaseNum: 3,
           phaseCycles: 3,
           cycles: 1,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 1/3 — 1000m (rec. 10\') → 800m (rec. 8\') → 600m (rec. 6\') → 400m (rec. 4\') → 200m.',
+          summary: 'Fase 3 (Sett. 13–16) — 1000m (rec. 10\') → 800m (rec. 8\') → 600m (rec. 6\') → 400m (rec. 4\') → 200m.',
           steps: [
             { sec: Math.max(60, Math.round(pacePerMeter * 1000)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 1000m (Target ~${fmtMinSec(pacePerMeter * 1000)})`, nextText: 'Poi 10\'00" Recupero Passivo 🛑' },
             { sec: 600, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 10\'00"', nextText: 'Poi 800m' },
@@ -1912,21 +1915,10 @@
           phaseNum: 3,
           phaseCycles: 3,
           cycles: 10,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 2/3 — 10 serie: 60" Sforzo Intenso Sub-Massimale + 75" Recupero Passivo 🛑.',
+          summary: 'Fase 3 (Sett. 13–16) — 10 serie: 60" Sforzo Intenso Sub-Massimale + 75" Recupero Passivo 🛑.',
           steps: [
             { sec: 60, mode: 'work', label: '🔴 FASE 3 (SETT. 13–16) • GIBALA 2009 — 60" INTENSO SUB-MAX', nextText: 'Poi 75" Recupero Passivo 🛑' },
             { sec: 75, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 75"', nextText: 'Poi serie successiva 60"' }
-          ]
-        },
-        burpees1m: {
-          name: 'Fase 3 (Sett. 13–16) • Burpees 1\' Reale',
-          phaseNum: 3,
-          phaseCycles: 3,
-          cycles: 3,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 3/3 — 3 serie: 60" Burpees al ritmo/massimo + 120" Recupero Passivo 🛑.',
-          steps: [
-            { sec: 60, mode: 'work', label: '🔥 FASE 3 (SETT. 13–16) • BURPEES — 60" SERIE A TEMPO', nextText: 'Poi 2\'00" Recupero Passivo 🛑' },
-            { sec: 120, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 2\'00"', nextText: 'Poi serie successiva 60" Burpees' }
           ]
         },
         norvegese: {
@@ -1934,7 +1926,7 @@
           phaseNum: 4,
           phaseCycles: 4,
           cycles: 4,
-          summary: 'Fase 4 (Sett. 17–20) • Ciclo 1/4 — 4 blocchi: 4\'00" Spinta Aerobica Alta (85-90% FCmax) + 3\'00" Recupero Attivo 🔄.',
+          summary: 'Fase 4 (Sett. 17–20) — 4 blocchi: 4\'00" Spinta Aerobica Alta (85-90% FCmax) + 3\'00" Recupero Attivo 🔄.',
           steps: [
             { sec: 240, mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • NORVEGESE — 4\'00" SPINTA ALTA', nextText: 'Poi 3\'00" Recupero Attivo 🔄' },
             { sec: 180, mode: 'active', label: '🔄 RECUPERO ATTIVO — 3\'00" CORSA BLANDA', nextText: 'Poi blocco successivo 4\'00"' }
@@ -1945,7 +1937,7 @@
           phaseNum: 4,
           phaseCycles: 4,
           cycles: 2,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 2/4 — Tratto 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 400m • rec. 50" 🛑 • 400m • rec. 3\'00" 🛑.`,
+          summary: `Fase 4 (Sett. 17–20) — Tratto 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 400m • rec. 50" 🛑 • 400m • rec. 3\'00" 🛑.`,
           steps: [
             { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 1° TRATTO 400m', nextText: 'Poi 50" Recupero Passivo 🛑' },
             { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 2° tratto 400m' },
@@ -1960,7 +1952,7 @@
           phaseNum: 4,
           phaseCycles: 4,
           cycles: 2,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 3/4 — 600m (~${fmtMinSec(pacePerMeter * 600)}) • rec. 50" 🛑 • 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 200m (~${fmtMinSec(pacePerMeter * 200)}) • rec. 3\'00" 🛑.`,
+          summary: `Fase 4 (Sett. 17–20) — 600m (~${fmtMinSec(pacePerMeter * 600)}) • rec. 50" 🛑 • 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 200m (~${fmtMinSec(pacePerMeter * 200)}) • rec. 3\'00" 🛑.`,
           steps: [
             { sec: Math.max(60, Math.round(pacePerMeter * 600)), mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 600m (~${fmtMinSec(pacePerMeter * 600)})`, nextText: 'Poi 50" Recupero Passivo 🛑' },
             { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 400m' },
@@ -2038,7 +2030,7 @@
           phaseNum: 4,
           phaseCycles: 4,
           cycles: 1,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 4/4 — Simulazione gara ${dist}m su tempo target ${fmtMinSec(targetRunSec)} (${c.name}).`,
+          summary: `Fase 4 (Sett. 17–20) — Simulazione gara ${dist}m su tempo target ${fmtMinSec(targetRunSec)} (${c.name}).`,
           steps: [
             { sec: targetRunSec, mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • SIMULAZIONE GARA ${dist}m (Target ${fmtMinSec(targetRunSec)})`, nextText: 'Arrivo & Defaticamento 🏁' }
           ]
@@ -2055,7 +2047,7 @@
       { n: 0, emoji: '🟢', short: 'Fase 0', weeks: 'Sett. 1–4',   title: 'Costruzione del Fondo',        color: '#10b981', keys: ['galloway_s1', 'galloway_s2', 'galloway_s3', 'galloway_s4'] },
       { n: 1, emoji: '🔵', short: 'Fase 1', weeks: 'Sett. 5–8',   title: 'Condizionamento & Allunghi',   color: '#38bdf8', keys: ['girale', 'allunghi80'] },
       { n: 2, emoji: '🟠', short: 'Fase 2', weeks: 'Sett. 9–12',  title: 'Intermittente & Medie Metriche', color: '#fb923c', keys: ['gibala60_bando', 'rip_400', 'rip_500'] },
-      { n: 3, emoji: '🔴', short: 'Fase 3', weeks: 'Sett. 13–16', title: 'Picco Lattacido & 1\' Reale',  color: '#f43f5e', keys: ['piramidale_lattacido', 'gibala60_nativo', 'burpees1m'] },
+      { n: 3, emoji: '🔴', short: 'Fase 3', weeks: 'Sett. 13–16', title: 'Picco Lattacido', color: '#f43f5e', keys: ['piramidale_lattacido', 'gibala60_nativo'] },
       { n: 4, emoji: '🏁', short: 'Fase 4', weeks: 'Sett. 17–20', title: 'Rifinitura & Simulazione Gara', color: '#facc15', keys: ['norvegese', 'capannelle_400x3', 'capannelle_642', 'test_finale_1200'] },
       { n: 5, emoji: '⚪', short: 'Scarico', weeks: 'Ultime 4 sedute', title: 'Scarico Pre-Test',        color: '#94a3b8', keys: ['scarico_m4', 'scarico_m3', 'scarico_m2', 'scarico_m1'] }
     ];
@@ -2105,11 +2097,6 @@
         title: 'Gibala 2009 • Nativo', struct: `10× [60" Sub-Max + 75" Passivo]`,
         hrWork: '185–195', hrRec: '145–150', hrWorkLbl: 'Spinta', hrRecLbl: 'Recupero', recType: 'passive', recTxt: `75–90" da fermi`,
         note: `8–10 serie. Sprint sub-massimale, più veloce del bando: ≈270–280m sul campo da 250m.`
-      },
-      burpees1m: {
-        title: 'Burpees • Il Minuto Reale', struct: `3× [60" Burpees + 2' Passivo]`,
-        hrWork: null, hrRec: null, recType: 'passive', recTxt: `2'00" da fermi`,
-        note: `Obiettivo: stabilmente oltre 18 burpees nel minuto; i ragazzi in forma puntano a 22–25.`
       },
       norvegese: {
         title: 'Protocollo 4×4 Norvegese', struct: `4× [4' Spinta + 3' Attivo]`,
@@ -2275,7 +2262,7 @@
     const GP_UNITS = {
       galloway_s1: 'BLOCCO', galloway_s2: 'BLOCCO', galloway_s3: 'BLOCCO', galloway_s4: 'BLOCCO',
       girale: 'CICLO', allunghi80: 'ALLUNGO', gibala60_bando: 'SERIE', rip_400: 'RIPETUTA', rip_500: 'RIPETUTA',
-      piramidale_lattacido: 'TRATTO', gibala60_nativo: 'SERIE', burpees1m: 'SERIE', norvegese: 'BLOCCO',
+      piramidale_lattacido: 'TRATTO', gibala60_nativo: 'SERIE', norvegese: 'BLOCCO',
       capannelle_400x3: 'TRATTO', capannelle_642: 'TRATTO', test_finale_1200: 'PROVA',
       scarico_m4: 'RIPETUTA', scarico_m3: 'ALLUNGO', scarico_m2: 'RIPETUTA', scarico_m1: 'ALLUNGO'
     };
@@ -2408,7 +2395,7 @@
       if (refEl) {
         const r = done ? null : gpStepRef(proto, step);
         if (r) {
-          refEl.innerHTML = `<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">${r.next ? 'Prossimo target' : 'Target'} (Max – Min)</div>
+          refEl.innerHTML = `<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">${r.next ? 'Prossimo target' : 'Target'} ${/vvf/i.test(getActiveContest().id) ? '' : '· rif. VVF 1.200m '}(Max – Min)</div>
             <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
               <span class="text-sky-300">🔵 ${escapeHtml(r.ref.m)}</span>
               <span class="text-pink-300">🌸 ${escapeHtml(r.ref.f)}</span>
@@ -3339,8 +3326,8 @@
           actionHtml: ''
         },
         {
-          title: '🔴 FASE 3: PICCO LATTACIDO & MINUTO REALE (Settimane 13–16)',
-          detail: 'Piramidale lattacido (1000m→800m→600m→400m→200m), Gibala 2009 e serie 1\' reali.',
+          title: '🔴 FASE 3: PICCO LATTACIDO (Settimane 13–16)',
+          detail: 'Piramidale lattacido (1000m→800m→600m→400m→200m) e Gibala 2009 (60" sub-max + recupero passivo 🛑).',
           protoKey: 'piramidale_lattacido',
           protoLabel: 'Apri nel Timer: Piramidale (Sett. 13–16)',
           actionHtml: ''
@@ -3355,15 +3342,15 @@
         {
           title: '🏋️ SEZIONE 3: PROTOCOLLO SPECIFICO DI AVANZAMENTO PER TRAZIONI DA ZERO',
           detail: 'Eseguire almeno 2 volte a settimana all\'inizio del blocco di forza: Step 1 (Dead Hang 4×Max + Scapolari 4×10 • Sbarramento 45"), Step 2 (Eccentriche 5×3 da 5–7" + Orizzontali 4×8–10 • Sbarramento 10"), Step 3 (Isometria mento sopra 4×Max + Assistite 4×5 veloci).',
-          protoKey: 'gibala60_bando',
-          protoLabel: 'Apri nel Timer: Recuperi Serie Forza',
+          protoKey: null,
+          protoLabel: '',
           actionHtml: `<button onclick="openStrengthProtocol('pullups')" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-2 rounded-xl shadow">🏋️ Apri Step 1, Step 2 e Step 3 + Sbarramenti</button>`
         },
         {
           title: '🏊 PROTOCOLLO PISCINA 25m — ACQUATICITÀ',
           detail: 'Progressione completa in vasca da 25m: ambientamento, gambe & respirazione, continuità e gara 25m.',
-          protoKey: 'girale',
-          protoLabel: 'Apri nel Timer: Cicli Lavoro / Recupero',
+          protoKey: null,
+          protoLabel: '',
           actionHtml: `<button onclick="switchTab('piscina')" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black px-3.5 py-2 rounded-xl shadow">🏊 Apri Progressione Vasca 25m</button>`
         }
       ];
@@ -3376,9 +3363,9 @@
             <h3 class="text-sm sm:text-base font-black uppercase text-amber-400">${b.title}</h3>
             <div class="flex flex-wrap items-center gap-2">
               ${b.actionHtml}
-              <button onclick="goToTimerProtocol('${b.protoKey}')" class="btn-press bg-amber-500 hover:bg-amber-400 text-tactical-950 font-black px-3.5 py-2 rounded-xl shadow">
+              ${b.protoKey ? `<button onclick="goToTimerProtocol('${b.protoKey}')" class="btn-press bg-amber-500 hover:bg-amber-400 text-tactical-950 font-black px-3.5 py-2 rounded-xl shadow">
                 ⏱️ ${b.protoLabel}
-              </button>
+              </button>` : ''}
             </div>
           </div>
           <p class="text-slate-200">${b.detail}</p>
@@ -3577,6 +3564,9 @@
       cdRemaining = seconds;
       cdRunning = true;
       document.getElementById('cd-label').textContent = label;
+      const cdBox = document.getElementById('cd-box'), cdBadge = document.getElementById('cd-mode-badge');
+      if (cdBox) cdBox.className = `bg-tactical-950 border-2 ${mode === 'passive' ? 'border-rose-500/60' : (mode === 'active' ? 'border-emerald-500/60' : 'border-amber-500/50')} rounded-2xl p-6 text-center transition-colors`;
+      if (cdBadge) cdBadge.textContent = mode === 'passive' ? '🛑 Recupero passivo' : (mode === 'active' ? '🔄 Recupero attivo' : '🔥 Lavoro');
       updateCountdownDisplay();
       cdInterval = setInterval(() => {
         if (!cdRunning) return;
@@ -3597,7 +3587,7 @@
       if (disp) disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
     }
     function toggleCountdown() { cdRunning = !cdRunning; }
-    function stopCountdown() { clearInterval(cdInterval); cdRunning = false; cdRemaining = 0; updateCountdownDisplay(); }
+    function stopCountdown() { clearInterval(cdInterval); cdRunning = false; cdRemaining = 0; updateCountdownDisplay(); const b = document.getElementById('cd-mode-badge'); if (b) b.textContent = 'In attesa'; }
 
     // CONFIGURATORE PARAMETRI BANDO CON TUTTE LE PROVE E AGGIUNTA ESERCIZI PERSONALIZZATI
     let draftConfigEvents = {};
