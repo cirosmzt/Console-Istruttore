@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.2)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.3)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,11 +174,11 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v3.2</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v3.3</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</span>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v3.2</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v3.3</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -207,7 +207,7 @@
         Applicazione ideata e curata dall'allenatore <strong class="text-amber-400">Ciro Accennato</strong>
       </div>
       <div class="font-mono text-slate-300">
-        Versione <strong id="footer-version-label" class="text-amber-300">v3.2</strong>
+        Versione <strong id="footer-version-label" class="text-amber-300">v3.3</strong>
       </div>
     </div>
   </div>
@@ -389,19 +389,19 @@
               <optgroup label="🏁 Fase 4 — Rifinitura &amp; Simulazione Gara (Sett. 17–20)">
                 <option value="norvegese">Fase 4 (Sett. 17–20) • 4x4 Norvegese: 4x [4' Spinta + 3' Attivo 🔄]</option>
                 <option value="capannelle_400x3">Fase 4 (Sett. 17–20) • Capannelle [400+400+400m • rec 50" / 3'00" 🛑]</option>
-                <option value="capannelle_642">Fase 4 (Sett. 17–20) • Capannelle [600+400+200m • rec 50" / 3'00" 🛑]</option>
-                <option value="test_finale_1200">Fase 4 (Sett. 17–20) • Simulazione Prova Finale (Gara Continua)</option>
-              </optgroup>
-            </select>
+        <div id="guided-protocol-info" class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-xs text-slate-200 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div id="guided-protocol-desc">Seleziona o avvia il protocollo per seguire fasi, ripetute e recuperi in automatico.</div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg border border-tactical-700">Fase 3 • Ciclo 1/3</span>
+              <span id="guided-rep-badge" class="font-mono font-black text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded-lg border border-sky-500/40">Ripetuta 1/5</span>
+            </div>
           </div>
-        </div>
-
-        <div id="guided-protocol-info" class="bg-tactical-950/90 border border-tactical-700 rounded-xl p-3 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div id="guided-protocol-desc">Seleziona o avvia il protocollo per seguire fasi e recuperi in automatico.</div>
-          <span id="guided-cycle-badge" class="font-mono font-extrabold text-amber-300 bg-tactical-800 px-2.5 py-1 rounded-lg shrink-0">Fase 3 • Ciclo 1/3</span>
+          <div id="guided-reps-dots" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-tactical-800/80"></div>
         </div>
 
         <div id="guided-phase-box" class="bg-tactical-950 border-2 border-amber-500/50 rounded-2xl p-5 sm:p-6 text-center transition-colors">
+          <div id="guided-status-pill" class="hidden inline-block mb-2 px-3 py-1 rounded-full font-mono font-black text-xs uppercase tracking-wider"></div>
           <div id="guided-phase-label" class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 mb-1">FASE PRONTA</div>
           <div id="guided-phase-display" class="font-mono text-5xl sm:text-6xl font-black text-white">04:20</div>
           <div id="guided-next-hint" class="text-xs text-slate-400 mt-2">Premi AVVIA per partire</div>
@@ -971,1013 +971,36 @@
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '3.2';
+    const APP_VERSION = '3.3';
 
     function buildUnifiedAppIconsAndManifest() {
-      try {
-        function renderIconPng(size) {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return '';
-
-          const r = Math.round(size * 0.22);
-          ctx.fillStyle = '#0b1220';
-          ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.lineTo(size - r, 0);
-          ctx.quadraticCurveTo(size, 0, size, r);
-          ctx.lineTo(size, size - r);
-          ctx.quadraticCurveTo(size, size, size - r, size);
-          ctx.lineTo(r, size);
-          ctx.quadraticCurveTo(0, size, 0, size - r);
-          ctx.lineTo(0, r);
-          ctx.quadraticCurveTo(0, 0, r, 0);
-          ctx.closePath();
-          ctx.fill();
-
-          const cx = size * 0.5;
-          const cy = size * 0.55;
-          const outerR = size * 0.32;
-          const innerR = size * 0.25;
-
-          ctx.fillStyle = '#f59e0b';
-          const btnW = size * 0.16;
-          const btnH = size * 0.075;
-          ctx.fillRect(cx - btnW / 2, size * 0.11, btnW, btnH);
-          ctx.fillRect(cx - size * 0.03, size * 0.17, size * 0.06, size * 0.07);
-
-          ctx.save();
-          ctx.translate(cx + outerR * 0.72, cy - outerR * 0.72);
-          ctx.rotate(Math.PI / 4);
-          ctx.fillRect(-size * 0.03, -size * 0.05, size * 0.06, size * 0.09);
-          ctx.restore();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-          ctx.fillStyle = '#f59e0b';
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-          ctx.fillStyle = '#0f1623';
-          ctx.fill();
-
-          ctx.lineCap = 'round';
-          ctx.lineWidth = Math.max(3, size * 0.042);
-          ctx.strokeStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx, cy - innerR * 0.7);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#f59e0b';
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + innerR * 0.55, cy - innerR * 0.32);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, Math.max(3, size * 0.038), 0, Math.PI * 2);
-          ctx.fillStyle = '#f59e0b';
-          ctx.fill();
-
-          return canvas.toDataURL('image/png');
-        }
-
-        const icon180 = renderIconPng(180);
-        const icon192 = renderIconPng(192);
-        const icon512 = renderIconPng(512);
-
-        if (icon180) {
-          const appleLink = document.getElementById('apple-touch-icon-link');
-          if (appleLink) appleLink.href = icon180;
-        }
-        if (icon192) {
-          const favLink = document.getElementById('favicon-link');
-          const shortLink = document.getElementById('shortcut-icon-link');
-          if (favLink) {
-            favLink.type = 'image/png';
-            favLink.href = icon192;
-          }
-          if (shortLink) shortLink.href = icon192;
-        }
-
-        if (icon192 && icon512) {
-          const manifestObj = {
-            name: 'Console Istruttore — Preparazione Atletica Concorsi',
-            short_name: 'Console Istruttore',
-            start_url: window.location.href,
-            display: 'standalone',
-            background_color: '#090d16',
-            theme_color: '#0f1623',
-            icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-          const manifestLink = document.getElementById('pwa-manifest-link');
-          if (manifestLink) {
-            manifestLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifestObj));
-          }
-        }
-      } catch (e) {
-        console.warn('Icon generator fallback attivo', e);
-      }
-    }
-
-    const DEFAULT_CONTESTS = [
-      {
-        id: 'vvf',
-        category: 'agenti',
-        name: 'Vigili del Fuoco (400 Allievi VVF 2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Punteggio 0–30 su ciascuna delle 3 prove (Soglia 21/30)',
-        runDistance: 1200,
-        run: { mMin: 295, mMax: 255, fMin: 340, fMax: 300 },
-        events: {
-          swim: { active: true, label: 'Nuoto 25m Acquaticità', unit: 's', mMin: 35, mMax: 19, fMin: 37, fMax: 21, note: 'Soglia 21/30: 35s (M) / 37s (F) • Top 30/30: 19s (M) / 21s (F)' },
-          pullups: { active: true, label: 'Trazioni alla Sbarra (1\')', unit: 'rep', mMin: 4, mMax: 13, fMin: 2, fMax: 7, note: 'Soglia 21/30: 4 rep (M) / 2 rep (F) • Top 30/30: 13 rep (M) / 7 rep (F) in 60"' },
-          burpees: { active: true, label: 'Progressioni / Burpees (1\')', unit: 'rep', mMin: 18, mMax: 27, fMin: 16, fMax: 25, note: 'Soglia 21/30: 18 (M) / 16 (F) • Top 30/30: 27 (M) / 25 (F) in 60"' },
-          pushups: { active: false, label: 'Piegamenti sulle Braccia', unit: 'rep', mMin: 15, mMax: 30, fMin: 10, fMax: 22, note: '' },
-          highjump: { active: false, label: 'Salto in Alto', unit: 'cm', mMin: 115, mMax: 135, fMin: 100, fMax: 120, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      },
-      {
-        id: 'polizia',
-        category: 'agenti',
-        name: 'Polizia di Stato (Allievi Agenti 2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Idoneità + Punti Incrementali (Corsa 1000m + Salto Facoltativo)',
-        runDistance: 1000,
-        run: { mMin: 250, mMax: 220, fMin: 310, fMax: 280 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Idoneità + Facoltativa)', unit: 'cm', mMin: 120, mMax: 140, fMin: 100, fMax: 120, optional: true, note: 'Idoneità: 120cm (M) / 100cm (F) in 3 tent. • Facoltativa: 130/140cm (M) o 110/120cm (F) per +0,3/+0,6 pt' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Eliminatoria)', unit: 'rep', mMin: 15, mMax: 15, fMin: 10, fMax: 10, note: 'Soglia eliminatoria in 2\' senza interruzioni: 15 (M) / 10 (F)' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 18, fMin: 28, fMax: 20, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      },
-      {
-        id: 'carabinieri',
-        category: 'agenti',
-        name: 'Carabinieri (Allievi Carabinieri 2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa & Piegamenti Eliminatori • Salto Incrementale (fino a 3 pt)',
-        runDistance: 1000,
-        run: { mMin: 260, mMax: 230, fMin: 300, fMax: 270 },
-        events: {
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (2\' Max)', unit: 'rep', mMin: 15, mMax: 26, fMin: 10, fMax: 21, note: 'Eliminatoria: min 15 (M) / 10 (F) • Incremento ≥26 (M) / ≥21 (F) in 2\'' },
-          highjump: { active: true, label: 'Salto in Alto (Incrementale)', unit: 'cm', mMin: 120, mMax: 140, fMin: 100, fMax: 120, optional: true, note: 'Non eliminatorio: 120/130/140cm (M) e 100/110/120cm (F)' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 18, fMin: 28, fMax: 20, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      },
-      {
-        id: 'gdf_ord',
-        category: 'agenti',
-        name: 'Guardia di Finanza — Contingente Ordinario (Allievi)',
-        scoringMode: 'incremental',
-        scoringLabel: '3 Obbligatorie + 1 Facoltativa a scelta (100m o Nuoto) • Fino a 12 pt',
-        runDistance: 1000,
-        run: { mMin: 285, mMax: 224, fMin: 330, fMax: 270 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 110, mMax: 135, fMin: 95, fMax: 120, note: 'Obbligatoria • 2 tentativi/misura' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 12, mMax: 30, fMin: 10, fMax: 28, note: 'Obbligatoria • Min 12 (M) / 10 (F)' },
-          sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12.5, fMin: 19, fMax: 15, optional: true, note: 'Facoltativa a scelta con Nuoto' },
-          swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 25, fMax: 18, optional: true, note: 'Facoltativa a scelta con 100m' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' }
-        }
-      },
-      {
-        id: 'penitenziaria',
-        category: 'agenti',
-        name: 'Polizia Penitenziaria (Allievi Agenti)',
-        scoringMode: 'pass_fail',
-        scoringLabel: 'SBARRAMENTO SECCO (Idoneo / Non Idoneo)',
-        runDistance: 1000,
-        run: { mMin: 255, mMax: 255, fMin: 315, fMax: 315 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Sbarramento Secco)', unit: 'cm', mMin: 110, mMax: 110, fMin: 90, fMax: 90, note: 'Soglia secca: 110cm (M) / 90cm (F)' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Sbarramento Secco)', unit: 'rep', mMin: 12, mMax: 12, fMin: 7, fMax: 7, note: 'Soglia secca: 12 rep (M) / 7 rep (F)' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, fMax: 2, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 215, fMin: 175, fMax: 175, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 25, fMin: 28, fMax: 28, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 18, fMin: 15, fMax: 15, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 35, fMin: 30, fMax: 30, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 15, fMin: 18, fMax: 18, note: '' }
-        }
-      },
-      {
-        id: 'marescialli_cc_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Allievi Marescialli Carabinieri (Concorso 2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1000m + Piegamenti + Salto in Alto Incrementale',
-        runDistance: 1000,
-        run: { mMin: 230, mMax: 200, fMin: 270, fMax: 240 },
-        events: {
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (2\' Max)', unit: 'rep', mMin: 15, mMax: 26, fMin: 10, fMax: 21, note: 'Soglia: 15 (M) / 10 (F) • Incrementale fino a 26 / 21' },
-          highjump: { active: true, label: 'Salto in Alto (Incrementale)', unit: 'cm', mMin: 120, mMax: 140, fMin: 100, fMax: 120, optional: true, note: 'Incrementale fino a 140cm (M) / 120cm (F)' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 18, fMin: 28, fMax: 20, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      },
-      {
-        id: 'marescialli_gdf_ord_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Allievi Marescialli Guardia di Finanza — Ordinario (2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1000m + Salto + Piegamenti + Facoltativa (100m o Nuoto)',
-        runDistance: 1000,
-        run: { mMin: 285, mMax: 224, fMin: 330, fMax: 270 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 110, mMax: 135, fMin: 95, fMax: 120, note: 'Obbligatoria' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 12, mMax: 30, fMin: 10, fMax: 28, note: 'Obbligatoria' },
-          sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12.5, fMin: 19, fMax: 15, optional: true, note: 'Facoltativa' },
-          swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 25, fMax: 18, optional: true, note: 'Facoltativa' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' }
-        }
-      },
-      {
-        id: 'marescialli_gdf_atpi_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Allievi Marescialli GdF — ATPI / Pronto Impiego (2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1000m + Salto + Piegamenti + Facoltativa',
-        runDistance: 1000,
-        run: { mMin: 240, mMax: 200, fMin: 270, fMax: 230 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 120, mMax: 145, fMin: 105, fMax: 125, note: 'Obbligatoria' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Obbligatoria)', unit: 'rep', mMin: 25, mMax: 45, fMin: 20, fMax: 35, note: 'Obbligatoria ATPI' },
-          sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12.5, fMin: 19, fMax: 15, optional: true, note: 'Facoltativa' },
-          swim: { active: true, label: 'Nuoto Stile Libero 25m (Facoltativa)', unit: 's', mMin: 22, mMax: 15, fMin: 25, fMax: 18, optional: true, note: 'Facoltativa' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' }
-        }
-      },
-      {
-        id: 'marescialli_gdf_mare_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Allievi Marescialli GdF — Contingente di Mare (2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1000m + Salto + Nuoto 25m Obbligatori + Facoltativa',
-        runDistance: 1000,
-        run: { mMin: 285, mMax: 224, fMin: 330, fMax: 270 },
-        events: {
-          swim: { active: true, label: 'Nuoto Stile Libero 25m (Obbligatoria)', unit: 's', mMin: 22, mMax: 15, fMin: 25, fMax: 18, note: 'Obbligatoria Mare' },
-          highjump: { active: true, label: 'Salto in Alto (Obbligatoria)', unit: 'cm', mMin: 110, mMax: 135, fMin: 95, fMax: 120, note: 'Obbligatoria' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Facoltativa)', unit: 'rep', mMin: 12, mMax: 30, fMin: 10, fMax: 28, optional: true, note: 'Facoltativa' },
-          sprint100: { active: true, label: 'Corsa Piana 100m (Facoltativa)', unit: 's', mMin: 16, mMax: 12.5, fMin: 19, fMax: 15, optional: true, note: 'Facoltativa' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' }
-        }
-      },
-      {
-        id: 'ispettori_polizia_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Vice Ispettori Polizia di Stato (Concorso 2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1000m + Salto in Alto + Piegamenti',
-        runDistance: 1000,
-        run: { mMin: 241, mMax: 220, fMin: 301, fMax: 280 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Idoneità + Facoltativa)', unit: 'cm', mMin: 120, mMax: 140, fMin: 100, fMax: 120, optional: true, note: 'Idoneità: 120cm (M) / 100cm (F)' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (2\' Max)', unit: 'rep', mMin: 15, mMax: 25, fMin: 10, fMax: 20, note: 'Soglia minima: 15 (M) / 10 (F)' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 12, fMin: 2, fMax: 7, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 18, fMin: 28, fMax: 20, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 24, fMin: 15, fMax: 20, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      },
-      {
-        id: 'ispettori_penitenziaria_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Vice Ispettori Polizia Penitenziaria (Concorso 2025/2026)',
-        scoringMode: 'pass_fail',
-        scoringLabel: 'Sbarramento Secco — Corsa 1000m + Salto + Piegamenti',
-        runDistance: 1000,
-        run: { mMin: 255, mMax: 255, fMin: 315, fMax: 315 },
-        events: {
-          highjump: { active: true, label: 'Salto in Alto (Sbarramento Secco)', unit: 'cm', mMin: 110, mMax: 110, fMin: 90, fMax: 90, note: 'Soglia secca' },
-          pushups: { active: true, label: 'Piegamenti sulle Braccia (Sbarramento Secco)', unit: 'rep', mMin: 12, mMax: 12, fMin: 7, fMax: 7, note: 'Soglia secca' },
-          pullups: { active: false, label: 'Trazioni alla Sbarra', unit: 'rep', mMin: 5, mMax: 5, fMin: 2, fMax: 2, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 215, fMin: 175, fMax: 175, note: '' },
-          swim: { active: false, label: 'Nuoto 25m', unit: 's', mMin: 25, mMax: 25, fMin: 28, fMax: 28, note: '' },
-          burpees: { active: false, label: 'Burpees (1 Minuto)', unit: 'rep', mMin: 18, mMax: 18, fMin: 15, fMax: 15, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 35, fMin: 30, fMax: 30, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 15, fMin: 18, fMax: 18, note: '' }
-        }
-      },
-      {
-        id: 'ispettori_vvf_2025_26',
-        category: 'ispettori_marescialli',
-        name: 'Ispettori Antincendi Vigili del Fuoco (2025/2026)',
-        scoringMode: 'incremental',
-        scoringLabel: 'Corsa 1200m + Trazioni + Burpees / Nuoto 25m',
-        runDistance: 1200,
-        run: { mMin: 295, mMax: 255, fMin: 340, fMax: 300 },
-        events: {
-          pullups: { active: true, label: 'Trazioni alla Sbarra (1\')', unit: 'rep', mMin: 4, mMax: 13, fMin: 2, fMax: 7, note: 'Soglia minima: 4 rep (M) / 2 rep (F)' },
-          burpees: { active: true, label: 'Progressioni / Burpees (1\')', unit: 'rep', mMin: 18, mMax: 27, fMin: 16, fMax: 25, note: 'Soglia minima: 18 (M) / 16 (F)' },
-          swim: { active: true, label: 'Nuoto 25m Acquaticità', unit: 's', mMin: 35, mMax: 19, fMin: 37, fMax: 21, note: 'Soglia minima: 35s (M) / 37s (F)' },
-          pushups: { active: false, label: 'Piegamenti sulle Braccia', unit: 'rep', mMin: 15, mMax: 30, fMin: 10, fMax: 22, note: '' },
-          highjump: { active: false, label: 'Salto in Alto', unit: 'cm', mMin: 115, mMax: 135, fMin: 100, fMax: 120, note: '' },
-          longjump: { active: false, label: 'Salto in Lungo da Fermo', unit: 'cm', mMin: 215, mMax: 250, fMin: 175, fMax: 210, note: '' },
-          abs: { active: false, label: 'Addominali / Crunch (2\')', unit: 'rep', mMin: 35, mMax: 55, fMin: 30, fMax: 50, note: '' },
-          sprint100: { active: false, label: 'Corsa Piana 100m', unit: 's', mMin: 15, mMax: 12.5, fMin: 18, fMax: 15, note: '' }
-        }
-      }
-    ];
-
-    let state = {
-      contests: [],
-      activeContestId: 'vvf',
-      trackLength: 250,
-      genderFilter: 'both',
-      safetyMarginSec: 8,
-      activeTab: 'pista',
-      workoutLevel: 0,
-      strengthDiscipline: 'pullups',
-      strengthStep: 1,
-      pullupBarrierChecks: { step2: false, step3: false, final: false },
-      poolStepIndex: 0,
-      athletes: [],
-      selectedAthleteId: null,
-      firebaseConfig: null,
-      firebaseWorkspace: 'istruttore_principale',
-      firebaseStatus: 'locale'
-    };
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const toast = document.createElement('div');
-      const cls = type === 'warning'
-        ? 'bg-amber-950/95 border-amber-500 text-amber-200'
-        : 'bg-tactical-900/95 border-emerald-500 text-emerald-200';
-      toast.className = `border rounded-xl px-4 py-2.5 text-xs font-bold shadow-xl pointer-events-auto ${cls}`;
-      toast.textContent = msg;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3200);
-    }
-
-    function loadFromStorage() {
-      try {
-        const savedContests = localStorage.getItem('ciro_instructor_contests_v4');
-        const savedState = localStorage.getItem('ciro_instructor_state_v4');
-        const savedAthletes = localStorage.getItem('ciro_instructor_athletes_v2');
-        state.contests = savedContests ? JSON.parse(savedContests) : JSON.parse(JSON.stringify(DEFAULT_CONTESTS));
-        if (Array.isArray(state.contests)) {
-          state.contests = state.contests.map(c => {
-            if (c && c.id === 'vvf') {
-              return { ...c, name: 'Vigili del Fuoco (400 Allievi VVF 2026)' };
-            }
-            return c;
-          });
-        }
-        if (savedState) {
-          const parsed = JSON.parse(savedState);
-          state.activeContestId = parsed.activeContestId || 'vvf';
-          state.trackLength = [200, 250, 270, 400].includes(Number(parsed.trackLength)) ? Number(parsed.trackLength) : 250;
-          state.genderFilter = parsed.genderFilter || 'both';
-          state.safetyMarginSec = parsed.safetyMarginSec !== undefined ? parsed.safetyMarginSec : 8;
-          state.workoutLevel = parsed.workoutLevel || 0;
-          state.strengthDiscipline = parsed.strengthDiscipline || 'pullups';
-          state.strengthStep = [1, 2, 3].includes(Number(parsed.strengthStep)) ? Number(parsed.strengthStep) : 1;
-          state.pullupBarrierChecks = parsed.pullupBarrierChecks || { step2: false, step3: false, final: false };
-          state.poolStepIndex = Number(parsed.poolStepIndex) || 0;
-          state.selectedAthleteId = parsed.selectedAthleteId || null;
-          state.firebaseConfig = parsed.firebaseConfig || null;
-          state.firebaseWorkspace = parsed.firebaseWorkspace || 'istruttore_principale';
-        }
-        if (savedAthletes) {
-          state.athletes = JSON.parse(savedAthletes);
-        } else {
-          state.athletes = [
-            {
-              id: 'ath_demo_1',
-              name: 'Luca',
-              surname: 'Bianchi',
-              gender: 'male',
-              age: 22,
-              fcMax: 198,
-              contestId: 'vvf',
-              level: 1,
-              eventResults: { run: "4'42\"" },
-              eventTestDates: { run: '2026-11-10' },
-              notes: 'Buona base aerobica, in crescita sulle trazioni alla sbarra.',
-              tests: [
-                {
-                  id: 't1',
-                  date: '2026-11-10',
-                  eventKey: 'run',
-                  rawValue: 282,
-                  displayValue: "4'42\"",
-                  notes: 'Test iniziale 1200m: ritmo regolare fino a 800m.'
-                }
-              ]
-            }
-          ];
-        }
-        if (!state.selectedAthleteId && state.athletes.length > 0) {
-          state.selectedAthleteId = state.athletes[0].id;
-        }
-      } catch (e) {
-        state.contests = JSON.parse(JSON.stringify(DEFAULT_CONTESTS));
-      }
-    }
-
-    function saveToStorage(syncCloud = true) {
-      try {
-        localStorage.setItem('ciro_instructor_contests_v4', JSON.stringify(state.contests));
-        localStorage.setItem('ciro_instructor_athletes_v2', JSON.stringify(state.athletes));
-        localStorage.setItem('ciro_instructor_state_v4', JSON.stringify({
-          activeContestId: state.activeContestId,
-          trackLength: state.trackLength,
-          genderFilter: state.genderFilter,
-          safetyMarginSec: state.safetyMarginSec,
-          workoutLevel: state.workoutLevel,
-          strengthDiscipline: state.strengthDiscipline,
-          strengthStep: state.strengthStep,
-          pullupBarrierChecks: state.pullupBarrierChecks,
-          poolStepIndex: state.poolStepIndex,
-          selectedAthleteId: state.selectedAthleteId,
-          firebaseConfig: state.firebaseConfig,
-          firebaseWorkspace: state.firebaseWorkspace
-        }));
-      } catch (e) {
-        console.warn('Storage non disponibile', e);
-      }
-      if (syncCloud && state.firebaseConfig) {
-        pushToFirebaseCloud();
-      }
-    }
-
-    function renderCloudBadge() {
-      const fbBadge = document.getElementById('fb-status-badge');
-      if (!fbBadge) return;
-      if (!state.firebaseConfig) {
-        fbBadge.textContent = '☁️ Locale';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0';
-      } else if (state.firebaseStatus === 'syncing') {
-        fbBadge.textContent = '☁️ Sync...';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
-      } else if (state.firebaseStatus === 'error') {
-        fbBadge.textContent = '☁️ Errore FB';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0';
-      } else {
-        fbBadge.textContent = `☁️ ${state.firebaseWorkspace}`;
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0';
-      }
-    }
-
-    function openFirebaseModal() {
-      const modal = document.getElementById('firebase-modal');
-      const input = document.getElementById('fb-config-input');
-      const wsInput = document.getElementById('fb-workspace-input');
-      if (input) input.value = state.firebaseConfig ? JSON.stringify(state.firebaseConfig, null, 2) : '';
-      if (wsInput) wsInput.value = state.firebaseWorkspace || 'istruttore_principale';
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function closeFirebaseModal() {
-      const modal = document.getElementById('firebase-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function parseLooseFirebaseConfig(rawText) {
-      const trimmed = String(rawText || '').trim();
-      if (!trimmed) return null;
-      let cleaned = trimmed
-        .replace(/^\s*(const|let|var)\s+firebaseConfig\s*=\s*/i, '')
-        .replace(/;\s*$/, '')
-        .trim();
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
-      }
-      cleaned = cleaned
-        .replace(/[“”]/g, '"')
-        .replace(/[‘’]/g, "'")
-        .replace(/,\s*([}\]])/g, '$1');
-      try {
-        return JSON.parse(cleaned);
-      } catch (e) {
-        const quoted = cleaned
-          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-          .replace(/'([^']*)'/g, '"$1"');
-        return JSON.parse(quoted);
-      }
-    }
-
-    let autoCloudSyncTimer = null;
-
-    function computeCloudSignature() {
-      return JSON.stringify({
-        contests: state.contests,
-        athletes: state.athletes,
-        activeContestId: state.activeContestId,
-        safetyMarginSec: state.safetyMarginSec
-      });
-    }
-
-    function startAutoCloudSyncLoop() {
-      stopAutoCloudSyncLoop();
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) return;
-      autoCloudSyncTimer = setInterval(() => {
-        if (document.hidden || state.firebaseStatus === 'syncing') return;
-        pullFromFirebaseNow(true);
-      }, 15000);
-    }
-
-    function stopAutoCloudSyncLoop() {
-      if (autoCloudSyncTimer) {
-        clearInterval(autoCloudSyncTimer);
-        autoCloudSyncTimer = null;
-      }
-    }
-
-    async function syncNowBetweenDevices() {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) {
-        showToast('Collega prima lo spazio Cloud (☁️) su PC e telefono con lo stesso nome spazio.', 'warning');
-        openFirebaseModal();
-        return;
-      }
-      await pushToFirebaseCloud();
-      await pullFromFirebaseNow(false);
-    }
-
-    function onContestSelectorChange(newContestId) {
-      state.activeContestId = newContestId;
-      const c = getActiveContest();
-      if (c && c.events) {
-        if (c.events.pullups && c.events.pullups.active) {
-          state.strengthDiscipline = 'pullups';
-        } else if (c.events.pushups && c.events.pushups.active) {
-          state.strengthDiscipline = 'pushups';
-        } else if (c.events.highjump && c.events.highjump.active) {
-          state.strengthDiscipline = 'highjump';
-        }
-      }
-      saveToStorage(true);
-      renderAll();
-      showToast(`Concorso: ${c.name}`);
-    }
-
-    function saveFirebaseConfig() {
-      const raw = document.getElementById('fb-config-input')?.value || '';
-      const ws = (document.getElementById('fb-workspace-input')?.value || 'istruttore_principale').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
-      try {
-        const cfg = parseLooseFirebaseConfig(raw);
-        if (!cfg || !cfg.projectId || !cfg.apiKey) {
-          showToast('Inserisci almeno projectId e apiKey di Firebase.', 'warning');
-          return;
-        }
-        state.firebaseConfig = cfg;
-        state.firebaseWorkspace = ws || 'istruttore_principale';
-        state.firebaseStatus = 'connected';
-        saveToStorage(false);
-        renderCloudBadge();
-        closeFirebaseModal();
-        showToast(`Spazio "${state.firebaseWorkspace}" collegato! Allineamento in corso...`);
-        pullFromFirebaseNow(false);
-        startAutoCloudSyncLoop();
-      } catch (err) {
-        showToast('Formato firebaseConfig non valido.', 'warning');
-      }
-    }
-
-    function disconnectFirebase() {
-      state.firebaseConfig = null;
-      state.firebaseStatus = 'locale';
-      stopAutoCloudSyncLoop();
-      saveToStorage(false);
-      renderCloudBadge();
-      closeFirebaseModal();
-      showToast('Firebase scollegato.');
-    }
-
-    function toFirestoreFields(obj) {
-      const fields = {};
-      Object.entries(obj).forEach(([k, v]) => {
-        fields[k] = { stringValue: JSON.stringify(v) };
-      });
-      return fields;
-    }
-
-    function fromFirestoreFields(fields) {
-      const out = {};
-      if (!fields) return out;
-      Object.entries(fields).forEach(([k, v]) => {
-        if (v && typeof v.stringValue === 'string') {
-          try { out[k] = JSON.parse(v.stringValue); } catch (e) { out[k] = v.stringValue; }
-        }
-      });
-      return out;
-    }
-
-    async function pushToFirebaseCloud() {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) return;
-      state.firebaseStatus = 'syncing';
-      renderCloudBadge();
-      try {
-        const projectId = encodeURIComponent(state.firebaseConfig.projectId);
-        const apiKey = encodeURIComponent(state.firebaseConfig.apiKey);
-        const docId = encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale');
-        const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/console_istruttore_workspaces/${docId}?key=${apiKey}`;
-
-        const payload = {
-          fields: toFirestoreFields({
-            contests: state.contests,
-            athletes: state.athletes,
-            activeContestId: state.activeContestId,
-            safetyMarginSec: state.safetyMarginSec,
-            updatedAt: new Date().toISOString()
-          })
-        };
-
-        const res = await fetch(url, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        state.firebaseStatus = 'connected';
-        renderCloudBadge();
-      } catch (err) {
-        state.firebaseStatus = 'error';
-        renderCloudBadge();
-      }
-    }
-
-    async function pullFromFirebaseNow(silent = false) {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) {
-        if (!silent) showToast('Configura prima Firebase dal pulsante ☁️.', 'warning');
-        return;
-      }
-      if (!silent) {
-        state.firebaseStatus = 'syncing';
-        renderCloudBadge();
-      }
-      try {
-        const projectId = encodeURIComponent(state.firebaseConfig.projectId);
-        const apiKey = encodeURIComponent(state.firebaseConfig.apiKey);
-        const docId = encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale');
-        const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/console_istruttore_workspaces/${docId}?key=${apiKey}`;
-
-        const res = await fetch(url);
-        if (res.status === 404) {
-          state.firebaseStatus = 'connected';
-          renderCloudBadge();
-          await pushToFirebaseCloud();
-          if (!silent) showToast('Spazio cloud inizializzato!');
-          return;
-        }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const doc = await res.json();
-        const data = fromFirestoreFields(doc.fields);
-
-        const nextSignature = JSON.stringify({
-          contests: Array.isArray(data.contests) && data.contests.length > 0 ? data.contests : state.contests,
-          athletes: Array.isArray(data.athletes) ? data.athletes : state.athletes,
-          activeContestId: data.activeContestId || state.activeContestId,
-          safetyMarginSec: data.safetyMarginSec !== undefined ? data.safetyMarginSec : state.safetyMarginSec
-        });
-
-        const hasChanges = nextSignature !== computeCloudSignature();
-        if (Array.isArray(data.contests) && data.contests.length > 0) {
-          state.contests = data.contests.map(c => (c && c.id === 'vvf') ? { ...c, name: 'Vigili del Fuoco (400 Allievi VVF 2026)' } : c);
-        }
-        if (Array.isArray(data.athletes)) {
-          state.athletes = data.athletes;
-          if (!state.selectedAthleteId && state.athletes.length > 0) state.selectedAthleteId = state.athletes[0].id;
-        }
-        if (data.activeContestId) state.activeContestId = data.activeContestId;
-        if (data.safetyMarginSec !== undefined) state.safetyMarginSec = data.safetyMarginSec;
-
-        state.firebaseStatus = 'connected';
-        saveToStorage(false);
-        if (hasChanges || !silent) {
-          populateContestSelector();
-          renderAll();
-        } else {
-          renderCloudBadge();
-        }
-        if (!silent) showToast('PC e Smartphone allineati!');
-        else if (hasChanges) showToast('Aggiornamenti ricevuti dall\'altro dispositivo!');
-      } catch (err) {
-        state.firebaseStatus = 'error';
-        renderCloudBadge();
-        if (!silent) showToast('Impossibile leggere da Firebase.', 'warning');
-      }
-    }
-
-    function getActiveContest() {
-      const list = Array.isArray(state.contests) && state.contests.length > 0 ? state.contests : DEFAULT_CONTESTS;
-      const found = list.find(c => c && c.id === state.activeContestId) || list[0];
-      return {
-        ...DEFAULT_CONTESTS[0],
-        ...found,
-        run: { ...DEFAULT_CONTESTS[0].run, ...(found?.run || {}) },
-        events: { ...DEFAULT_CONTESTS[0].events, ...(found?.events || {}) }
-      };
-    }
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.round(Number(sec) || 0));
-      const mins = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${mins}:${rem.toString().padStart(2, '0')}"`;
-    }
-
-    function formatPacePerKm(totalSec, distanceMeters) {
-      const dist = Number(distanceMeters) || 1000;
-      return `${formatTime((Number(totalSec) || 0) / (dist / 1000))}/km`;
-    }
-
-    function parseTimeInput(inputStr) {
-      const clean = String(inputStr || '').trim().replace('"', '');
-      if (!clean) return 240;
-      if (clean.includes(':')) {
-        const parts = clean.split(':');
-        return Math.max(1, Math.round((parseInt(parts[0], 10) || 0) * 60 + (parseFloat(parts[1]) || 0)));
-      }
-      return Math.max(1, Math.round(parseFloat(clean) || 240));
-    }
-
-    function populateContestSelector() {
-      const sel = document.getElementById('contest-selector');
-      if (!sel) return;
-      const list = Array.isArray(state.contests) && state.contests.length > 0 ? state.contests : DEFAULT_CONTESTS;
-      if (!list.some(c => c.id === state.activeContestId)) state.activeContestId = list[0].id;
-      const agenti = list.filter(c => c.category !== 'ispettori_marescialli');
-      const ispettori = list.filter(c => c.category === 'ispettori_marescialli');
-      const optHtml = (arr) => arr.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === state.activeContestId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
-      let html = `<optgroup label="🛡️ Ruolo Agenti / Vigili / Volontari">${optHtml(agenti)}</optgroup>`;
-      if (ispettori.length > 0) {
-        html += `<optgroup label="🎖️ Concorsi 2025/2026 — Ispettori e Marescialli">${optHtml(ispettori)}</optgroup>`;
-      }
-      sel.innerHTML = html;
-      sel.value = state.activeContestId;
-    }
-
-    function buildGuidedProtocolSteps(key) {
-      const c = getActiveContest();
-      const targetRunSec = state.genderFilter === 'female'
-        ? Math.max(45, (c.run?.fMin || 300) - (state.safetyMarginSec || 0))
-        : Math.max(45, (c.run?.mMin || 255) - (state.safetyMarginSec || 0));
-      const dist = Number(c.runDistance) || 1000;
-      const pacePerMeter = targetRunSec / dist;
-      const fmtMinSec = (s) => `${Math.floor(Math.max(1, Math.round(s)) / 60)}'${(Math.max(1, Math.round(s)) % 60).toString().padStart(2, '0')}"`;
-
-      const map = {
-        galloway_s1: {
-          name: 'Fase 0 (Sett. 1–4) • Galloway Sett. 1',
-          phaseNum: 0,
-          phaseCycles: 4,
-          cycles: 8,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 1/4 — 8 blocchi: 1\'00" Corsa blanda + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
-          steps: [
-            { sec: 60, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S1 — CORSA BLANDA (1\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
-            { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
-          ]
-        },
-        galloway_s2: {
-          name: 'Fase 0 (Sett. 1–4) • Galloway Sett. 2',
-          phaseNum: 0,
-          phaseCycles: 4,
-          cycles: 8,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 2/4 — 8 blocchi: 1\'30" Corsa blanda + 1\'30" Cammino veloce (Recupero Attivo 🔄).',
-          steps: [
-            { sec: 90, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S2 — CORSA BLANDA (1\'30")', nextText: 'Poi 1\'30" Cammino Veloce 🔄' },
-            { sec: 90, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (1\'30")', nextText: 'Poi blocco successivo Corsa' }
-          ]
-        },
-        galloway_s3: {
-          name: 'Fase 0 (Sett. 1–4) • Galloway Sett. 3',
-          phaseNum: 0,
-          phaseCycles: 4,
-          cycles: 6,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 3/4 — 6 blocchi: 2\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
-          steps: [
-            { sec: 120, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S3 — CORSA (2\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
-            { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
-          ]
-        },
-        galloway_s4: {
-          name: 'Fase 0 (Sett. 1–4) • Galloway Sett. 4',
-          phaseNum: 0,
-          phaseCycles: 4,
-          cycles: 5,
-          summary: 'Fase 0 (Sett. 1–4) • Ciclo 4/4 — 5 blocchi: 3\'00" Corsa + 2\'00" Cammino veloce (Recupero Attivo 🔄).',
-          steps: [
-            { sec: 180, mode: 'work', label: '🟢 FASE 0 (SETT. 1–4) • GALLOWAY S4 — CORSA (3\')', nextText: 'Poi 2\'00" Cammino Veloce 🔄' },
-            { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — CAMMINO (2\')', nextText: 'Poi blocco successivo Corsa' }
-          ]
-        },
-        girale: {
-          name: 'Fase 1 (Sett. 5–8) • Fartlek "Girale" (25\')',
-          phaseNum: 1,
-          phaseCycles: 1,
-          cycles: 5,
-          summary: 'Fase 1 (Sett. 5–8) • Ciclo 1/1 — 5 cicli da 5\': 3\'00" Ritmo Allegro + 2\'00" Corsa Lenta Rigenerante (🔄).',
-          steps: [
-            { sec: 180, mode: 'work', label: '🔵 FASE 1 (SETT. 5–8) • GIRALE — 3\' RITMO ALLEGRO', nextText: 'Poi 2\'00" Corsa Lenta 🔄' },
-            { sec: 120, mode: 'active', label: '🔄 RECUPERO ATTIVO — 2\' CORSA LENTA', nextText: 'Poi 3\'00" Ritmo Allegro' }
-          ]
-        },
-        gibala60_bando: {
-          name: 'Fase 2 (Sett. 9–12) • Gibala 2011 (Ritmo Bando)',
-          phaseNum: 2,
-          phaseCycles: 3,
-          cycles: 10,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 1/3 — 10 serie: 60" al ritmo target bando (${formatPacePerKm(targetRunSec, dist)}) + 60" Passivo 🛑.`,
-          steps: [
-            { sec: 60, mode: 'work', label: '🟠 FASE 2 (SETT. 9–12) • GIBALA 2011 — 60" RITMO BANDO', nextText: 'Poi 60" Recupero Passivo 🛑' },
-            { sec: 60, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 60" DA FERMI', nextText: 'Poi serie successiva 60" Corsa' }
-          ]
-        },
-        rip_400: {
-          name: 'Fase 2 (Sett. 9–12) • Ripetute 400m',
-          phaseNum: 2,
-          phaseCycles: 3,
-          cycles: 6,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 2/3 — 6 ripetute da 400m (target ~${fmtMinSec(pacePerMeter * 400)}) + 1\'40" Passivo 🛑.`,
-          steps: [
-            { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: `🟠 FASE 2 (SETT. 9–12) • RIPETUTA 400m (Target ~${fmtMinSec(pacePerMeter * 400)})`, nextText: 'Poi 1\'40" Recupero Passivo 🛑' },
-            { sec: 100, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 1\'40"', nextText: 'Poi prossima ripetuta 400m' }
-          ]
-        },
-        rip_500: {
-          name: 'Fase 2 (Sett. 9–12) • Ripetute 500m',
-          phaseNum: 2,
-          phaseCycles: 3,
-          cycles: 6,
-          summary: `Fase 2 (Sett. 9–12) • Ciclo 3/3 — 6 ripetute da 500m (target ~${fmtMinSec(pacePerMeter * 500)}) + 2\'00" Passivo 🛑.`,
-          steps: [
-            { sec: Math.max(55, Math.round(pacePerMeter * 500)), mode: 'work', label: `🟠 FASE 2 (SETT. 9–12) • RIPETUTA 500m (Target ~${fmtMinSec(pacePerMeter * 500)})`, nextText: 'Poi 2\'00" Recupero Passivo 🛑' },
-            { sec: 120, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 2\'00"', nextText: 'Poi prossima ripetuta 500m' }
-          ]
-        },
-        piramidale_lattacido: {
-          name: 'Fase 3 (Sett. 13–16) • Piramidale Lattacido',
-          phaseNum: 3,
-          phaseCycles: 3,
-          cycles: 1,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 1/3 — 1000m (rec. 10\') → 800m (rec. 8\') → 600m (rec. 6\') → 400m (rec. 4\') → 200m.',
-          steps: [
-            { sec: Math.max(60, Math.round(pacePerMeter * 1000)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 1000m (Target ~${fmtMinSec(pacePerMeter * 1000)})`, nextText: 'Poi 10\'00" Recupero Passivo 🛑' },
-            { sec: 600, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 10\'00"', nextText: 'Poi 800m' },
-            { sec: Math.max(50, Math.round(pacePerMeter * 800)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 800m (Target ~${fmtMinSec(pacePerMeter * 800)})`, nextText: 'Poi 8\'00" Recupero Passivo 🛑' },
-            { sec: 480, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 8\'00"', nextText: 'Poi 600m' },
-            { sec: Math.max(40, Math.round(pacePerMeter * 600)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 600m (Target ~${fmtMinSec(pacePerMeter * 600)})`, nextText: 'Poi 6\'00" Recupero Passivo 🛑' },
-            { sec: 360, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 6\'00"', nextText: 'Poi 400m' },
-            { sec: Math.max(30, Math.round(pacePerMeter * 400)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 400m (Target ~${fmtMinSec(pacePerMeter * 400)})`, nextText: 'Poi 4\'00" Recupero Passivo 🛑' },
-            { sec: 240, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 4\'00"', nextText: 'Poi 200m finali' },
-            { sec: Math.max(20, Math.round(pacePerMeter * 200)), mode: 'work', label: `🔴 FASE 3 (SETT. 13–16) • PIRAMIDE — 200m FINALI (Target ~${fmtMinSec(pacePerMeter * 200)})`, nextText: 'Fine Piramide 🏁' }
-          ]
-        },
-        gibala60_nativo: {
-          name: 'Fase 3 (Sett. 13–16) • Gibala 2009 Nativo',
-          phaseNum: 3,
-          phaseCycles: 3,
-          cycles: 10,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 2/3 — 10 serie: 60" Sforzo Intenso Sub-Massimale + 75" Recupero Passivo 🛑.',
-          steps: [
-            { sec: 60, mode: 'work', label: '🔴 FASE 3 (SETT. 13–16) • GIBALA 2009 — 60" INTENSO SUB-MAX', nextText: 'Poi 75" Recupero Passivo 🛑' },
-            { sec: 75, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 75"', nextText: 'Poi serie successiva 60"' }
-          ]
-        },
-        burpees1m: {
-          name: 'Fase 3 (Sett. 13–16) • Burpees 1\' Reale',
-          phaseNum: 3,
-          phaseCycles: 3,
-          cycles: 3,
-          summary: 'Fase 3 (Sett. 13–16) • Ciclo 3/3 — 3 serie: 60" Burpees al ritmo/massimo + 120" Recupero Passivo 🛑.',
-          steps: [
-            { sec: 60, mode: 'work', label: '🔥 FASE 3 (SETT. 13–16) • BURPEES — 60" SERIE A TEMPO', nextText: 'Poi 2\'00" Recupero Passivo 🛑' },
-            { sec: 120, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 2\'00"', nextText: 'Poi serie successiva 60" Burpees' }
-          ]
-        },
-        norvegese: {
-          name: 'Fase 4 (Sett. 17–20) • 4x4 Norvegese',
-          phaseNum: 4,
-          phaseCycles: 4,
-          cycles: 4,
-          summary: 'Fase 4 (Sett. 17–20) • Ciclo 1/4 — 4 blocchi: 4\'00" Spinta Aerobica Alta (85-90% FCmax) + 3\'00" Recupero Attivo 🔄.',
-          steps: [
-            { sec: 240, mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • NORVEGESE — 4\'00" SPINTA ALTA', nextText: 'Poi 3\'00" Recupero Attivo 🔄' },
-            { sec: 180, mode: 'active', label: '🔄 RECUPERO ATTIVO — 3\'00" CORSA BLANDA', nextText: 'Poi blocco successivo 4\'00"' }
-          ]
-        },
-        capannelle_400x3: {
-          name: 'Fase 4 (Sett. 17–20) • Capannelle 400+400+400m',
-          phaseNum: 4,
-          phaseCycles: 4,
-          cycles: 2,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 2/4 — Tratto 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 400m • rec. 50" 🛑 • 400m • rec. 3\'00" 🛑.`,
-          steps: [
-            { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 1° TRATTO 400m', nextText: 'Poi 50" Recupero Passivo 🛑' },
-            { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 2° tratto 400m' },
-            { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 2° TRATTO 400m', nextText: 'Poi 50" Recupero Passivo 🛑' },
-            { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 3° tratto 400m' },
-            { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: '🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 3° TRATTO 400m', nextText: 'Poi 3\'00" Recupero Passivo 🛑' },
-            { sec: 180, mode: 'passive', label: '🛑 RECUPERO LUNGO — 3\'00"', nextText: 'Poi ciclo successivo' }
-          ]
-        },
-        capannelle_642: {
-          name: 'Fase 4 (Sett. 17–20) • Capannelle 600+400+200m',
-          phaseNum: 4,
-          phaseCycles: 4,
-          cycles: 2,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 3/4 — 600m (~${fmtMinSec(pacePerMeter * 600)}) • rec. 50" 🛑 • 400m (~${fmtMinSec(pacePerMeter * 400)}) • rec. 50" 🛑 • 200m (~${fmtMinSec(pacePerMeter * 200)}) • rec. 3\'00" 🛑.`,
-          steps: [
-            { sec: Math.max(60, Math.round(pacePerMeter * 600)), mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 600m (~${fmtMinSec(pacePerMeter * 600)})`, nextText: 'Poi 50" Recupero Passivo 🛑' },
-            { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 400m' },
-            { sec: Math.max(45, Math.round(pacePerMeter * 400)), mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 400m (~${fmtMinSec(pacePerMeter * 400)})`, nextText: 'Poi 50" Recupero Passivo 🛑' },
-            { sec: 50, mode: 'passive', label: '🛑 RECUPERO PASSIVO — 50"', nextText: 'Poi 200m' },
-            { sec: Math.max(25, Math.round(pacePerMeter * 200)), mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • CAPANNELLE — 200m (~${fmtMinSec(pacePerMeter * 200)})`, nextText: 'Poi 3\'00" Recupero Passivo 🛑' },
-            { sec: 180, mode: 'passive', label: '🛑 RECUPERO LUNGO — 3\'00"', nextText: 'Poi ciclo successivo' }
-          ]
-        },
-        test_finale_1200: {
-          name: 'Fase 4 (Sett. 17–20) • Simulazione Prova Finale',
-          phaseNum: 4,
-          phaseCycles: 4,
-          cycles: 1,
-          summary: `Fase 4 (Sett. 17–20) • Ciclo 4/4 — Simulazione gara ${dist}m su tempo target ${fmtMinSec(targetRunSec)} (${c.name}).`,
-          steps: [
-            { sec: targetRunSec, mode: 'work', label: `🏁 FASE 4 (SETT. 17–20) • SIMULAZIONE GARA ${dist}m (Target ${fmtMinSec(targetRunSec)})`, nextText: 'Arrivo & Defaticamento 🏁' }
-          ]
-        }
-      };
-
-      return map[key] || map.piramidale_lattacido;
-    }
-
-    function getPhaseCycleOrderForProtocol(key) {
-      const orders = {
-        0: ['galloway_s1', 'galloway_s2', 'galloway_s3', 'galloway_s4'],
-        1: ['girale'],
-        2: ['gibala60_bando', 'rip_400', 'rip_500'],
-        3: ['piramidale_lattacido', 'gibala60_nativo', 'burpees1m'],
-        4: ['norvegese', 'capannelle_400x3', 'capannelle_642', 'test_finale_1200']
-      };
-      const proto = buildGuidedProtocolSteps(key);
-      const pNum = proto.phaseNum ?? 0;
-      const list = orders[pNum] || [key];
-      const idx = Math.max(0, list.indexOf(key));
-      const totalCycles = proto.phaseCycles || list.length || 1;
-      const currentPhaseCycle = Math.min(totalCycles, idx + 1);
-      return { phaseNum: pNum, currentPhaseCycle, totalCycles, nextProtocolKey: list[idx + 1] || null };
-    }
-
+// ... existing code ... -->
     let gpKey = 'piramidale_lattacido', gpCycle = 1, gpStepIdx = 0, gpRemaining = 260, gpRunning = false, gpInterval = null;
+
+    function getGuidedRepProgress(proto, cycle, stepIdx) {
+      const totalCycles = proto.cycles || 1;
+      if (totalCycles > 1) {
+        return {
+          unitLabel: 'Ripetuta',
+          current: Math.min(totalCycles, Math.max(1, cycle)),
+          total: totalCycles
+        };
+      }
+      const workIndices = [];
+      (proto.steps || []).forEach((st, i) => {
+        if (st.mode === 'work') workIndices.push(i);
+      });
+      const totalWork = Math.max(1, workIndices.length);
+      let currentWork = 1;
+      for (let i = 0; i < workIndices.length; i++) {
+        if (stepIdx >= workIndices[i]) currentWork = i + 1;
+      }
+      return {
+        unitLabel: totalWork > 1 ? 'Frazione' : 'Prova Unica',
+        current: Math.min(totalWork, currentWork),
+        total: totalWork
+      };
+    }
 
     function selectGuidedProtocol(k) {
       clearInterval(gpInterval);
@@ -1998,51 +1021,124 @@
       const proto = buildGuidedProtocolSteps(gpKey);
       const step = proto.steps[gpStepIdx] || proto.steps[0];
       const phaseInfo = getPhaseCycleOrderForProtocol(gpKey);
+      const repInfo = getGuidedRepProgress(proto, gpCycle, gpStepIdx);
+      const isLastRep = !done && repInfo.current === repInfo.total;
+
       const disp = document.getElementById('guided-phase-display');
       const lbl = document.getElementById('guided-phase-label');
       const desc = document.getElementById('guided-protocol-desc');
       const badge = document.getElementById('guided-cycle-badge');
+      const repBadge = document.getElementById('guided-rep-badge');
+      const dotsContainer = document.getElementById('guided-reps-dots');
+      const statusPill = document.getElementById('guided-status-pill');
       const hint = document.getElementById('guided-next-hint');
       const box = document.getElementById('guided-phase-box');
 
       if (desc) desc.textContent = proto.summary;
       if (badge) badge.textContent = `Fase ${phaseInfo.phaseNum} • Ciclo ${phaseInfo.currentPhaseCycle}/${phaseInfo.totalCycles}`;
-      if (lbl) lbl.textContent = done ? `✅ FASE ${phaseInfo.phaseNum} • CICLO ${phaseInfo.currentPhaseCycle}/${phaseInfo.totalCycles} COMPLETATO!` : step.label;
-      if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
+
+      if (repBadge) {
+        if (done) {
+          repBadge.textContent = `🏁 FINE (${repInfo.total}/${repInfo.total})`;
+          repBadge.className = 'font-mono font-black text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/50';
+        } else if (isLastRep) {
+          repBadge.textContent = `🔥 ULTIMA ${repInfo.unitLabel.toUpperCase()} (${repInfo.current}/${repInfo.total})`;
+          repBadge.className = 'font-mono font-black text-amber-200 bg-amber-600/30 px-2.5 py-1 rounded-lg border border-amber-400 animate-pulse';
+        } else {
+          repBadge.textContent = `${repInfo.unitLabel} ${repInfo.current}/${repInfo.total}`;
+          repBadge.className = 'font-mono font-black text-sky-300 bg-sky-950/70 px-2.5 py-1 rounded-lg border border-sky-500/40';
+        }
+      }
+
+      if (dotsContainer) {
+        const pills = [];
+        for (let r = 1; r <= repInfo.total; r++) {
+          const isFinalNum = r === repInfo.total;
+          let pillCls = 'bg-tactical-900 text-slate-400 border-tactical-700';
+          let labelTxt = isFinalNum ? `${r} • FINE` : `${r}`;
+          if (done || r < repInfo.current) {
+            pillCls = 'bg-emerald-600/30 text-emerald-300 border-emerald-500/50';
+            labelTxt = isFinalNum ? `✓ ${r} FINE` : `✓ ${r}`;
+          } else if (r === repInfo.current) {
+            pillCls = isFinalNum
+              ? 'bg-amber-500 text-tactical-950 border-amber-300 font-black shadow'
+              : 'bg-sky-500 text-slate-950 border-sky-300 font-black shadow';
+          }
+          pills.push(`<span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${pillCls}">${labelTxt}</span>`);
+        }
+        dotsContainer.innerHTML = `<span class="text-[10px] font-bold uppercase text-slate-400 mr-1">${repInfo.unitLabel}e:</span>` + pills.join('');
+      }
+
+      if (statusPill) {
+        if (done) {
+          statusPill.textContent = '🏁 FINE LAVORO — PROTOCOLLO COMPLETATO';
+          statusPill.className = 'inline-block mb-2 px-3.5 py-1 rounded-full font-mono font-black text-xs uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-lg';
+        } else if (isLastRep) {
+          statusPill.textContent = `🔥 ULTIMA ${repInfo.unitLabel.toUpperCase()} (${repInfo.current}/${repInfo.total}) — POI FINE LAVORO`;
+          statusPill.className = 'inline-block mb-2 px-3 py-1 rounded-full font-mono font-black text-xs uppercase tracking-wider bg-amber-500/25 text-amber-300 border border-amber-400/60';
+        } else {
+          statusPill.textContent = `${repInfo.unitLabel} ${repInfo.current} di ${repInfo.total}`;
+          statusPill.className = 'inline-block mb-2 px-3 py-0.5 rounded-full font-mono font-bold text-[11px] uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        }
+      }
+
+      if (lbl) {
+        lbl.textContent = done
+          ? `🏁 FINE LAVORO • ${proto.name.toUpperCase()} (${repInfo.total}/${repInfo.total} COMPLETATE)`
+          : `[${repInfo.unitLabel} ${repInfo.current}/${repInfo.total}] ${step.label}`;
+      }
+      if (hint) {
+        if (done) {
+          hint.textContent = 'Tutti i blocchi e i recuperi di questo protocollo sono terminati • Premi RESET per ripetere';
+        } else if (isLastRep) {
+          hint.textContent = `Ultima ${repInfo.unitLabel.toLowerCase()} in corso — al termine: FINE LAVORO 🏁 • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA'}`;
+        } else {
+          hint.textContent = `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
+        }
+      }
       if (disp) {
         const s = Math.max(0, Math.round(gpRemaining));
         disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
       }
       if (box) {
-        const modeClass = step.mode === 'passive'
-          ? 'border-rose-500/60'
-          : (step.mode === 'active' ? 'border-emerald-500/60' : 'border-amber-500/50');
-        box.className = `bg-tactical-950 border-2 ${modeClass} rounded-2xl p-5 sm:p-6 text-center transition-colors`;
+        const modeClass = done
+          ? 'border-emerald-400 bg-emerald-950/30'
+          : (step.mode === 'passive'
+            ? 'border-rose-500/60 bg-tactical-950'
+            : (step.mode === 'active'
+              ? 'border-emerald-500/60 bg-tactical-950'
+              : (isLastRep ? 'border-amber-400 bg-tactical-950' : 'border-amber-500/50 bg-tactical-950')));
+        box.className = `border-2 ${modeClass} rounded-2xl p-5 sm:p-6 text-center transition-colors`;
       }
     }
 
     function advanceGuidedStep() {
       const proto = buildGuidedProtocolSteps(gpKey);
+      const totalCycles = proto.cycles || 1;
+      const isLastCycle = gpCycle >= totalCycles;
+
       if (gpStepIdx + 1 < proto.steps.length) {
+        const nextStep = proto.steps[gpStepIdx + 1];
+        if (isLastCycle && nextStep && nextStep.mode !== 'work') {
+          clearInterval(gpInterval);
+          gpRunning = false;
+          gpRemaining = 0;
+          const startBtn = document.getElementById('guided-start-btn');
+          if (startBtn) startBtn.textContent = '▶ AVVIA';
+          renderGuidedProtocolUI(true);
+          playBeep(1320, 0.35, 3);
+          showToast(`🏁 FINE LAVORO! Completate tutte le ${totalCycles} ripetute.`);
+          return false;
+        }
         gpStepIdx++;
         gpRemaining = proto.steps[gpStepIdx].sec;
         renderGuidedProtocolUI(false);
         return true;
       }
-      if (gpCycle < (proto.cycles || 1)) {
+      if (gpCycle < totalCycles) {
         gpCycle++;
         gpStepIdx = 0;
         gpRemaining = proto.steps[0].sec;
-        renderGuidedProtocolUI(false);
-        return true;
-      }
-      const phaseInfo = getPhaseCycleOrderForProtocol(gpKey);
-      if (phaseInfo.nextProtocolKey) {
-        const nextProto = buildGuidedProtocolSteps(phaseInfo.nextProtocolKey);
-        gpKey = phaseInfo.nextProtocolKey;
-        gpCycle = 1;
-        gpStepIdx = 0;
-        gpRemaining = nextProto.steps[0]?.sec || 60;
         renderGuidedProtocolUI(false);
         return true;
       }
@@ -2052,6 +1148,8 @@
       const startBtn = document.getElementById('guided-start-btn');
       if (startBtn) startBtn.textContent = '▶ AVVIA';
       renderGuidedProtocolUI(true);
+      playBeep(1320, 0.35, 3);
+      showToast('🏁 FINE LAVORO! Protocollo completato.');
       return false;
     }
 
