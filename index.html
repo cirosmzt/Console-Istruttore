@@ -425,8 +425,10 @@
 
         <div id="guided-phase-box" class="bg-tactical-950 border-2 border-amber-500/50 rounded-2xl p-5 sm:p-6 text-center transition-colors">
           <div id="guided-phase-label" class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 mb-1">FASE PRONTA</div>
+          <div id="guided-rep-display" class="hidden mb-2"></div>
           <div id="guided-phase-display" class="font-mono text-5xl sm:text-6xl font-black text-white">04:20</div>
           <div id="guided-hr-display" class="hidden mt-2 text-sm sm:text-base font-black tracking-wide"></div>
+          <div id="guided-ref-display" class="hidden mt-2 text-xs sm:text-sm font-bold"></div>
           <div id="guided-next-hint" class="text-xs text-slate-400 mt-2">Premi AVVIA per partire</div>
         </div>
 
@@ -1997,7 +1999,7 @@
           cycles: 1,
           summary: 'Scarico Seduta −3 (6–7 gg prima) — 20\' corsa lenta regolare in zona aerobica (130–140 BPM) + 5 allunghi da 80m (80–85%) con 1\'00" camminando a ritroso 🔄.',
           steps: [
-            { sec: 1200, mode: 'work', hr: '130–140', label: '⚪ SCARICO −3 • 20\' CORSA LENTA AEROBICA', nextText: 'Poi 5 allunghi da 80m' },
+            { sec: 1200, mode: 'work', noCount: true, hr: '130–140', label: '⚪ SCARICO −3 • 20\' CORSA LENTA AEROBICA', nextText: 'Poi 5 allunghi da 80m' },
             ...[1, 2, 3, 4, 5].flatMap(n => {
               const out = [{ sec: 15, mode: 'work', hr: '', label: `⚪ SCARICO −3 • ALLUNGO ${n}/5 — 80m (80–85%)`, nextText: n < 5 ? 'Poi 1\'00" cammino a ritroso 🔄' : 'Fine seduta 🏁' }];
               if (n < 5) out.push({ sec: 60, mode: 'active', hr: '', label: '🔄 RECUPERO ATTIVO — 1\'00" CAMMINANDO A RITROSO', nextText: `Poi allungo ${n + 1}/5` });
@@ -2023,7 +2025,7 @@
           cycles: 1,
           summary: 'Scarico Seduta −1 (1–2 gg prima) — 12–15\' corsa lentissima rigenerante + 4 allunghi da 50–60m sciolti e decontratti, 1\'00" camminando 🔄.',
           steps: [
-            { sec: 780, mode: 'work', hr: '', label: '⚪ SCARICO −1 • 13\' CORSA LENTISSIMA RIGENERANTE', nextText: 'Poi 4 allunghi da 50–60m' },
+            { sec: 780, mode: 'work', noCount: true, hr: '', label: '⚪ SCARICO −1 • 13\' CORSA LENTISSIMA RIGENERANTE', nextText: 'Poi 4 allunghi da 50–60m' },
             ...[1, 2, 3, 4].flatMap(n => {
               const out = [{ sec: 12, mode: 'work', hr: '', label: `⚪ SCARICO −1 • ALLUNGO ${n}/4 — 50–60m (sciolto)`, nextText: n < 4 ? 'Poi 1\'00" cammino 🔄' : 'Fine seduta 🏁' }];
               if (n < 4) out.push({ sec: 60, mode: 'active', hr: '', label: '🔄 RECUPERO ATTIVO — 1\'00" CAMMINANDO', nextText: `Poi allungo ${n + 1}/4` });
@@ -2243,6 +2245,11 @@
               </div>
               <div class="mt-1.5 font-mono text-[13px] font-bold text-amber-300">${escapeHtml(m.struct)}</div>
               <div class="mt-2 flex flex-wrap gap-1.5">${gpChipsHtml(m)}</div>
+              ${m.ref ? `<div class="mt-2 space-y-1 text-[11px] leading-snug">
+                <div class="text-sky-300"><b>🔵 M</b> <span class="font-mono text-slate-200">${escapeHtml(m.ref.m)}</span></div>
+                <div class="text-pink-300"><b>🌸 F</b> <span class="font-mono text-slate-200">${escapeHtml(m.ref.f)}</span></div>
+                <div class="text-[10px] text-slate-500">Tempi Max – Min</div>
+              </div>` : ''}
             </button>`;
         }).join('');
       }
@@ -2258,11 +2265,84 @@
         html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
           <div class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5"><span class="font-black text-sky-300">🔵 Maschi</span> <span class="text-slate-200 font-mono">${escapeHtml(m.ref.m)}</span></div>
           <div class="rounded-lg border border-pink-500/30 bg-pink-500/10 px-2.5 py-1.5"><span class="font-black text-pink-300">🌸 Femmine</span> <span class="text-slate-200 font-mono">${escapeHtml(m.ref.f)}</span></div>
-        </div><div class="text-[10px] text-slate-500">Forchette di riferimento del protocollo Vigili del Fuoco (1.200m). Il timer usa il target del concorso attivo.</div>`;
+        </div><div class="text-[10px] text-slate-500">Tempi Max – Min dal protocollo Vigili del Fuoco (1.200m). Sul timer li vedi per ogni tratto.</div>`;
       }
       if (m.note) html += `<div class="text-[11px] text-slate-400">💡 ${escapeHtml(m.note)}</div>`;
       box.innerHTML = html;
       box.classList.remove('hidden');
+    }
+
+    const GP_UNITS = {
+      galloway_s1: 'BLOCCO', galloway_s2: 'BLOCCO', galloway_s3: 'BLOCCO', galloway_s4: 'BLOCCO',
+      girale: 'CICLO', allunghi80: 'ALLUNGO', gibala60_bando: 'SERIE', rip_400: 'RIPETUTA', rip_500: 'RIPETUTA',
+      piramidale_lattacido: 'TRATTO', gibala60_nativo: 'SERIE', burpees1m: 'SERIE', norvegese: 'BLOCCO',
+      capannelle_400x3: 'TRATTO', capannelle_642: 'TRATTO', test_finale_1200: 'PROVA',
+      scarico_m4: 'RIPETUTA', scarico_m3: 'ALLUNGO', scarico_m2: 'RIPETUTA', scarico_m1: 'ALLUNGO'
+    };
+
+    // Forchette Max – Min (dal Word / tabella VVF 1.200m): m = maschi, f = femmine
+    const R_200 = { m: `42" – 49"`, f: `50" – 57"` };
+    const R_400 = { m: `1'25" – 1'38"`, f: `1'40" – 1'53"` };
+    const R_500 = { m: `1'46" – 2'03"`, f: `2'05" – 2'21"` };
+    const GP_STEP_REFS = {
+      gibala60_bando: [{ m: `200m 42"–49" · 250m 53"–1'01"`, f: `200m 50"–57" · 250m 1'02"–1'11"` }],
+      rip_400: [R_400],
+      rip_500: [R_500],
+      piramidale_lattacido: [
+        { m: `1000m 3'32" – 4'06"`, f: `1000m 4'10" – 4'43"` },
+        { m: `800m 2'48" – 3'15"`,  f: `800m 3'18" – 3'44"` },
+        { m: `600m 2'03" – 2'24"`,  f: `600m 2'27" – 2'46"` },
+        { m: `400m 1'20" – 1'34"`,  f: `400m 1'36" – 1'49"` },
+        { m: `200m 38" – 45"`,      f: `200m 46" – 53"` }
+      ],
+      capannelle_400x3: [R_400, R_400, R_400],
+      capannelle_642: [
+        { m: `600m 2'07" – 2'27"`, f: `600m 2'30" – 2'49"` },
+        { m: `400m 1'25" – 1'38"`, f: `400m 1'40" – 1'53"` },
+        { m: `200m 42" – 49"`,     f: `200m 50" – 57"` }
+      ],
+      scarico_m4: [R_200],
+      scarico_m2: [R_200],
+      test_finale_1200: [{ m: `1.200m 4'15" – 4'55"`, f: `1.200m 5'00" – 5'40"` }]
+    };
+    // riferimenti mostrati anche nelle schede (dove mancavano)
+    GP_META.gibala60_bando.ref = { m: `200m 42"–49" · 250m 53"–1'01"`, f: `200m 50"–57" · 250m 1'02"–1'11"` };
+    GP_META.scarico_m4.ref = { m: `200m: 42" – 49"`, f: `200m: 50" – 57"` };
+    GP_META.scarico_m2.ref = { m: `200m: 42" – 49"`, f: `200m: 50" – 57"` };
+
+    function gpWorkOrdinal(proto, upto) {
+      // indice (0-based) del passo di lavoro contato dentro il ciclo, fino a upto incluso
+      let n = -1;
+      for (let i = 0; i <= upto && i < proto.steps.length; i++) {
+        if (proto.steps[i].mode === 'work' && !proto.steps[i].noCount) n++;
+      }
+      return n;
+    }
+    function gpCounter(proto, done) {
+      const flags = proto.steps.map(st => st.mode === 'work' && !st.noCount);
+      const perCycle = flags.filter(Boolean).length;
+      const cycles = proto.cycles || 1;
+      const total = perCycle * cycles;
+      if (total <= 1) return null;
+      if (!done && proto.steps[gpStepIdx] && proto.steps[gpStepIdx].noCount) return null;
+      const doneInCycle = gpWorkOrdinal(proto, gpStepIdx) + 1;
+      const n = done ? total : (doneInCycle === 0 && gpCycle === 1 ? 0 : (gpCycle - 1) * perCycle + doneInCycle);
+      return { n, total, unit: GP_UNITS[gpKey] || 'SERIE', sub: (cycles > 1 && perCycle > 1) ? `Serie ${Math.min(gpCycle, cycles)}/${cycles}` : '' };
+    }
+    function gpStepRef(proto, step, upcoming) {
+      const list = GP_STEP_REFS[gpKey];
+      if (!list) return null;
+      if (step.mode !== 'work') {
+        const moreInCycle = proto.steps.slice(gpStepIdx + 1).some(st => st.mode === 'work');
+        if (!moreInCycle && gpCycle >= (proto.cycles || 1)) return null; // ultimo recupero: niente "prossimo"
+      }
+      let ord = gpWorkOrdinal(proto, gpStepIdx);
+      if (step.mode !== 'work') ord = ord + 1; // in recupero mostra il prossimo target
+      if (ord < 0 || ord >= list.length) {
+        if (step.mode !== 'work') ord = 0; // prossima serie
+        else return null;
+      }
+      return { ref: list[ord], next: step.mode !== 'work' };
     }
 
     function gpStepHr(proto, step) {
@@ -2308,10 +2388,36 @@
       const hrEl = document.getElementById('guided-hr-display');
 
       if (desc) desc.textContent = proto.summary;
-      if (badge) {
-        badge.textContent = (proto.cycles || 1) > 1
-          ? `${phaseInfo.phaseShort} • Serie ${gpCycle}/${proto.cycles}`
-          : `${phaseInfo.phaseShort} • Passo ${gpStepIdx + 1}/${proto.steps.length}`;
+      if (badge) badge.textContent = `${gpPhaseOf(gpKey).emoji} ${phaseInfo.phaseShort} • ${gpPhaseOf(gpKey).weeks}`;
+      const repEl = document.getElementById('guided-rep-display');
+      const refEl = document.getElementById('guided-ref-display');
+      if (repEl) {
+        const c = gpCounter(proto, done);
+        if (c) {
+          const pct = Math.round((c.n / c.total) * 100);
+          repEl.innerHTML = `
+            <div class="font-mono text-2xl sm:text-3xl font-black text-amber-300 leading-none">${c.unit} <span class="text-white">${c.n}</span><span class="text-slate-400"> / ${c.total}</span></div>
+            ${c.sub ? `<div class="text-[11px] font-bold text-slate-400 mt-1">${c.sub}</div>` : ''}
+            <div class="mt-2 h-2 rounded-full bg-tactical-800 overflow-hidden"><div class="h-full bg-amber-400 transition-all" style="width:${pct}%"></div></div>`;
+          repEl.className = 'mb-3';
+        } else {
+          repEl.innerHTML = '';
+          repEl.className = 'hidden mb-2';
+        }
+      }
+      if (refEl) {
+        const r = done ? null : gpStepRef(proto, step);
+        if (r) {
+          refEl.innerHTML = `<div class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">${r.next ? 'Prossimo target' : 'Target'} (Max – Min)</div>
+            <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+              <span class="text-sky-300">🔵 ${escapeHtml(r.ref.m)}</span>
+              <span class="text-pink-300">🌸 ${escapeHtml(r.ref.f)}</span>
+            </div>`;
+          refEl.className = 'mt-2 text-xs sm:text-sm font-bold';
+        } else {
+          refEl.innerHTML = '';
+          refEl.className = 'hidden mt-2 text-xs sm:text-sm font-bold';
+        }
       }
       if (lbl) lbl.textContent = done ? `✅ ${phaseInfo.phaseShort.toUpperCase()} • PROTOCOLLO COMPLETATO!` : step.label;
       if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
