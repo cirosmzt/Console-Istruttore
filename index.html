@@ -137,30 +137,58 @@
     <div class="bg-tactical-900 border border-sky-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-sky-950/30">
         <div>
-          <h3 class="text-sm sm:text-base font-black text-sky-400 uppercase">☁️ Sincronizzazione Firebase Firestore</h3>
-          <p class="text-xs text-slate-300">Collega il tuo progetto Firebase per sincronizzare dati tra PC e smartphone.</p>
+          <h3 class="text-sm sm:text-base font-black text-sky-400 uppercase">☁️ Cloud — PC e smartphone sempre uguali</h3>
+          <p class="text-xs text-slate-300">Si collega una volta sola: poi i dati e i documenti si sincronizzano da soli.</p>
         </div>
         <button onclick="closeFirebaseModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
       <div class="p-4 space-y-3 text-xs">
+        <div id="fb-status-line" class="rounded-xl border border-tactical-700 bg-tactical-950 px-3 py-2 text-slate-300 font-bold"></div>
         <div>
           <label class="block font-bold text-slate-300 mb-1">Incolla il blocco <code>firebaseConfig</code> (JSON o oggetto JS)</label>
-          <textarea id="fb-config-input" rows="7" placeholder='{\n  "apiKey": "...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}' class="w-full bg-tactical-950 border border-tactical-700 focus:border-sky-500 rounded-xl p-3 text-slate-100 font-mono text-xs selectable-text outline-none"></textarea>
+          <textarea id="fb-config-input" rows="6" placeholder='{&#10;  "apiKey": "...",&#10;  "authDomain": "...",&#10;  "projectId": "...",&#10;  "storageBucket": "...",&#10;  "messagingSenderId": "...",&#10;  "appId": "..."&#10;}' class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-slate-200 font-mono text-[11px] outline-none focus:border-sky-500"></textarea>
         </div>
         <div>
-          <label class="block font-bold text-slate-300 mb-1">Spazio / Codice Workspace Condiviso</label>
+          <label class="block font-bold text-slate-300 mb-1">Nome spazio condiviso</label>
           <input type="text" id="fb-workspace-input" value="istruttore_principale" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-mono outline-none" />
         </div>
-        <div class="bg-tactical-950/90 border border-sky-500/25 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
-          <div class="font-black text-sky-300 uppercase">Come far comunicare PC e Telefono:</div>
-          <div>1. Apri questa finestra sia su <strong>PC</strong> che su <strong>Telefono</strong>.</div>
-          <div>2. Incolla lo <strong>stesso</strong> <code>firebaseConfig</code> e scrivi lo <strong>stesso</strong> Nome spazio (es. <code>ciro_campo</code>).</div>
-          <div>3. Premi <strong>Salva &amp; Connetti</strong> su entrambi, poi usa <strong>🔄 Allinea</strong> o <strong>⬇ Scarica Ora</strong>.</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Email di accesso <span class="text-slate-500 font-normal">(consigliata)</span></label>
+            <input type="email" id="fb-email-input" autocomplete="username" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Password</label>
+            <input type="password" id="fb-password-input" autocomplete="current-password" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
         </div>
+        <div class="bg-tactical-950/90 border border-sky-500/25 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+          <div class="font-black text-sky-300 uppercase">Collegare il telefono in 10 secondi</div>
+          <div>1. Sul PC premi <strong>Salva &amp; Connetti</strong>.</div>
+          <div>2. Premi <strong>📱 Link per smartphone</strong>, invialo al telefono (WhatsApp) e aprilo: si collega da solo.</div>
+        </div>
+        <details class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-3 text-[11px] text-slate-300">
+          <summary class="font-black text-amber-300 cursor-pointer">🔒 Proteggi i dati (certificati medici, moduli): fallo una volta</summary>
+          <ol class="list-decimal ml-4 mt-2 space-y-1">
+            <li>Console Firebase → <strong>Authentication</strong> → Metodo di accesso → attiva <strong>Email/Password</strong>.</li>
+            <li>Authentication → Utenti → <strong>Aggiungi utente</strong> (tua email + password).</li>
+            <li><strong>Firestore Database → Regole</strong>: incolla la regola qui sotto e premi Pubblica.</li>
+            <li>Qui sopra inserisci email e password e premi Salva &amp; Connetti.</li>
+          </ol>
+          <pre class="mt-2 bg-tactical-950 border border-tactical-700 rounded-lg p-2 overflow-x-auto text-[10px] text-emerald-300">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+          <p class="mt-2 text-slate-400">Senza questa protezione chiunque conosca la chiave del progetto potrebbe leggere i dati.</p>
+        </details>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-tactical-800">
-          <button onclick="disconnectFirebase()" class="btn-press px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30 font-bold">Disconnetti Cloud</button>
-          <div class="flex items-center gap-2">
-            <button onclick="pullFromFirebaseNow(false)" class="btn-press px-3 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 text-sky-300 border border-sky-500/30 font-bold">⬇ Scarica Ora</button>
+          <button onclick="disconnectFirebase()" class="btn-press px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30 font-bold">Disconnetti</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="showCloudLinkForPhone()" class="btn-press px-3 py-2 rounded-xl bg-tactical-800 hover:bg-tactical-700 text-sky-300 border border-sky-500/30 font-bold">📱 Link per smartphone</button>
             <button onclick="saveFirebaseConfig()" class="btn-press px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black">💾 Salva &amp; Connetti</button>
           </div>
         </div>
@@ -168,7 +196,6 @@
     </div>
   </div>
 
-  <!-- MODALE CONDIVISIONE DIRETTA WHATSAPP -->
   <div id="wa-share-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto no-print">
     <div class="bg-tactical-900 border border-emerald-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-emerald-950/30">
@@ -206,7 +233,7 @@
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
               <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v3.2</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
-              <span id="fb-status-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</span>
+              <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
             </div>
             <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v3.2</span></p>
           </div>
@@ -215,9 +242,6 @@
           <select id="contest-selector" onchange="onContestSelectorChange(this.value)" class="bg-tactical-950 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl px-2.5 py-2 outline-none flex-1 md:flex-initial min-w-0 sm:max-w-[280px]"></select>
           <button onclick="openFirebaseModal()" class="btn-press bg-sky-950/70 hover:bg-sky-900/70 text-sky-300 border border-sky-500/40 font-extrabold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0" title="Configura spazio Cloud Firebase">
             <span>☁️</span><span>Cloud</span>
-          </button>
-          <button onclick="syncNowBetweenDevices()" id="sync-now-btn" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shadow shrink-0" title="Allinea dati tra PC e smartphone">
-            <span>🔄</span><span>Allinea</span>
           </button>
           <button onclick="openConfigModal()" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-slate-200 border border-tactical-700 font-bold text-xs px-2.5 py-2 rounded-xl flex items-center gap-1 shrink-0" title="Configura prove o crea bando">
             <span>⚙️</span><span>Bando</span>
@@ -301,6 +325,16 @@
           </button>
         </div>
         <div id="other-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+      <div class="card-tactical p-4 space-y-2" id="bando-files-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+            <span>📄</span><span>Bando Ufficiale allegato</span>
+          </h3>
+          <span id="bando-files-title" class="text-[11px] font-bold text-slate-300 truncate max-w-full"></span>
+        </div>
+        <p class="text-[11px] text-slate-400">Allega il bando in PDF o foto per il concorso selezionato: lo leggi qui, lo riscarichi e lo stampi quando serve. Si sincronizza anche sullo smartphone.</p>
+        <div id="bando-files-list" class="text-xs"></div>
       </div>
     </section>
 
@@ -966,6 +1000,11 @@
           </div>
         </div>
 
+        <div class="bg-tactical-800/60 border border-sky-500/30 rounded-xl p-3 space-y-2">
+          <span class="font-black text-sky-300 uppercase">📄 Bando ufficiale (PDF / foto)</span>
+          <div id="cfg-bando-files" class="text-xs"></div>
+        </div>
+
         <!-- SEZIONE GESTIONE ALTRE PROVE ED ESERCIZI PREVISTI DAL BANDO -->
         <div class="bg-tactical-800/60 border border-amber-500/30 rounded-xl p-3 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -997,9 +1036,22 @@
     </div>
   </div>
 
+  <!-- VISUALIZZATORE DOCUMENTI -->
+  <div id="file-viewer" class="fixed inset-0 z-[60] hidden flex-col bg-black/90 no-print">
+    <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-tactical-900 border-b border-tactical-700">
+      <div id="fv-title" class="font-black text-sm text-white truncate min-w-0 flex-1"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="fileViewerDownload()" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-300 border border-tactical-700 font-black text-[11px] px-3 py-2 rounded-lg">⬇ Scarica</button>
+        <button onclick="fileViewerOpenTab()" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black text-[11px] px-3 py-2 rounded-lg">🖨️ Apri / Stampa</button>
+        <button onclick="closeFileViewer()" class="btn-press w-9 h-9 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+    </div>
+    <div id="fv-body" class="flex-1 overflow-auto p-2 sm:p-4"></div>
+  </div>
+
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '3.2';
+    const APP_VERSION = '3.3';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -1361,8 +1413,11 @@
       athletes: [],
       selectedAthleteId: null,
       firebaseConfig: null,
+      firebaseAuth: null,
       firebaseWorkspace: 'istruttore_principale',
-      firebaseStatus: 'locale'
+      firebaseStatus: 'locale',
+      firebaseLastSync: 0,
+      _loadedOk: false
     };
 
     function escapeHtml(str) {
@@ -1415,6 +1470,7 @@
           state.selectedAthleteId = parsed.selectedAthleteId || null;
           state.firebaseConfig = parsed.firebaseConfig || null;
           state.firebaseWorkspace = parsed.firebaseWorkspace || 'istruttore_principale';
+          state.firebaseAuth = parsed.firebaseAuth || null;
         }
         if (savedAthletes) {
           state.athletes = JSON.parse(savedAthletes);
@@ -1448,6 +1504,7 @@
         if (!state.selectedAthleteId && state.athletes.length > 0) {
           state.selectedAthleteId = state.athletes[0].id;
         }
+        state._loadedOk = true;
       } catch (e) {
         state.contests = JSON.parse(JSON.stringify(DEFAULT_CONTESTS));
       }
@@ -1469,31 +1526,48 @@
           poolStepIndex: state.poolStepIndex,
           selectedAthleteId: state.selectedAthleteId,
           firebaseConfig: state.firebaseConfig,
+          firebaseAuth: state.firebaseAuth,
           firebaseWorkspace: state.firebaseWorkspace
         }));
       } catch (e) {
         console.warn('Storage non disponibile', e);
       }
+      if (state._loadedOk) syncStampLocalChanges();
       if (syncCloud && state.firebaseConfig) {
-        pushToFirebaseCloud();
+        syncDirty = true;
+        scheduleSync();
       }
     }
 
     function renderCloudBadge() {
       const fbBadge = document.getElementById('fb-status-badge');
       if (!fbBadge) return;
+      const base = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border shrink-0 ';
       if (!state.firebaseConfig) {
         fbBadge.textContent = '☁️ Locale';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0';
+        fbBadge.className = base + 'bg-tactical-800 text-slate-400 border-tactical-700';
       } else if (state.firebaseStatus === 'syncing') {
-        fbBadge.textContent = '☁️ Sync...';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
+        fbBadge.textContent = '☁️ Sincronizzo...';
+        fbBadge.className = base + 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+      } else if (state.firebaseStatus === 'offline') {
+        fbBadge.textContent = '☁️ Offline';
+        fbBadge.className = base + 'bg-slate-500/20 text-slate-300 border-slate-500/40';
       } else if (state.firebaseStatus === 'error') {
-        fbBadge.textContent = '☁️ Errore FB';
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0';
+        fbBadge.textContent = '☁️ Errore';
+        fbBadge.title = state.firebaseErrorMsg || 'Errore di sincronizzazione';
+        fbBadge.className = base + 'bg-rose-500/20 text-rose-300 border-rose-500/40';
       } else {
-        fbBadge.textContent = `☁️ ${state.firebaseWorkspace}`;
-        fbBadge.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0';
+        fbBadge.textContent = `☁️ ${state.firebaseWorkspace} ✓`;
+        fbBadge.title = 'Sincronizzato: tocca per aggiornare subito';
+        fbBadge.className = base + 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+      }
+      const line = document.getElementById('fb-status-line');
+      if (line) {
+        const when = state.firebaseLastSync ? new Date(state.firebaseLastSync).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '';
+        line.textContent = !state.firebaseConfig ? '☁️ Non collegato: i dati restano solo su questo dispositivo.'
+          : state.firebaseStatus === 'error' ? '⚠️ Errore: ' + (state.firebaseErrorMsg || 'controlla connessione e regole Firestore')
+          : state.firebaseStatus === 'offline' ? '📴 Offline: si sincronizza appena torna la rete.'
+          : `✅ Collegato a "${state.firebaseWorkspace}"${state.firebaseAuth ? ' come ' + state.firebaseAuth.email : ' (senza accesso protetto)'}${when ? ' • ultimo allineamento ' + when : ''}`;
       }
     }
 
@@ -1501,8 +1575,14 @@
       const modal = document.getElementById('firebase-modal');
       const input = document.getElementById('fb-config-input');
       const wsInput = document.getElementById('fb-workspace-input');
-      if (input) input.value = state.firebaseConfig ? JSON.stringify(state.firebaseConfig, null, 2) : '';
-      if (wsInput) wsInput.value = state.firebaseWorkspace || 'istruttore_principale';
+      const cfgForForm = (pendingCloudLink && pendingCloudLink.c) || state.firebaseConfig;
+      if (input) input.value = cfgForForm ? JSON.stringify(cfgForForm, null, 2) : '';
+      if (wsInput) wsInput.value = (pendingCloudLink && pendingCloudLink.w) || state.firebaseWorkspace || 'istruttore_principale';
+      const emInput = document.getElementById('fb-email-input');
+      const pwInput = document.getElementById('fb-password-input');
+      if (emInput) emInput.value = (pendingCloudLink && pendingCloudLink.e) || (state.firebaseAuth ? state.firebaseAuth.email : '');
+      if (pwInput) pwInput.value = '';
+      renderCloudBadge();
       if (modal) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -1543,41 +1623,288 @@
       }
     }
 
-    let autoCloudSyncTimer = null;
+    // ============================================================
+    //  SINCRONIZZAZIONE CLOUD AUTOMATICA (Firestore REST)
+    //  - ogni allievo / concorso ha la sua data di modifica: si fonde, non si sovrascrive
+    //  - invio dopo ogni modifica, controllo ogni 10", al rientro nell'app e quando torna la rete
+    // ============================================================
+    const SYNC_META_KEY = 'ciro_sync_meta_v1';
+    let syncMeta = null;
+    let syncBusy = false, syncAgain = false, syncDirty = false;
+    let syncDebounce = null, syncPollTimer = null;
 
-    function computeCloudSignature() {
-      return JSON.stringify({
+    function canon(v) {
+      if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+      if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+      return JSON.stringify(v === undefined ? null : v);
+    }
+
+    function syncLoadMeta() {
+      if (syncMeta) return syncMeta;
+      let m = null;
+      try { m = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null'); } catch (e) { m = null; }
+      syncMeta = Object.assign({
+        initialized: false,
+        hashes: { c: {}, a: {} },
+        stamps: { c: {}, a: {} },
+        tombs: { c: {}, a: {} },
+        settingsHash: '',
+        settingsStamp: 0,
+        cloudUpdateTime: ''
+      }, m || {});
+      return syncMeta;
+    }
+    function syncSaveMeta() {
+      try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) { /* storage non disponibile */ }
+    }
+    const SYNC_KINDS = { c: () => state.contests, a: () => state.athletes };
+    function syncSettingsObj() {
+      return { activeContestId: state.activeContestId, safetyMarginSec: state.safetyMarginSec };
+    }
+
+    // Segna "modificato adesso" solo gli elementi cambiati davvero; registra le cancellazioni.
+    function syncStampLocalChanges() {
+      const m = syncLoadMeta();
+      const now = Date.now();
+      const first = !m.initialized;
+      for (const k of ['c', 'a']) {
+        const list = SYNC_KINDS[k]() || [];
+        const seen = new Set();
+        for (const item of list) {
+          if (!item || !item.id) continue;
+          seen.add(item.id);
+          const h = canon(item);
+          if (!(item.id in m.hashes[k])) {
+            m.hashes[k][item.id] = h;
+            m.stamps[k][item.id] = first ? 0 : now;
+          } else if (m.hashes[k][item.id] !== h) {
+            m.hashes[k][item.id] = h;
+            m.stamps[k][item.id] = now;
+          }
+        }
+        for (const id of Object.keys(m.hashes[k])) {
+          if (!seen.has(id)) {
+            delete m.hashes[k][id];
+            delete m.stamps[k][id];
+            m.tombs[k][id] = now;
+          }
+        }
+      }
+      const sh = canon(syncSettingsObj());
+      if (sh !== m.settingsHash) {
+        m.settingsStamp = first ? 0 : now;
+        m.settingsHash = sh;
+      }
+      m.initialized = true;
+      syncSaveMeta();
+    }
+
+    // Fonde i dati del cloud con quelli locali. Ritorna true se qualcosa è cambiato in locale.
+    function syncMerge(remote) {
+      const m = syncLoadMeta();
+      const legacy = !remote.stamps;                       // cloud scritto dalla vecchia versione
+      const rUpd = Date.parse(remote.updatedAt || '') || 1;
+      const rStamps = remote.stamps || { c: {}, a: {} };
+      const rTombs = remote.tombs || { c: {}, a: {} };
+      const byId = (x, y) => String(x.id).localeCompare(String(y.id));
+      const nowMs = Date.now();
+      let changed = false;
+
+      for (const k of ['c', 'a']) {
+        const rKey = k === 'c' ? 'contests' : 'athletes';
+        const localArr = (SYNC_KINDS[k]() || []).filter(x => x && x.id);
+        const remoteArr = (Array.isArray(remote[rKey]) ? remote[rKey] : []).filter(x => x && x.id);
+        const L = new Map(localArr.map(x => [x.id, x]));
+        const R = new Map(remoteArr.map(x => [x.id, x]));
+        const order = [...L.keys(), ...[...R.keys()].filter(id => !L.has(id))];
+        const tombs = {};
+        for (const id of new Set([...Object.keys(m.tombs[k]), ...Object.keys(rTombs[k] || {})])) {
+          const t = Math.max(m.tombs[k][id] || 0, (rTombs[k] || {})[id] || 0);
+          if (nowMs - t < 90 * 86400000) tombs[id] = t;
+        }
+        const out = [];
+        const stamps = {};
+        for (const id of order) {
+          const l = L.get(id), r = R.get(id);
+          const lt = m.stamps[k][id] || 0;
+          const rt = legacy ? rUpd : ((rStamps[k] || {})[id] || 0);
+          const dt = tombs[id] || 0;
+          let pick = null, ts = 0;
+          if (l && r) {
+            if (dt > Math.max(lt, rt)) pick = null;
+            else if (rt > lt) { pick = r; ts = rt; }
+            else if (lt > rt) { pick = l; ts = lt; }
+            else { pick = canon(l) === canon(r) ? l : r; ts = lt; }   // pareggio: vale il cloud
+          } else if (l) {
+            if (dt > lt) pick = null;                                  // cancellato su un altro dispositivo
+            else if (k === 'a' && id === 'ath_demo_1' && lt === 0) pick = null;
+            else { pick = l; ts = lt || nowMs; }
+          } else if (r) {
+            if (dt > 0 && dt >= rt) pick = null;                       // non resuscitare ciò che è stato cancellato
+            else { pick = r; ts = rt; }
+          }
+          if (pick) {
+            out.push(pick);
+            stamps[id] = ts;
+            if (dt && ts > dt) delete tombs[id];
+          }
+        }
+        if (k === 'c' && out.length === 0) continue;                   // mai restare senza concorsi
+        const before = canon([...localArr].sort(byId));
+        const after = canon([...out].sort(byId));
+        if (before !== after) changed = true;
+        if (k === 'c') state.contests = out; else state.athletes = out;
+        m.stamps[k] = stamps;
+        m.tombs[k] = tombs;
+        m.hashes[k] = Object.fromEntries(out.map(x => [x.id, canon(x)]));
+      }
+
+      // impostazioni condivise (concorso attivo, margine di sicurezza)
+      const rs = remote.settings || {
+        activeContestId: remote.activeContestId,
+        safetyMarginSec: remote.safetyMarginSec
+      };
+      const rsStamp = (remote.settings && remote.settings.stamp) || (legacy ? rUpd : 0);
+      if (rsStamp > m.settingsStamp) {
+        if (rs.activeContestId && rs.activeContestId !== state.activeContestId) { state.activeContestId = rs.activeContestId; changed = true; }
+        if (rs.safetyMarginSec !== undefined && rs.safetyMarginSec !== state.safetyMarginSec) { state.safetyMarginSec = rs.safetyMarginSec; changed = true; }
+        m.settingsStamp = rsStamp;
+      }
+      m.settingsHash = canon(syncSettingsObj());
+      syncSaveMeta();
+      return changed;
+    }
+
+    function syncPayload() {
+      const m = syncLoadMeta();
+      return {
         contests: state.contests,
         athletes: state.athletes,
-        activeContestId: state.activeContestId,
-        safetyMarginSec: state.safetyMarginSec
-      });
+        stamps: m.stamps,
+        tombs: m.tombs,
+        settings: Object.assign(syncSettingsObj(), { stamp: m.settingsStamp })
+      };
+    }
+    function syncDiffersFromRemote(remote) {
+      if (!remote || !remote.stamps) return true;
+      const p = syncPayload();
+      const byId = (x, y) => String(x.id).localeCompare(String(y.id));
+      const same =
+        canon([...p.contests].sort(byId)) === canon([...(remote.contests || [])].sort(byId)) &&
+        canon([...p.athletes].sort(byId)) === canon([...(remote.athletes || [])].sort(byId)) &&
+        canon(p.stamps) === canon(remote.stamps) &&
+        canon(p.tombs) === canon(remote.tombs || { c: {}, a: {} }) &&
+        canon(p.settings) === canon(remote.settings || {});
+      return !same;
     }
 
-    function startAutoCloudSyncLoop() {
-      stopAutoCloudSyncLoop();
+    function setSyncStatus(s) {
+      state.firebaseStatus = s;
+      renderCloudBadge();
+    }
+
+    function syncDocPath() {
+      return `console_istruttore_workspaces/${encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale')}`;
+    }
+
+    async function syncCycle(opts = {}) {
+      const cfg = state.firebaseConfig;
+      if (!cfg || !cfg.projectId || !cfg.apiKey) return;
+      if (syncBusy) { syncAgain = true; return; }
+      if (navigator.onLine === false) { setSyncStatus('offline'); return; }
+      syncBusy = true;
+      setSyncStatus('syncing');
+      let ok = false, changedAny = false, lastError = '';
+      try {
+        for (let attempt = 0; attempt < 4 && !ok; attempt++) {
+          if (state._loadedOk) syncStampLocalChanges();
+          const res = await fsFetch(syncDocPath());
+          let remote = null, updateTime = null;
+          if (res.status !== 404) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const doc = await res.json();
+            remote = fromFirestoreFields(doc.fields);
+            updateTime = doc.updateTime;
+          }
+          if (remote && syncMerge(remote)) changedAny = true;
+          if (remote && !syncDiffersFromRemote(remote)) {
+            syncLoadMeta().cloudUpdateTime = updateTime || '';
+            syncSaveMeta();
+            ok = true;
+            break;
+          }
+          const s = syncLoadMeta();
+          const payload = {
+            fields: toFirestoreFields(Object.assign(syncPayload(), {
+              activeContestId: state.activeContestId,       // compatibilità con la vecchia versione
+              safetyMarginSec: state.safetyMarginSec,
+              v: 2,
+              updatedAt: new Date().toISOString()
+            }))
+          };
+          const pre = updateTime ? `currentDocument.updateTime=${encodeURIComponent(updateTime)}` : 'currentDocument.exists=false';
+          const put = await fsFetch(syncDocPath(), { method: 'PATCH', body: payload, query: pre });
+          if (put.ok) {
+            const d = await put.json();
+            s.cloudUpdateTime = d.updateTime || '';
+            syncSaveMeta();
+            ok = true;
+          } else if (put.status === 409 || put.status === 412 || put.status === 400) {
+            lastError = 'conflitto';                          // un altro dispositivo ha scritto nel frattempo: si rifonde
+          } else {
+            throw new Error('HTTP ' + put.status);
+          }
+        }
+        if (!ok) throw new Error(lastError || 'sync');
+        syncDirty = false;
+        state.firebaseLastSync = Date.now();
+        if (changedAny) {
+          saveToStorage(false);
+          populateContestSelector();
+          renderAll();
+          if (!opts.quiet) showToast('Dati aggiornati dall\'altro dispositivo');
+        } else if (opts.manual) {
+          showToast('Già tutto sincronizzato ✓');
+        }
+        setSyncStatus('connected');
+        flushPendingFiles();
+        fileCleanupOrphans();
+      } catch (err) {
+        state.firebaseErrorMsg = String(err && err.message || err);
+        setSyncStatus(navigator.onLine === false ? 'offline' : 'error');
+      } finally {
+        syncBusy = false;
+        if (syncAgain) { syncAgain = false; scheduleSync(300); }
+      }
+    }
+
+    function scheduleSync(delay = 1200) {
       if (!state.firebaseConfig || !state.firebaseConfig.projectId) return;
-      autoCloudSyncTimer = setInterval(() => {
-        if (document.hidden || state.firebaseStatus === 'syncing') return;
-        pullFromFirebaseNow(true);
-      }, 15000);
+      clearTimeout(syncDebounce);
+      syncDebounce = setTimeout(() => syncCycle({ quiet: false }), delay);
     }
 
-    function stopAutoCloudSyncLoop() {
-      if (autoCloudSyncTimer) {
-        clearInterval(autoCloudSyncTimer);
-        autoCloudSyncTimer = null;
-      }
+    // Controllo leggero: legge solo la data di ultima modifica (costa pochissimo dati)
+    async function syncPollOnce() {
+      const cfg = state.firebaseConfig;
+      if (!cfg || !cfg.projectId || document.hidden || syncBusy || navigator.onLine === false) return;
+      try {
+        if (syncDirty) { syncCycle({ quiet: false }); return; }
+        const res = await fsFetch(syncDocPath(), { query: 'mask.fieldPaths=updatedAt' });
+        if (res.status === 404) { syncCycle({ quiet: false }); return; }
+        if (!res.ok) { if (state.firebaseStatus === 'error') syncCycle({ quiet: false }); return; }
+        const d = await res.json();
+        if (d.updateTime && d.updateTime !== syncLoadMeta().cloudUpdateTime) syncCycle({ quiet: false });
+        else if (state.firebaseStatus === 'error') syncCycle({ quiet: false });
+      } catch (e) { /* rete assente: si riprova al prossimo giro */ }
     }
-
-    async function syncNowBetweenDevices() {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) {
-        showToast('Collega prima lo spazio Cloud (☁️) su PC e telefono con lo stesso nome spazio.', 'warning');
-        openFirebaseModal();
-        return;
-      }
-      await pushToFirebaseCloud();
-      await pullFromFirebaseNow(false);
+    function startAutoSync() {
+      stopAutoSync();
+      if (!state.firebaseConfig || !state.firebaseConfig.projectId) return;
+      syncPollTimer = setInterval(syncPollOnce, 10000);
+    }
+    function stopAutoSync() {
+      if (syncPollTimer) { clearInterval(syncPollTimer); syncPollTimer = null; }
     }
 
     function onContestSelectorChange(newContestId) {
@@ -1597,37 +1924,149 @@
       showToast(`Concorso: ${c.name}`);
     }
 
+    // ---------- Accesso Firebase (opzionale ma consigliato: protegge i dati) ----------
+    let fbIdToken = '', fbIdTokenExp = 0;
+
+    async function fbAuthToken() {
+      const a = state.firebaseAuth, c = state.firebaseConfig;
+      if (!a || !a.refreshToken || !c) return '';
+      if (fbIdToken && Date.now() < fbIdTokenExp - 60000) return fbIdToken;
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(c.apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(a.refreshToken)}`
+      });
+      if (!res.ok) throw new Error('Accesso scaduto: riapri ☁️ Cloud e rientra con la password');
+      const d = await res.json();
+      fbIdToken = d.id_token;
+      fbIdTokenExp = Date.now() + Number(d.expires_in || 3600) * 1000;
+      if (d.refresh_token && d.refresh_token !== a.refreshToken) { a.refreshToken = d.refresh_token; saveToStorage(false); }
+      return fbIdToken;
+    }
+
+    async function fbAuthSignIn(cfg, email, password) {
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(cfg.apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, returnSecureToken: true })
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const code = (d.error && d.error.message) || ('HTTP ' + res.status);
+        throw new Error(/INVALID|PASSWORD|EMAIL|CREDENTIAL/i.test(code) ? 'email o password errate' : code);
+      }
+      fbIdToken = d.idToken;
+      fbIdTokenExp = Date.now() + Number(d.expiresIn || 3600) * 1000;
+      return { refreshToken: d.refreshToken };
+    }
+
+    async function fsFetch(path, { method = 'GET', body, query = '' } = {}) {
+      const c = state.firebaseConfig;
+      const headers = {};
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      const tok = await fbAuthToken();
+      if (tok) headers['Authorization'] = 'Bearer ' + tok;
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/${path}?key=${encodeURIComponent(c.apiKey)}${query ? '&' + query : ''}`;
+      return fetch(url, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+    }
+
+    let pendingCloudLink = null;
+
+    function applyCloudLinkFromHash() {
+      const m = /#cloud=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+      if (!m) return false;
+      try {
+        let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const pack = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (!pack.c || !pack.c.projectId || !pack.c.apiKey) return false;
+        history.replaceState(null, '', location.pathname + location.search);
+        if (pack.e) {
+          pendingCloudLink = pack;                    // serve la password: si completa dalla finestra Cloud
+          openFirebaseModal();
+          showToast('Inserisci la password e premi Salva & Connetti', 'warning');
+        } else {
+          state.firebaseConfig = pack.c;
+          state.firebaseWorkspace = pack.w || 'istruttore_principale';
+          state.firebaseAuth = null;
+          state.firebaseStatus = 'connected';
+          saveToStorage(false);
+          renderCloudBadge();
+          showToast('Cloud collegato! I dati si sincronizzano da soli.');
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function showCloudLinkForPhone() {
+      if (!state.firebaseConfig) { showToast('Collega prima il Cloud su questo dispositivo.', 'warning'); return; }
+      const pack = { c: state.firebaseConfig, w: state.firebaseWorkspace, e: state.firebaseAuth ? state.firebaseAuth.email : '' };
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(pack)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const url = location.origin + location.pathname + '#cloud=' + b64;
+      openWaShareModal('📱 Link di collegamento per smartphone', 'Apri questo link sul telefono per collegarlo al Cloud:\n' + url);
+    }
+
     function saveFirebaseConfig() {
+      return saveFirebaseConfigAsync();
+    }
+
+    async function saveFirebaseConfigAsync() {
       const raw = document.getElementById('fb-config-input')?.value || '';
       const ws = (document.getElementById('fb-workspace-input')?.value || 'istruttore_principale').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+      const email = (document.getElementById('fb-email-input')?.value || '').trim();
+      const pass = document.getElementById('fb-password-input')?.value || '';
+      let cfg;
       try {
-        const cfg = parseLooseFirebaseConfig(raw);
-        if (!cfg || !cfg.projectId || !cfg.apiKey) {
-          showToast('Inserisci almeno projectId e apiKey di Firebase.', 'warning');
-          return;
-        }
-        state.firebaseConfig = cfg;
-        state.firebaseWorkspace = ws || 'istruttore_principale';
-        state.firebaseStatus = 'connected';
-        saveToStorage(false);
-        renderCloudBadge();
-        closeFirebaseModal();
-        showToast(`Spazio "${state.firebaseWorkspace}" collegato! Allineamento in corso...`);
-        pullFromFirebaseNow(false);
-        startAutoCloudSyncLoop();
+        cfg = parseLooseFirebaseConfig(raw);
       } catch (err) {
         showToast('Formato firebaseConfig non valido.', 'warning');
+        return;
       }
+      if (!cfg || !cfg.projectId || !cfg.apiKey) {
+        showToast('Inserisci almeno projectId e apiKey di Firebase.', 'warning');
+        return;
+      }
+      let auth = null;
+      if (email) {
+        if (pass) {
+          try {
+            const r = await fbAuthSignIn(cfg, email, pass);
+            auth = { email, refreshToken: r.refreshToken };
+          } catch (err) {
+            showToast('Accesso non riuscito: ' + err.message, 'warning');
+            return;
+          }
+        } else if (state.firebaseAuth && state.firebaseAuth.email === email) {
+          auth = state.firebaseAuth;
+        } else {
+          showToast('Inserisci anche la password.', 'warning');
+          return;
+        }
+      }
+      pendingCloudLink = null;
+      state.firebaseConfig = cfg;
+      state.firebaseAuth = auth;
+      state.firebaseWorkspace = ws || 'istruttore_principale';
+      state.firebaseStatus = 'connected';
+      syncDirty = true;
+      saveToStorage(false);
+      renderCloudBadge();
+      closeFirebaseModal();
+      showToast(`Spazio "${state.firebaseWorkspace}" collegato! Da ora si sincronizza da solo.`);
+      startAutoSync();
+      syncCycle({ quiet: true });
     }
 
     function disconnectFirebase() {
       state.firebaseConfig = null;
+      state.firebaseAuth = null;
+      fbIdToken = '';
       state.firebaseStatus = 'locale';
-      stopAutoCloudSyncLoop();
+      stopAutoSync();
       saveToStorage(false);
       renderCloudBadge();
       closeFirebaseModal();
-      showToast('Firebase scollegato.');
+      showToast('Cloud scollegato: i dati restano su questo dispositivo.');
     }
 
     function toFirestoreFields(obj) {
@@ -1649,100 +2088,539 @@
       return out;
     }
 
-    async function pushToFirebaseCloud() {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) return;
-      state.firebaseStatus = 'syncing';
-      renderCloudBadge();
+    // ============================================================
+    //  ARCHIVIO FILE (bando, certificato medico, liberatoria)
+    //  - sul dispositivo: IndexedDB (si legge anche senza rete)
+    //  - sul cloud: Firestore a blocchi (gratis, niente Storage a pagamento)
+    // ============================================================
+    const FILE_DB = 'ciro_console_files_v1';
+    const FILE_STORE = 'files';
+    const FILE_CHUNK = 500000;                  // caratteri base64 per blocco (< 1 MiB per documento)
+    const FILE_MAX_BYTES = 7 * 1024 * 1024;     // 7 MB per file
+    const FILE_DEL_QUEUE_KEY = 'ciro_file_del_queue_v1';
+    const FILE_LOCAL_IDS = new Set();
+    const FILE_PENDING = new Set();
+    const fileMem = new Map();                  // se IndexedDB non è disponibile
+    let fileDbPromise = null, fileFlushBusy = false, fileFlushAgain = false;
+
+    function fileDb() {
+      if (fileDbPromise) return fileDbPromise;
+      fileDbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(FILE_DB, 1);
+          req.onupgradeneeded = () => req.result.createObjectStore(FILE_STORE, { keyPath: 'id' });
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return fileDbPromise;
+    }
+    async function fileTx(mode, fn) {
+      const db = await fileDb();
+      if (!db) return null;
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, mode);
+        const store = tx.objectStore(FILE_STORE);
+        const req = fn(store);
+        tx.oncomplete = () => resolve(req ? req.result : undefined);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+    async function fileLocalPut(rec) {
+      const db = await fileDb();
+      if (db) await fileTx('readwrite', s => s.put(rec)); else fileMem.set(rec.id, rec);
+      FILE_LOCAL_IDS.add(rec.id);
+      if (!rec.uploaded) FILE_PENDING.add(rec.id);
+    }
+    async function fileLocalGet(id) {
+      const db = await fileDb();
+      if (!db) return fileMem.get(id) || null;
+      return (await fileTx('readonly', s => s.get(id))) || null;
+    }
+    async function fileLocalDel(id) {
+      const db = await fileDb();
+      if (db) await fileTx('readwrite', s => s.delete(id)); else fileMem.delete(id);
+      FILE_LOCAL_IDS.delete(id);
+      FILE_PENDING.delete(id);
+    }
+    async function fileLocalAll() {
+      const db = await fileDb();
+      if (!db) return [...fileMem.values()];
+      return (await fileTx('readonly', s => s.getAll())) || [];
+    }
+
+    async function fileInit() {
       try {
-        const projectId = encodeURIComponent(state.firebaseConfig.projectId);
-        const apiKey = encodeURIComponent(state.firebaseConfig.apiKey);
-        const docId = encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale');
-        const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/console_istruttore_workspaces/${docId}?key=${apiKey}`;
+        const all = await fileLocalAll();
+        all.forEach(r => { FILE_LOCAL_IDS.add(r.id); if (!r.uploaded) FILE_PENDING.add(r.id); });
+        renderAthletesTab();
+        renderBandoFiles();
+        flushPendingFiles();
+      } catch (e) { /* archivio non disponibile */ }
+    }
 
-        const payload = {
-          fields: toFirestoreFields({
-            contests: state.contests,
-            athletes: state.athletes,
-            activeContestId: state.activeContestId,
-            safetyMarginSec: state.safetyMarginSec,
-            updatedAt: new Date().toISOString()
-          })
-        };
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
+        fr.onerror = () => reject(fr.error);
+        fr.readAsDataURL(blob);
+      });
+    }
+    function base64ToBlob(b64, mime) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime || 'application/octet-stream' });
+    }
+    function fileChunkCount(size) {
+      return Math.max(1, Math.ceil(Math.ceil(size / 3) * 4 / FILE_CHUNK));
+    }
+    function fileChunkPath(id, i) {
+      return `console_istruttore_files/${encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale')}__${id}__${i}`;
+    }
+    async function runLimited(tasks, limit = 3) {
+      const results = new Array(tasks.length);
+      let next = 0;
+      const workers = Array.from({ length: Math.min(limit, tasks.length) }, async () => {
+        while (next < tasks.length) { const i = next++; results[i] = await tasks[i](); }
+      });
+      await Promise.all(workers);
+      return results;
+    }
 
-        const res = await fetch(url, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+    async function fileCloudUpload(id) {
+      const cfg = state.firebaseConfig;
+      if (!cfg || !cfg.projectId) return false;
+      const rec = await fileLocalGet(id);
+      if (!rec) return true;
+      if (rec.uploaded) return true;
+      const b64 = await blobToBase64(rec.blob);
+      const n = Math.max(1, Math.ceil(b64.length / FILE_CHUNK));
+      const tasks = [];
+      for (let i = 0; i < n; i++) {
+        const part = b64.slice(i * FILE_CHUNK, (i + 1) * FILE_CHUNK);
+        tasks.push(async () => {
+          const res = await fsFetch(fileChunkPath(id, i), {
+            method: 'PATCH',
+            body: { fields: { d: { stringValue: part }, i: { integerValue: String(i) }, n: { integerValue: String(n) }, mime: { stringValue: rec.mime || '' } } }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        state.firebaseStatus = 'connected';
-        renderCloudBadge();
-      } catch (err) {
-        state.firebaseStatus = 'error';
-        renderCloudBadge();
+      }
+      await runLimited(tasks, 3);
+      rec.uploaded = true;
+      await fileLocalPut(rec);
+      FILE_PENDING.delete(id);
+      return true;
+    }
+
+    async function fileCloudDownload(meta) {
+      const cfg = state.firebaseConfig;
+      if (!cfg || !cfg.projectId) throw new Error('File non presente su questo dispositivo e Cloud non collegato');
+      const first = await fsFetch(fileChunkPath(meta.id, 0));
+      if (first.status === 404) throw new Error('Il file non è ancora arrivato sul cloud: aprilo dal dispositivo dove è stato caricato e lascia l\'app aperta un attimo');
+      if (!first.ok) throw new Error('Cloud non raggiungibile (HTTP ' + first.status + ')');
+      const d0 = await first.json();
+      const n = Number(d0.fields?.n?.integerValue || 1);
+      const parts = new Array(n);
+      parts[0] = d0.fields?.d?.stringValue || '';
+      const tasks = [];
+      for (let i = 1; i < n; i++) {
+        tasks.push(async () => {
+          const r = await fsFetch(fileChunkPath(meta.id, i));
+          if (!r.ok) throw new Error('Blocco ' + (i + 1) + '/' + n + ' non disponibile');
+          const d = await r.json();
+          parts[i] = d.fields?.d?.stringValue || '';
+        });
+      }
+      await runLimited(tasks, 3);
+      return base64ToBlob(parts.join(''), meta.mime);
+    }
+
+    async function fileCloudDelete(id, size) {
+      const n = fileChunkCount(size || 0);
+      const tasks = [];
+      for (let i = 0; i < n; i++) {
+        tasks.push(async () => {
+          const r = await fsFetch(fileChunkPath(id, i), { method: 'DELETE' });
+          if (!r.ok && r.status !== 404) throw new Error('HTTP ' + r.status);
+        });
+      }
+      await runLimited(tasks, 3);
+    }
+
+    function loadFileDelQueue() {
+      try { return JSON.parse(localStorage.getItem(FILE_DEL_QUEUE_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveFileDelQueue(q) {
+      try { localStorage.setItem(FILE_DEL_QUEUE_KEY, JSON.stringify(q)); } catch (e) { /* ignora */ }
+    }
+
+    async function fileDeleteEverywhere(meta) {
+      if (!meta) return;
+      await fileLocalDel(meta.id);
+      if (state.firebaseConfig) {
+        const q = loadFileDelQueue();
+        q.push({ id: meta.id, size: meta.size || 0 });
+        saveFileDelQueue(q);
+        flushPendingFiles();
       }
     }
 
-    async function pullFromFirebaseNow(silent = false) {
-      if (!state.firebaseConfig || !state.firebaseConfig.projectId) {
-        if (!silent) showToast('Configura prima Firebase dal pulsante ☁️.', 'warning');
-        return;
-      }
-      if (!silent) {
-        state.firebaseStatus = 'syncing';
-        renderCloudBadge();
-      }
+    async function flushPendingFiles() {
+      if (!state.firebaseConfig || !state.firebaseConfig.projectId || navigator.onLine === false) return;
+      if (fileFlushBusy) { fileFlushAgain = true; return; }
+      fileFlushBusy = true;
+      let uploaded = false;
       try {
-        const projectId = encodeURIComponent(state.firebaseConfig.projectId);
-        const apiKey = encodeURIComponent(state.firebaseConfig.apiKey);
-        const docId = encodeURIComponent(state.firebaseWorkspace || 'istruttore_principale');
-        const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/console_istruttore_workspaces/${docId}?key=${apiKey}`;
-
-        const res = await fetch(url);
-        if (res.status === 404) {
-          state.firebaseStatus = 'connected';
-          renderCloudBadge();
-          await pushToFirebaseCloud();
-          if (!silent) showToast('Spazio cloud inizializzato!');
-          return;
+        const doneIds = new Set();
+        for (const item of loadFileDelQueue()) {
+          try { await fileCloudDelete(item.id, item.size); doneIds.add(item.id); } catch (e) { /* resta in coda */ }
         }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const doc = await res.json();
-        const data = fromFirestoreFields(doc.fields);
-
-        const nextSignature = JSON.stringify({
-          contests: Array.isArray(data.contests) && data.contests.length > 0 ? data.contests : state.contests,
-          athletes: Array.isArray(data.athletes) ? data.athletes : state.athletes,
-          activeContestId: data.activeContestId || state.activeContestId,
-          safetyMarginSec: data.safetyMarginSec !== undefined ? data.safetyMarginSec : state.safetyMarginSec
-        });
-
-        const hasChanges = nextSignature !== computeCloudSignature();
-        if (Array.isArray(data.contests) && data.contests.length > 0) {
-          state.contests = data.contests.map(c => (c && c.id === 'vvf') ? { ...c, name: 'Vigili del Fuoco (400 Allievi VVF 2026)' } : c);
+        // si rilegge la coda: nel frattempo possono essere stati aggiunti altri file da cancellare
+        if (doneIds.size) saveFileDelQueue(loadFileDelQueue().filter(x => !doneIds.has(x.id)));
+        for (const id of [...FILE_PENDING]) {
+          try { if (await fileCloudUpload(id)) uploaded = true; } catch (e) { /* si riprova al prossimo ciclo */ }
         }
-        if (Array.isArray(data.athletes)) {
-          state.athletes = data.athletes;
-          if (!state.selectedAthleteId && state.athletes.length > 0) state.selectedAthleteId = state.athletes[0].id;
-        }
-        if (data.activeContestId) state.activeContestId = data.activeContestId;
-        if (data.safetyMarginSec !== undefined) state.safetyMarginSec = data.safetyMarginSec;
-
-        state.firebaseStatus = 'connected';
-        saveToStorage(false);
-        if (hasChanges || !silent) {
-          populateContestSelector();
-          renderAll();
-        } else {
-          renderCloudBadge();
-        }
-        if (!silent) showToast('PC e Smartphone allineati!');
-        else if (hasChanges) showToast('Aggiornamenti ricevuti dall\'altro dispositivo!');
-      } catch (err) {
-        state.firebaseStatus = 'error';
-        renderCloudBadge();
-        if (!silent) showToast('Impossibile leggere da Firebase.', 'warning');
+      } finally {
+        fileFlushBusy = false;
+        if (uploaded) { renderAthletesTab(); renderBandoFiles(); }
+        if (fileFlushAgain) { fileFlushAgain = false; flushPendingFiles(); }
       }
+    }
+
+    function allReferencedFileIds() {
+      const ids = new Set();
+      (state.contests || []).forEach(c => (c.bandoFiles || []).forEach(f => ids.add(f.id)));
+      (state.athletes || []).forEach(a => {
+        const d = a.docs || {};
+        Object.values(d).forEach(slot => ((slot && slot.files) || []).forEach(f => ids.add(f.id)));
+      });
+      return ids;
+    }
+    async function fileCleanupOrphans() {
+      try {
+        if (!state._loadedOk) return;
+        const refs = allReferencedFileIds();
+        const all = await fileLocalAll();
+        for (const rec of all) {
+          if (!refs.has(rec.id) && Date.now() - (rec.ts || 0) > 5 * 60000) await fileLocalDel(rec.id);
+        }
+      } catch (e) { /* ignora */ }
+    }
+
+    // ---------- allegare / aprire / scaricare / eliminare ----------
+    function fileOwnerRef(k, id, slot, create) {
+      if (k === 'c') {
+        const c = state.contests.find(x => x.id === id);
+        if (!c) return null;
+        if (create && !Array.isArray(c.bandoFiles)) c.bandoFiles = [];
+        return c.bandoFiles || null;
+      }
+      const a = state.athletes.find(x => x.id === id);
+      if (!a) return null;
+      if (create) {
+        a.docs = a.docs || {};
+        a.docs[slot] = a.docs[slot] || {};
+        if (!Array.isArray(a.docs[slot].files)) a.docs[slot].files = [];
+      }
+      return a.docs && a.docs[slot] ? (a.docs[slot].files || null) : null;
+    }
+
+    async function prepareFileForStore(file) {
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (isPdf) return { blob: file, mime: 'application/pdf', name: file.name };
+      if (!/^image\//.test(file.type)) return null;
+      try {
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(bmp.width * scale));
+        cv.height = Math.max(1, Math.round(bmp.height * scale));
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
+        const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.82));
+        if (blob && blob.size < file.size) {
+          return { blob, mime: 'image/jpeg', name: file.name.replace(/\.[^.]+$/, '') + '.jpg' };
+        }
+      } catch (e) { /* formato non decodificabile: si tiene l'originale */ }
+      return { blob: file, mime: file.type, name: file.name };
+    }
+
+    async function attachFiles(inputEl, k, id, slot) {
+      const files = [...(inputEl.files || [])];
+      inputEl.value = '';
+      if (!files.length) return;
+      let added = 0;
+      for (const f of files) {
+        const prep = await prepareFileForStore(f);
+        if (!prep) { showToast(`"${f.name}": usa un PDF o una foto`, 'warning'); continue; }
+        if (prep.blob.size > FILE_MAX_BYTES) { showToast(`"${f.name}" supera ${Math.round(FILE_MAX_BYTES / 1048576)} MB`, 'warning'); continue; }
+        const fid = 'f_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        await fileLocalPut({ id: fid, blob: prep.blob, name: prep.name, mime: prep.mime, size: prep.blob.size, ts: Date.now(), uploaded: false });
+        const list = fileOwnerRef(k, id, slot, true);
+        if (!list) { await fileLocalDel(fid); continue; }
+        list.push({ id: fid, name: prep.name, mime: prep.mime, size: prep.blob.size, addedAt: new Date().toISOString() });
+        added++;
+      }
+      if (added) {
+        saveToStorage(true);
+        rerenderFileViews();
+        showToast(added > 1 ? `${added} file allegati` : 'File allegato');
+        flushPendingFiles();
+      }
+    }
+
+    async function removeFile(k, id, slot, fid) {
+      if (!confirm('Eliminare questo file? Verrà tolto anche dal cloud e dagli altri dispositivi.')) return;
+      const list = fileOwnerRef(k, id, slot, false);
+      if (!list) return;
+      const i = list.findIndex(f => f.id === fid);
+      if (i < 0) return;
+      const meta = list[i];
+      list.splice(i, 1);
+      saveToStorage(true);
+      rerenderFileViews();
+      await fileDeleteEverywhere(meta);
+      showToast('File eliminato');
+    }
+
+    function findFileMeta(k, id, slot, fid) {
+      const list = fileOwnerRef(k, id, slot, false) || [];
+      return list.find(f => f.id === fid) || null;
+    }
+
+    async function getFileBlob(meta) {
+      const rec = await fileLocalGet(meta.id);
+      if (rec && rec.blob) return rec.blob;
+      const blob = await fileCloudDownload(meta);
+      await fileLocalPut({ id: meta.id, blob, name: meta.name, mime: meta.mime, size: blob.size, ts: Date.now(), uploaded: true });
+      rerenderFileViews();
+      return blob;
+    }
+
+    function fileExt(meta) {
+      if (/\.[a-z0-9]{2,4}$/i.test(meta.name || '')) return '';
+      return meta.mime === 'application/pdf' ? '.pdf' : (meta.mime === 'image/jpeg' ? '.jpg' : '');
+    }
+
+    async function downloadFile(k, id, slot, fid) {
+      const meta = findFileMeta(k, id, slot, fid);
+      if (!meta) return;
+      try {
+        showToast('Preparo il file...');
+        const blob = await getFileBlob(meta);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (meta.name || 'documento') + fileExt(meta);
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (err) {
+        showToast(err.message || 'Impossibile scaricare il file', 'warning');
+      }
+    }
+
+    let fvUrl = '';
+    let fvCurrent = null;
+    let pdfJsPromise = null;
+
+    function loadPdfJs() {
+      if (window.pdfjsLib) return Promise.resolve();
+      if (pdfJsPromise) return pdfJsPromise;
+      pdfJsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = () => {
+          try {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            resolve();
+          } catch (e) { reject(e); }
+        };
+        s.onerror = () => { pdfJsPromise = null; reject(new Error('pdf.js non raggiungibile')); };
+        document.head.appendChild(s);
+      });
+      return pdfJsPromise;
+    }
+
+    async function renderPdfInto(container, blob) {
+      await loadPdfJs();
+      const buf = await blob.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      container.innerHTML = '';
+      const width = Math.max(240, Math.min(container.clientWidth - 16, 900));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const base = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: (width / base.width) * dpr });
+        const cv = document.createElement('canvas');
+        cv.width = vp.width; cv.height = vp.height;
+        cv.style.width = width + 'px';
+        cv.style.height = (vp.height / dpr) + 'px';
+        cv.className = 'mx-auto mb-2 bg-white rounded shadow';
+        container.appendChild(cv);
+        await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      }
+    }
+
+    async function openFileViewer(k, id, slot, fid) {
+      const meta = findFileMeta(k, id, slot, fid);
+      if (!meta) return;
+      fvCurrent = { k, id, slot, fid };
+      const modal = document.getElementById('file-viewer');
+      const body = document.getElementById('fv-body');
+      document.getElementById('fv-title').textContent = meta.name || 'Documento';
+      body.innerHTML = '<div class="text-center text-slate-300 text-sm py-10">⏳ Apro il documento...</div>';
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      try {
+        const blob = await getFileBlob(meta);
+        if (fvUrl) URL.revokeObjectURL(fvUrl);
+        fvUrl = URL.createObjectURL(blob);
+        if (/^image\//.test(meta.mime)) {
+          body.innerHTML = `<img src="${fvUrl}" alt="${escapeHtml(meta.name)}" class="max-w-full mx-auto rounded shadow" />`;
+        } else if (meta.mime === 'application/pdf') {
+          try {
+            await renderPdfInto(body, blob);
+          } catch (e) {
+            body.innerHTML = `<div class="text-center text-amber-300 text-xs mb-2">Anteprima non disponibile (serve la rete la prima volta). Usa “Apri / Stampa” oppure “Scarica”.</div><iframe src="${fvUrl}" class="w-full h-[75vh] bg-white rounded"></iframe>`;
+          }
+        } else {
+          body.innerHTML = '<div class="text-center text-slate-300 text-sm py-10">Anteprima non disponibile: usa “Scarica”.</div>';
+        }
+      } catch (err) {
+        body.innerHTML = `<div class="text-center text-rose-300 text-sm py-10 px-4">${escapeHtml(err.message || 'Impossibile aprire il file')}</div>`;
+      }
+    }
+    function closeFileViewer() {
+      const modal = document.getElementById('file-viewer');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.getElementById('fv-body').innerHTML = '';
+      if (fvUrl) { URL.revokeObjectURL(fvUrl); fvUrl = ''; }
+      fvCurrent = null;
+    }
+    function fileViewerDownload() { if (fvCurrent) downloadFile(fvCurrent.k, fvCurrent.id, fvCurrent.slot, fvCurrent.fid); }
+    function fileViewerOpenTab() { if (fvUrl) window.open(fvUrl, '_blank'); }
+
+    // ---------- interfaccia allegati ----------
+    function formatFileSize(b) {
+      return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+    }
+    function fileStatusChip(f) {
+      const cloud = Boolean(state.firebaseConfig && state.firebaseConfig.projectId);
+      const local = FILE_LOCAL_IDS.has(f.id);
+      if (local && FILE_PENDING.has(f.id) && cloud) return '<span class="text-amber-300">⏳ in caricamento sul cloud</span>';
+      if (!local) return '<span class="text-sky-300">☁️ nel cloud (si scarica quando lo apri)</span>';
+      if (cloud) return '<span class="text-emerald-300">✅ sincronizzato</span>';
+      return '<span class="text-slate-400">📱 solo su questo dispositivo</span>';
+    }
+    function filesBlockHtml(k, id, slot, emptyText) {
+      const list = fileOwnerRef(k, id, slot, false) || [];
+      const rows = list.map(f => `
+        <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex flex-col gap-2" data-file-row="${escapeHtml(f.id)}">
+          <div class="min-w-0 w-full">
+            <div class="font-bold text-slate-100 truncate">${/^image\//.test(f.mime) ? '🖼️' : '📄'} ${escapeHtml(f.name)}</div>
+            <div class="text-[10px] text-slate-400">${formatFileSize(f.size || 0)} • ${escapeHtml(formatItalianDate((f.addedAt || '').slice(0, 10)))} • ${fileStatusChip(f)}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="openFileViewer('${k}','${id}','${slot}','${f.id}')" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black text-[11px] px-3 py-1.5 rounded-lg">👁 Leggi</button>
+            <button onclick="downloadFile('${k}','${id}','${slot}','${f.id}')" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-300 border border-tactical-700 font-black text-[11px] px-3 py-1.5 rounded-lg">⬇ Scarica</button>
+            <button onclick="removeFile('${k}','${id}','${slot}','${f.id}')" class="btn-press bg-rose-950/60 text-rose-300 border border-rose-500/30 font-bold text-[11px] px-2.5 py-1.5 rounded-lg" title="Elimina">🗑️</button>
+          </div>
+        </div>`).join('') || `<div class="text-slate-500 text-[11px]">${emptyText}</div>`;
+      return `
+        <div class="space-y-1.5">${rows}</div>
+        <label class="btn-press inline-flex items-center gap-1.5 mt-2 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] px-3 py-2 rounded-xl">
+          <span>＋</span><span>Allega PDF / foto</span>
+          <input type="file" accept="application/pdf,image/*" multiple class="hidden" onchange="attachFiles(this,'${k}','${id}','${slot}')" />
+        </label>`;
+    }
+
+    function renderBandoFiles() {
+      const c = getActiveContest();
+      if (!c || !c.id) return;
+      const html = filesBlockHtml('c', c.id, 'bando', 'Nessun bando allegato. Carica il PDF (o le foto) del bando ufficiale: potrai rileggerlo e riscaricarlo da qui.');
+      ['bando-files-list', 'cfg-bando-files'].forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.innerHTML = html;
+      });
+      const t = document.getElementById('bando-files-title');
+      if (t) t.textContent = c.name;
+    }
+    function rerenderFileViews() {
+      renderAthletesTab();
+      renderBandoFiles();
+    }
+
+    function docDaysLeft(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return null;
+      return Math.floor((Date.parse(dateStr + 'T23:59:59') - Date.now()) / 86400000);
+    }
+    function medicalBadge(a) {
+      const slot = (a.docs && a.docs.medical) || {};
+      const has = (slot.files || []).length > 0;
+      if (!has) return { cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40', text: '⚪ Certificato mancante', ok: false };
+      const d = docDaysLeft(slot.expiry);
+      if (d === null) return { cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40', text: '🟡 Inserisci la scadenza', ok: false };
+      if (d < 0) return { cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40', text: '🔴 SCADUTO il ' + formatItalianDate(slot.expiry), ok: false };
+      if (d <= 30) return { cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40', text: `🟠 In scadenza tra ${d} giorni (${formatItalianDate(slot.expiry)})`, ok: false };
+      return { cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', text: '🟢 Valido fino al ' + formatItalianDate(slot.expiry), ok: true };
+    }
+    function waiverBadge(a) {
+      const slot = (a.docs && a.docs.waiver) || {};
+      const has = (slot.files || []).length > 0;
+      if (!has) return { cls: 'bg-rose-500/20 text-rose-300 border-rose-500/40', text: '⚪ Modulo mancante', ok: false };
+      return { cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', text: '🟢 Firmato' + (slot.signedDate ? ' il ' + formatItalianDate(slot.signedDate) : ''), ok: true };
+    }
+    function athleteDocChips(a) {
+      const m = medicalBadge(a), w = waiverBadge(a);
+      return `<span class="${m.ok ? 'text-emerald-300' : 'text-amber-300'}">🩺${m.ok ? '✓' : '!'}</span> <span class="${w.ok ? 'text-emerald-300' : 'text-amber-300'}">📝${w.ok ? '✓' : '!'}</span>`;
+    }
+    function setAthleteDocField(athId, slot, field, value) {
+      const a = state.athletes.find(x => x.id === athId);
+      if (!a) return;
+      a.docs = a.docs || {};
+      a.docs[slot] = a.docs[slot] || { files: [] };
+      a.docs[slot][field] = value;
+      saveToStorage(true);
+      renderAthletesTab();
+    }
+    function athleteDocsHtml(a) {
+      const med = (a.docs && a.docs.medical) || {};
+      const wav = (a.docs && a.docs.waiver) || {};
+      const mb = medicalBadge(a), wb = waiverBadge(a);
+      return `
+        <div class="space-y-2.5">
+          <div class="font-black text-amber-400 uppercase text-[11px]">📁 Documenti dell'allievo</div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="bg-tactical-900/70 border border-tactical-700 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-black text-white">🩺 Certificato medico sportivo</span>
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${mb.cls}">${escapeHtml(mb.text)}</span>
+              </div>
+              <label class="flex items-center gap-2 text-[11px] text-slate-300">Scadenza
+                <input type="date" value="${escapeHtml(med.expiry || '')}" onchange="setAthleteDocField('${a.id}','medical','expiry',this.value)" class="bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1 text-slate-200 font-mono text-[11px] outline-none focus:border-amber-500" />
+              </label>
+              ${filesBlockHtml('a', a.id, 'medical', 'Nessun certificato allegato.')}
+            </div>
+            <div class="bg-tactical-900/70 border border-tactical-700 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-black text-white">📝 Scarico di responsabilità firmato</span>
+                <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${wb.cls}">${escapeHtml(wb.text)}</span>
+              </div>
+              <label class="flex items-center gap-2 text-[11px] text-slate-300">Data firma
+                <input type="date" value="${escapeHtml(wav.signedDate || '')}" onchange="setAthleteDocField('${a.id}','waiver','signedDate',this.value)" class="bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1 text-slate-200 font-mono text-[11px] outline-none focus:border-amber-500" />
+              </label>
+              ${filesBlockHtml('a', a.id, 'waiver', 'Nessun modulo allegato.')}
+            </div>
+          </div>
+        </div>`;
     }
 
     function getActiveContest() {
@@ -3063,6 +3941,7 @@
       renderPoolProtocolTab();
       renderAthletesTab();
       renderLapsList();
+      renderBandoFiles();
     }
 
     function renderHeaderSummary() {
@@ -3701,7 +4580,8 @@
           fMin: parseTimeInput(document.getElementById('cfg-run-f-min').value),
           fMax: parseTimeInput(document.getElementById('cfg-run-f-max').value)
         },
-        events: JSON.parse(JSON.stringify(draftConfigEvents))
+        events: JSON.parse(JSON.stringify(draftConfigEvents)),
+        bandoFiles: asNew ? [] : (cur.bandoFiles || [])
       };
       if (asNew) {
         state.contests.push(obj);
@@ -3718,6 +4598,7 @@
     }
 
     function resetDefaultContests() {
+      (state.contests || []).forEach(c => (c.bandoFiles || []).forEach(f => fileDeleteEverywhere(f)));
       state.contests = JSON.parse(JSON.stringify(DEFAULT_CONTESTS));
       state.activeContestId = 'vvf';
       saveToStorage(true);
@@ -3763,7 +4644,7 @@
       listEl.innerHTML = filtered.map(a => `
         <button onclick="selectAthlete('${a.id}')" class="w-full text-left btn-press p-3.5 rounded-2xl border transition ${a.id === state.selectedAthleteId ? 'bg-amber-500/15 border-amber-500' : 'card-tactical'}">
           <div class="font-black text-sm text-white">${a.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(formatSurnameFirst(a))}</div>
-          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0}${a.age ? ` • ${a.age} anni` : ''} • ${(a.tests || []).length} test</div>
+          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0}${a.age ? ` • ${a.age} anni` : ''} • ${(a.tests || []).length} test • ${athleteDocChips(a)}</div>
         </button>
       `).join('');
       const sel = state.athletes.find(a => a.id === state.selectedAthleteId) || filtered[0];
@@ -3815,6 +4696,8 @@
           </div>
 
           ${sel.notes ? `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3 text-slate-300"><span class="font-bold text-amber-400">Note:</span> ${escapeHtml(sel.notes)}</div>` : ''}
+
+          ${athleteDocsHtml(sel)}
 
           <div class="space-y-1.5">
             <div class="font-black text-slate-400 uppercase text-[11px]">📈 Storico Test Registrati (${(sel.tests || []).length})</div>
@@ -4024,6 +4907,11 @@
     }
 
     function deleteAthlete(id) {
+      const victim = state.athletes.find(a => a.id === id);
+      if (!victim) return;
+      const nDocs = Object.values(victim.docs || {}).reduce((n, sl) => n + ((sl && sl.files) || []).length, 0);
+      if (!confirm(`Eliminare ${formatSurnameFirst(victim)}${nDocs ? ` e i suoi ${nDocs} documenti allegati` : ''}?`)) return;
+      Object.values(victim.docs || {}).forEach(sl => ((sl && sl.files) || []).forEach(f => fileDeleteEverywhere(f)));
       state.athletes = state.athletes.filter(a => a.id !== id);
       saveToStorage(true);
       renderAthletesTab();
@@ -4110,18 +4998,22 @@
     window.addEventListener('DOMContentLoaded', () => {
       buildUnifiedAppIconsAndManifest();
       loadFromStorage();
+      if (state._loadedOk) syncStampLocalChanges();      // fotografia iniziale: da qui in poi si tracciano le modifiche
       populateContestSelector();
       selectGuidedProtocol('piramidale_lattacido');
       renderAll();
+      applyCloudLinkFromHash();
       if (state.firebaseConfig && state.firebaseConfig.projectId) {
-        pullFromFirebaseNow(true);
-        startAutoCloudSyncLoop();
+        syncCycle({ quiet: true });
+        startAutoSync();
       }
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && state.firebaseConfig && state.firebaseConfig.projectId) {
-          pullFromFirebaseNow(true);
-        }
+        if (!document.hidden && state.firebaseConfig && state.firebaseConfig.projectId) syncCycle({ quiet: false });
       });
+      window.addEventListener('hashchange', () => applyCloudLinkFromHash());
+      window.addEventListener('online', () => { if (state.firebaseConfig) syncCycle({ quiet: false }); });
+      window.addEventListener('offline', () => { if (state.firebaseConfig) setSyncStatus('offline'); });
+      fileInit();
     });
   </script>
 </body>
