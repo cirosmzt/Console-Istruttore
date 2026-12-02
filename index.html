@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.6)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -752,31 +752,6 @@ service cloud.firestore {
         </div>
       </div>
 
-      <div class="card-tactical p-4 space-y-2">
-        <div class="text-[11px] font-black uppercase tracking-wider text-amber-400">⏱️ Timer Prove a Tempo &amp; Sbarramento (si avviano nel Timer)</div>
-          <div>
-                        <div class="grid grid-cols-2 gap-2">
-              <button onclick="switchTab('timer'); startCountdown(60, '🔥 TEST BURPEES (1 MINUTO)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
-                <div class="font-mono font-black text-amber-400 text-base">01:00</div>
-                <div class="text-xs font-bold text-white">1' Burpees (test)</div>
-              </button>
-              <button onclick="switchTab('timer'); startCountdown(120, '💪 TEST PIEGAMENTI (2 MINUTI)', 'work')" class="btn-press p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left">
-                <div class="font-mono font-black text-amber-400 text-base">02:00</div>
-                <div class="text-xs font-bold text-white">2' Piegamenti Concorso</div>
-              </button>
-              <button onclick="switchTab('timer'); startCountdown(45, '🔒 SBARRAMENTO STEP 2: DEAD HANG (45s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
-                <div class="font-mono font-black text-sky-400 text-base">00:45</div>
-                <div class="text-xs font-bold text-white">Dead Hang 45" (Step 2)</div>
-              </button>
-              <button onclick="switchTab('timer'); startCountdown(10, '🔒 SBARRAMENTO STEP 3: ECCENTRICA (10s)', 'work')" class="btn-press p-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left">
-                <div class="font-mono font-black text-sky-400 text-base">00:10</div>
-                <div class="text-xs font-bold text-white">Discesa 10" (Step 3)</div>
-              </button>
-            </div>
-          </div>
-
-      </div>
-
       <div id="trazioni-protocol-content" class="space-y-4"></div>
     </section>
 
@@ -1053,7 +1028,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '3.6';
+    const APP_VERSION = '3.7';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3531,7 +3506,8 @@ service cloud.firestore {
 
     function togglePullupBarrierCheck(key) {
       state.pullupBarrierChecks = state.pullupBarrierChecks || { step2: false, step3: false, final: false };
-      state.pullupBarrierChecks[key] = !state.pullupBarrierChecks[key];
+      const k = barrierStateKey(state.strengthDiscipline, key);
+      state.pullupBarrierChecks[k] = !state.pullupBarrierChecks[k];
       saveToStorage(false);
       renderStrengthProtocolTab();
     }
@@ -3587,45 +3563,42 @@ service cloud.firestore {
           }
         },
         pullups_active: {
-          title: '🔥 Progressione Trazioni alla Sbarra (Allievi già Avviati — Step 1 → Step 3)',
-          subtitle: 'Sviluppo volume, esplosività e tenuta nel minuto ufficiale di concorso.',
+          title: '🔥 Trazioni Avviate — Progressione per fare più trazioni possibili',
+          subtitle: 'Per chi la trazione già la fa: più volume (EMOM), più densità e simulazione del minuto di gara. 2–3 sedute a settimana, mai a cedimento nelle serie di volume.',
           steps: {
             1: {
               badge: 'STEP 1: TECNICA PULITA & VOLUME SUB-MASSIMALE',
-              ex1Title: 'Esercizio 1 (Serie Controllate con Fermo al Petto)',
-              ex1Work: '5 serie × 50–60% del massimale attuale (mento netto sopra la sbarra)',
-              ex1Rec: '🛑 Recupero tra le serie: 1\'45" • Pausa di transizione: 2\'00"',
-              ex2Title: 'Esercizio 2 (Trazioni a Presa Stretta / Neutra)',
-              ex2Work: '3 serie × 6–8 ripetizioni controllate senza oscillazioni',
-              ex2Rec: '🛑 Recupero tra le serie: 1\'30"',
+              exercises: [
+                { title: 'Serie controllate con fermo', work: '5 serie × 50–60% del massimale (mento netto sopra la sbarra, discesa 2")', rec: '🛑 Recupero tra le serie: 1\'45"' },
+                { title: 'EMOM Volume (10 minuti)', work: 'Ogni minuto, allo scattare del minuto: 3 trazioni (2 se il massimale è sotto 8). Il resto del minuto è recupero.', rec: '🔄 Recupero: il tempo che resta nel minuto • Pausa dopo l\'EMOM: 2\'00"', emom: true },
+                { title: 'Presa stretta / neutra', work: '3 serie × 6–8 ripetizioni controllate senza oscillazioni', rec: '🛑 Recupero tra le serie: 1\'30"' }
+              ],
               barrierKey: 'step2',
               barrierLabel: '🔒 PASSAGGIO ALLO STEP 2',
-              barrierText: 'Completare tutte le 5 serie con esecuzione pulita senza kipping o slanci di gambe.',
-              timerSec: 105,
-              timerBtnLabel: '⏱️ Avvia Recupero 1\'45"'
+              barrierText: 'Completare tutte le 5 serie e tutti i 10 minuti di EMOM con esecuzione pulita, senza kipping o slanci di gambe.',
+              timerSec: 60,
+              timerBtnLabel: '⏱️ Avvia Minuto EMOM 60"'
             },
             2: {
-              badge: 'STEP 2: DENSITÀ & RESISTENZA ALLA FATICA',
-              ex1Title: 'Esercizio 1 (EMOM / Cluster Trazioni Esplosive)',
-              ex1Work: '6–8 serie × 3–4 ripetizioni esplosive ogni 60"',
-              ex1Rec: '🛑 Recupero nel minuto residuo • Pausa di transizione: 2\'30"',
-              ex2Title: 'Esercizio 2 (Serie Lattacide al 75% Massimale)',
-              ex2Work: '3 serie × 75% del massimale',
-              ex2Rec: '🛑 Recupero tra le serie: 2\'00"',
+              badge: 'STEP 2: DENSITÀ, EMOM ESPLOSIVO & RESISTENZA ALLA FATICA',
+              exercises: [
+                { title: 'EMOM Esplosivo (8–10 minuti)', work: 'Ogni minuto: 3–4 trazioni esplosive (salita veloce, discesa controllata). Se completi tutti i minuti, la volta dopo aggiungi +1 trazione.', rec: '🔄 Recupero: il resto del minuto • Pausa dopo l\'EMOM: 2\'30"', emom: true },
+                { title: 'Serie lattacide al 75%', work: '3 serie × 75% del massimale (es. massimale 12 → 9 trazioni)', rec: '🛑 Recupero tra le serie: 2\'00"' },
+                { title: 'Scala 1-2-3-4-5 (1 seduta su 3)', work: 'Sali: 1, 2, 3, 4, 5 trazioni, poi ridiscendi 4, 3, 2, 1. Tra un gradino e l\'altro scendi dalla sbarra e riparti.', rec: '🛑 Recupero tra i gradini: 20"–30"' }
+              ],
               barrierKey: 'step3',
               barrierLabel: '🔒 PASSAGGIO ALLO STEP 3',
               barrierText: 'Superare in test singolo la soglia minima prevista dal bando attivo.',
               timerSec: 60,
-              timerBtnLabel: '⏱️ Avvia Timer 60"'
+              timerBtnLabel: '⏱️ Avvia Minuto EMOM 60"'
             },
             3: {
-              badge: 'STEP 3: SIMULAZIONE PROVA CONCORSO IN 1 MINUTO',
-              ex1Title: 'Esercizio 1 (Test Cronometrato 60" Ritmo Gara)',
-              ex1Work: '2–3 serie × 60" gestione ritmo (partenza veloce + micro-pausa in sospensione)',
-              ex1Rec: '🛑 Recupero completo tra le serie: 3\'00"',
-              ex2Title: 'Esercizio 2 (Richiamo Esplosivo 3×3)',
-              ex2Work: '3 serie × 3 ripetizioni massime velocità di salita',
-              ex2Rec: '🛑 Recupero tra le serie: 2\'00"',
+              badge: 'STEP 3: SIMULAZIONE PROVA IN 1 MINUTO & PICCO',
+              exercises: [
+                { title: 'Test cronometrato 60" ritmo gara', work: '2–3 serie × 60": partenza veloce + micro-pausa in sospensione. Annota quante ne fai.', rec: '🛑 Recupero completo tra le serie: 3\'00"' },
+                { title: 'Richiamo esplosivo 3×3', work: '3 serie × 3 ripetizioni alla massima velocità di salita', rec: '🛑 Recupero tra le serie: 2\'00"' },
+                { title: 'EMOM di rifinitura (6 minuti)', work: 'Ogni minuto 2 trazioni veloci e pulite, senza fatica. Serve a tenere il ritmo senza stancarti.', rec: '🔄 Recupero: il resto del minuto', emom: true }
+              ],
               barrierKey: 'final',
               barrierLabel: '🎯 TARGET FINALE CONCORSO',
               barrierText: 'Centrare il punteggio massimo del bando entro i 60 secondi regolamentari.',
@@ -3732,9 +3705,87 @@ service cloud.firestore {
         }
       };
 
-      const p = protocols[disc] || protocols.pullups;
-      const stepData = p.steps[stepNum] || p.steps[1];
-      return { ...p, stepData };
+      const key = protocols[disc] ? disc : 'pullups';
+      const p = protocols[key];
+      const stepData = { ...(p.steps[stepNum] || p.steps[1]) };
+      if (!stepData.exercises) {
+        stepData.exercises = [
+          { title: stepData.ex1Title, work: stepData.ex1Work, rec: stepData.ex1Rec },
+          { title: stepData.ex2Title, work: stepData.ex2Work, rec: stepData.ex2Rec }
+        ];
+      }
+      const extra = (STRENGTH_EXTRA[key] || {})[stepNum];
+      if (extra) stepData.exercises = [...stepData.exercises, ...extra];
+      return { ...p, key, stepData, tips: STRENGTH_TIPS[key] || [] };
+    }
+
+    // Esercizi aggiunti a protocolli già esistenti
+    const STRENGTH_EXTRA = {
+      pushups: {
+        2: [{ title: 'EMOM Volume (8–10 minuti)', work: 'Ogni minuto: 8–10 piegamenti puliti (petto che sfiora il suolo). Il resto del minuto è recupero.', rec: '🔄 Recupero: il resto del minuto', emom: true }]
+      }
+    };
+    const STRENGTH_TIPS = {
+      pullups: [
+        'Parti dallo Step 1 e passa al successivo solo quando superi il test di sbarramento.',
+        '2 sedute a settimana, distanziate di almeno 48 ore.',
+        'Prima di ogni seduta: 5\' di mobilità spalle e scapole.'
+      ],
+      pullups_active: [
+        'Fai il test del massimale (1 serie a cedimento) ogni 2 settimane e annotalo: i carichi si calcolano su quello.',
+        'EMOM: se completi tutti i minuti con tecnica pulita, la seduta dopo aggiungi +1 trazione per minuto.',
+        'Nelle serie di volume fermati 1–2 trazioni prima del cedimento. Il cedimento si fa solo nel test.',
+        'Mai trazioni a cedimento nei 3 giorni prima della prova.'
+      ],
+      pushups: ['2 sedute a settimana. Petto che sfiora il suolo e bacino in linea: le ripetizioni sporche non contano.'],
+      highjump: ['Riscaldamento lungo prima di ogni salto. Alza la quota solo se i salti sono puliti.']
+    };
+    function barrierStateKey(disc, key) { return disc === 'pullups' ? key : `${disc}:${key}`; }
+
+    const STRENGTH_DISCS = [
+      { key: 'pullups', label: '🏋️ Trazioni da Zero', short: 'Da zero → prima trazione', ev: 'pullups', color: 'amber' },
+      { key: 'pullups_active', label: '🔥 Trazioni Avviate', short: 'Più trazioni possibili', ev: 'pullups', color: 'rose' },
+      { key: 'pushups', label: '💪 Piegamenti', short: 'Volume e ritmo gara', ev: 'pushups', color: 'emerald' },
+      { key: 'highjump', label: '🦘 Salto in Alto', short: 'Quote e tentativi', ev: 'highjump', color: 'purple' }
+    ];
+
+    function strengthTimerButtons(sd) {
+      const seen = new Set();
+      const out = [];
+      const add = (sec, label, btn, cls) => { const nk = String(btn).replace(/^Avvia\s+/i, '') + sec; if (sec > 0 && !seen.has(nk)) { seen.add(nk); out.push({ sec, label, btn, cls }); } };
+      add(sd.timerSec, sd.barrierLabel, sd.timerBtnLabel.replace('⏱️ ', ''), 'amber');
+      sd.exercises.forEach(ex => {
+        if (ex.emom) add(60, '⏱️ EMOM — INIZIO MINUTO', 'Minuto EMOM 60"', 'sky');
+        const m = String(ex.rec || '').match(/Recupero[^:]*:\s*(\d+)'(\d{2})?"?/);
+        if (m) {
+          const sec = parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0);
+          add(sec, `🛑 RECUPERO TRA LE SERIE (${m[1]}'${m[2] || '00'}")`, `Recupero ${m[1]}'${m[2] || '00'}"`, 'rose');
+        }
+      });
+      return out;
+    }
+
+    function buildStrengthShareText(disc) {
+      const c = getActiveContest();
+      const first = getStrengthStepData(disc, 1);
+      const out = [`🏋️‍♂️ *${first.title.replace(/^[^A-Za-zÀ-ú]+/, '').toUpperCase()}*`, `🎯 Concorso: ${c.name}`, `📝 ${first.subtitle}`, ''];
+      [1, 2, 3].forEach(n => {
+        const d = getStrengthStepData(disc, n).stepData;
+        out.push(`*${d.badge}*`);
+        d.exercises.forEach((ex, i) => {
+          out.push(`${i + 1}) ${ex.title}: ${ex.work}`);
+          out.push(`   ${ex.rec}`);
+        });
+        out.push(`${d.barrierLabel}: ${d.barrierText}`);
+        out.push('');
+      });
+      (first.tips || []).forEach(t => out.push(`💡 ${t}`));
+      return out.join('\n').trim();
+    }
+    function buildPullupsShareText() { return buildStrengthShareText('pullups'); }
+    function shareStrengthToWhatsApp() {
+      const d = STRENGTH_DISCS.find(x => x.key === state.strengthDiscipline) || STRENGTH_DISCS[0];
+      openWaShareModal(`📲 Invia Scheda — ${d.label.replace(/^[^A-Za-zÀ-ú]+/, '')}`, buildStrengthShareText(d.key));
     }
 
     function renderStrengthProtocolTab() {
@@ -3744,60 +3795,78 @@ service cloud.firestore {
       const subEl = document.getElementById('trazioni-section-subtitle');
       const contentEl = document.getElementById('trazioni-protocol-content');
       if (!contentEl) return;
-
-      const availableDiscs = [
-        { key: 'pullups', label: '🏋️ Trazioni da Zero (Step 1–3)', activeInContest: Boolean(c.events?.pullups?.active) },
-        { key: 'pullups_active', label: '🔥 Trazioni Avviate (Step 1–3)', activeInContest: Boolean(c.events?.pullups?.active) },
-        { key: 'pushups', label: '💪 Piegamenti (Step 1–3)', activeInContest: Boolean(c.events?.pushups?.active) },
-        { key: 'highjump', label: '🦘 Salto in Alto (Step 1–3)', activeInContest: Boolean(c.events?.highjump?.active) }
-      ];
+      if (!STRENGTH_DISCS.some(d => d.key === state.strengthDiscipline)) state.strengthDiscipline = 'pullups';
+      const disc = state.strengthDiscipline;
 
       if (switcherEl) {
-        switcherEl.innerHTML = availableDiscs.map(d => {
-          const isSel = state.strengthDiscipline === d.key;
+        switcherEl.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2 w-full sm:w-auto';
+        switcherEl.innerHTML = STRENGTH_DISCS.map(d => {
+          const isSel = disc === d.key;
+          const inBando = Boolean(c.events?.[d.ev]?.active);
           return `
-            <button onclick="selectStrengthDiscipline('${d.key}')" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${isSel ? 'bg-amber-500 text-tactical-950 border-amber-400 shadow' : 'bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500'}">
-              ${d.label}${d.activeInContest ? ' • Bando' : ''}
-            </button>
-          `;
+            <button onclick="selectStrengthDiscipline('${d.key}')" class="btn-press px-3 py-2 rounded-xl text-left border transition ${isSel ? 'bg-amber-500 text-tactical-950 border-amber-400 shadow' : 'bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500'}">
+              <div class="text-xs font-extrabold leading-tight">${d.label}</div>
+              <div class="text-[10px] font-bold opacity-80 leading-tight">${d.short}${inBando ? ' • Bando' : ''}</div>
+            </button>`;
         }).join('');
       }
 
-      [1, 2, 3].forEach(s => {
-        const btn = document.getElementById(`step-btn-${s}`);
-        if (btn) {
-          btn.className = s === state.strengthStep
-            ? 'btn-press p-3 rounded-xl border text-left bg-amber-500 text-tactical-950 border-amber-400 shadow-lg transition'
-            : 'btn-press p-3 rounded-xl border text-left bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500 transition';
-        }
-      });
-
-      const info = getStrengthStepData(state.strengthDiscipline, state.strengthStep);
+      const info = getStrengthStepData(disc, state.strengthStep);
       const sd = info.stepData;
-      const isChecked = Boolean(state.pullupBarrierChecks?.[sd.barrierKey]);
+      const bKey = barrierStateKey(disc, sd.barrierKey);
+      const isChecked = Boolean(state.pullupBarrierChecks?.[bKey]);
       if (titleEl) titleEl.textContent = info.title;
       if (subEl) subEl.textContent = info.subtitle;
+
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`step-btn-${n}`);
+        if (!btn) return;
+        const bd = getStrengthStepData(disc, n).stepData.badge;
+        const nm = bd.replace(/^STEP \d:\s*/i, '');
+        btn.className = n === state.strengthStep
+          ? 'btn-press p-2.5 rounded-xl border text-left bg-amber-500 text-tactical-950 border-amber-400 shadow-lg transition min-w-0'
+          : 'btn-press p-2.5 rounded-xl border text-left bg-tactical-800 text-slate-300 border-tactical-700 hover:border-slate-500 transition min-w-0';
+        btn.innerHTML = `<div class="text-xs sm:text-sm font-black">Step ${n}</div><div class="text-[10px] font-bold uppercase opacity-80 leading-tight mt-0.5">${escapeHtml(nm)}</div>`;
+      });
+
+      const exColors = [['text-amber-400', '1️⃣'], ['text-sky-400', '2️⃣'], ['text-emerald-400', '3️⃣'], ['text-purple-400', '4️⃣']];
+      const exHtml = sd.exercises.map((ex, i) => `
+        <div class="bg-tactical-950 border ${ex.emom ? 'border-sky-500/50' : 'border-tactical-800'} rounded-xl p-3.5 space-y-1.5">
+          <div class="font-black ${exColors[i % 4][0]} uppercase text-[11px]">${exColors[i % 4][1]} ${escapeHtml(ex.title)}${ex.emom ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">EMOM</span>' : ''}</div>
+          <p class="text-white font-bold leading-relaxed">${escapeHtml(ex.work)}</p>
+          <p class="text-rose-300 font-mono text-[11px] font-bold">${escapeHtml(ex.rec)}</p>
+        </div>`).join('');
+
+      const timers = strengthTimerButtons(sd);
+      const timerHtml = timers.map(t => `
+        <button onclick="switchTab('timer'); startCountdown(${t.sec}, '${escapeHtml(t.label).replace(/'/g, "\\'")}', '${t.cls === 'rose' ? 'passive' : 'work'}')" class="btn-press px-3 py-2 rounded-xl border text-left ${t.cls === 'rose' ? 'bg-rose-500/15 border-rose-500/40' : (t.cls === 'sky' ? 'bg-sky-500/15 border-sky-500/40' : 'bg-amber-500/15 border-amber-500/40')}">
+          <div class="font-mono font-black text-base ${t.cls === 'rose' ? 'text-rose-300' : (t.cls === 'sky' ? 'text-sky-300' : 'text-amber-300')}">${String(Math.floor(t.sec / 60)).padStart(2, '0')}:${String(t.sec % 60).padStart(2, '0')}</div>
+          <div class="text-[11px] font-bold text-white">${escapeHtml(t.btn)}</div>
+        </button>`).join('');
+
+      const overview = [1, 2, 3].map(n => {
+        const d = getStrengthStepData(disc, n).stepData;
+        const on = state.strengthStep === n;
+        return `
+          <div onclick="selectStrengthStep(${n})" class="cursor-pointer p-2.5 rounded-lg border ${on ? 'bg-amber-500/15 border-amber-500' : 'bg-tactical-900 border-tactical-800'}">
+            <div class="font-black text-amber-300 text-[11px]">STEP ${n} • ${escapeHtml(d.badge.replace(/^STEP \d:\s*/i, ''))}</div>
+            <ul class="mt-1 space-y-0.5 text-[11px] text-slate-300 list-disc pl-4">${d.exercises.map(ex => `<li>${escapeHtml(ex.title)}</li>`).join('')}</ul>
+            <div class="text-[11px] text-emerald-300 font-bold mt-1.5">${escapeHtml(d.barrierLabel)}</div>
+          </div>`;
+      }).join('');
 
       contentEl.innerHTML = `
         <div class="card-tactical p-4 sm:p-5 space-y-4 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tactical-700 pb-3">
             <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono font-black text-xs">${escapeHtml(sd.badge)}</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="switchTab('timer'); startCountdown(${sd.timerSec}, '${escapeHtml(sd.barrierLabel)}', 'work');" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black px-3 py-1.5 rounded-xl shadow">${escapeHtml(sd.timerBtnLabel)}</button>
-            </div>
+            <button onclick="shareStrengthToWhatsApp()" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 rounded-xl shadow">📲 Invia progressione su WhatsApp</button>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-black text-amber-400 uppercase text-[11px]">1️⃣ ${escapeHtml(sd.ex1Title)}</div>
-              <p class="text-white font-bold leading-relaxed">${escapeHtml(sd.ex1Work)}</p>
-              <p class="text-rose-300 font-mono text-[11px] font-bold">${escapeHtml(sd.ex1Rec)}</p>
-            </div>
-            <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-black text-sky-400 uppercase text-[11px]">2️⃣ ${escapeHtml(sd.ex2Title)}</div>
-              <p class="text-white font-bold leading-relaxed">${escapeHtml(sd.ex2Work)}</p>
-              <p class="text-rose-300 font-mono text-[11px] font-bold">${escapeHtml(sd.ex2Rec)}</p>
-            </div>
+          <div class="grid grid-cols-1 ${sd.exercises.length >= 3 ? 'lg:grid-cols-3' : ''} md:grid-cols-2 gap-3">${exHtml}</div>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-black uppercase tracking-wider text-amber-400">⏱️ Timer di questo step (si avviano nel Timer)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${timerHtml}</div>
           </div>
 
           <div class="bg-emerald-950/35 border-2 ${isChecked ? 'border-emerald-400' : 'border-amber-500/40'} rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3806,30 +3875,18 @@ service cloud.firestore {
               <p class="text-slate-100 font-semibold leading-relaxed">${escapeHtml(sd.barrierText)}</p>
             </div>
             <button onclick="togglePullupBarrierCheck('${sd.barrierKey}')" class="btn-press shrink-0 px-3.5 py-2 rounded-xl font-black text-xs border ${isChecked ? 'bg-emerald-600 text-white border-emerald-400' : 'bg-tactical-900 text-amber-300 border-amber-500/40'}">
-              ${isChecked ? '✅ Sbarramento Superato' : '☐ Segna Superato'}
+              ${isChecked ? '✅ Superato' : '☐ Segna Superato'}
             </button>
           </div>
 
-          <!-- RIEPILOGO COMPLETO DEI 3 STEP A COLPO D'OCCHIO -->
+          ${info.tips.length ? `<div class="bg-tactical-950/90 border border-tactical-800 rounded-xl p-3.5 space-y-1">
+            <div class="font-black text-slate-300 uppercase text-[11px]">💡 Come usarla</div>
+            ${info.tips.map(t => `<p class="text-slate-300 leading-relaxed">• ${escapeHtml(t)}</p>`).join('')}
+          </div>` : ''}
+
           <div class="bg-tactical-950/90 border border-tactical-800 rounded-xl p-3.5 space-y-2">
-            <div class="font-black text-slate-300 uppercase text-[11px]">📋 Panoramica Completa Tutti gli Step &amp; Test di Sbarramento:</div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-              <div onclick="selectStrengthStep(1)" class="cursor-pointer p-2.5 rounded-lg border ${state.strengthStep === 1 ? 'bg-amber-500/15 border-amber-500' : 'bg-tactical-900 border-tactical-800'}">
-                <div class="font-black text-amber-300">STEP 1 • Presa &amp; Scapole</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">Dead Hang 4×Max (1'30") + Trazioni Scapolari 4×10 (1'15")</div>
-                <div class="text-[11px] text-emerald-300 font-bold mt-1">🔒 Test Step 2: Dead Hang 45"</div>
-              </div>
-              <div onclick="selectStrengthStep(2)" class="cursor-pointer p-2.5 rounded-lg border ${state.strengthStep === 2 ? 'bg-amber-500/15 border-amber-500' : 'bg-tactical-900 border-tactical-800'}">
-                <div class="font-black text-amber-300">STEP 2 • Eccentrica &amp; Orizz.</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">Eccentriche 5×3 da 5–7" (2'00") + Orizzontali 4×8–10 (1'30")</div>
-                <div class="text-[11px] text-emerald-300 font-bold mt-1">🔒 Test Step 3: Discesa 10" continui</div>
-              </div>
-              <div onclick="selectStrengthStep(3)" class="cursor-pointer p-2.5 rounded-lg border ${state.strengthStep === 3 ? 'bg-amber-500/15 border-amber-500' : 'bg-tactical-900 border-tactical-800'}">
-                <div class="font-black text-amber-300">STEP 3 • Isometria &amp; Assist.</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">Isometria mento sopra 4×Max (1'30") + Assistite 4×5 veloci (2'00")</div>
-                <div class="text-[11px] text-emerald-300 font-bold mt-1">🎯 Target: 1ª trazione libera sbloccata</div>
-              </div>
-            </div>
+            <div class="font-black text-slate-300 uppercase text-[11px]">📋 Tutta la progressione — ${escapeHtml(STRENGTH_DISCS.find(d => d.key === disc).label)}</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2">${overview}</div>
           </div>
         </div>
       `;
@@ -4274,6 +4331,7 @@ service cloud.firestore {
       if (shortcutsEl) {
         const btns = [
           `<button onclick="openStrengthProtocol('pullups')" class="btn-press px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-extrabold text-xs">🏋️ Trazioni da Zero (Step 1–3 + Sbarramenti)</button>`,
+          `<button onclick="openStrengthProtocol('pullups_active')" class="btn-press px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-extrabold text-xs">🔥 Trazioni Avviate (EMOM + volume)</button>`,
           `<button onclick="switchTab('piscina')" class="btn-press px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-extrabold text-xs">🏊 Protocollo Piscina (Vasca 25m)</button>`
         ];
         if (c.events?.pushups?.active) {
@@ -4438,23 +4496,6 @@ service cloud.firestore {
         });
       }
       return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    }
-
-    function buildPullupsShareText() {
-      const c = getActiveContest();
-      const out = [`🏋️‍♂️ *SCHEDA TRAZIONI DA ZERO (Step 1 → 3)*`, `🎯 Concorso: ${c.name}`, ''];
-      [1, 2, 3].forEach(n => {
-        const d = getStrengthStepData('pullups', n).stepData;
-        out.push(`*${d.badge}*`);
-        out.push(`▫️ ${d.ex1Title}: ${d.ex1Work}`);
-        out.push(`${d.ex1Rec}`);
-        out.push(`▫️ ${d.ex2Title}: ${d.ex2Work}`);
-        out.push(`${d.ex2Rec}`);
-        out.push(`${d.barrierLabel}: ${d.barrierText}`);
-        out.push('');
-      });
-      out.push(`📅 Almeno 2 volte a settimana, distanziando le sedute.`);
-      return out.join('\n').trim();
     }
 
     function copyWorkoutToWhatsApp() {
