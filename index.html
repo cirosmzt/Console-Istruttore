@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.2)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -834,7 +834,7 @@ service cloud.firestore {
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between">
         <div>
           <h3 id="athlete-modal-title" class="text-base font-black text-amber-400 uppercase">🧑‍🎓 Scheda Personale Allievo</h3>
-          <p class="text-xs text-slate-400">Inserisci cognome e nome, concorso di riferimento e risultati/date delle prove.</p>
+          <p class="text-xs text-slate-400">Inserisci cognome e nome, i concorsi (anche più di uno) e risultati/date delle prove di ognuno.</p>
         </div>
         <button onclick="closeAthleteModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
@@ -853,7 +853,7 @@ service cloud.firestore {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-300 mb-1">Sesso</label>
-            <select id="ath-gender" onchange="updateAthleteAgeAndHrPreview()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none">
+            <select id="ath-gender" onchange="updateAthleteAgeAndHrPreview(); harvestAthleteDraft(); renderAthleteEventLevelsInputs()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none">
               <option value="male">🔵 Maschio</option>
               <option value="female">🌸 Femmina</option>
             </select>
@@ -886,13 +886,13 @@ service cloud.firestore {
           </select>
         </div>
         <div>
-          <label class="block font-bold text-slate-300 mb-1">Concorso Target</label>
-          <select id="ath-contest" onchange="handleAthleteContestChange()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none"></select>
+          <label class="block font-bold text-slate-300 mb-1">Concorsi a cui si prepara <span class="text-slate-500 font-normal">(puoi spuntarne più di uno)</span></label>
+          <div id="ath-contests-box" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
         </div>
         <div class="bg-tactical-950/80 border border-tactical-700 rounded-xl p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-1">
-            <span class="font-black text-amber-400 uppercase tracking-wider text-[11px]">🎯 Prove del Concorso — Risultati &amp; Date Test</span>
-            <span class="text-[10px] text-slate-400">Calibrato sulle prove del concorso</span>
+            <span class="font-black text-amber-400 uppercase tracking-wider text-[11px]">🎯 Prove dei Concorsi — Risultati &amp; Date Test</span>
+            <span class="text-[10px] text-slate-400">Un blocco per ogni concorso</span>
           </div>
           <div id="ath-event-levels-container" class="grid grid-cols-1 gap-2.5"></div>
         </div>
@@ -1051,7 +1051,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '3.3';
+    const APP_VERSION = '3.5';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -1501,6 +1501,7 @@ service cloud.firestore {
             }
           ];
         }
+        if (Array.isArray(state.athletes)) state.athletes.forEach(migrateAthlete);
         if (!state.selectedAthleteId && state.athletes.length > 0) {
           state.selectedAthleteId = state.athletes[0].id;
         }
@@ -1565,10 +1566,18 @@ service cloud.firestore {
       if (line) {
         const when = state.firebaseLastSync ? new Date(state.firebaseLastSync).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '';
         line.textContent = !state.firebaseConfig ? '☁️ Non collegato: i dati restano solo su questo dispositivo.'
-          : state.firebaseStatus === 'error' ? '⚠️ Errore: ' + (state.firebaseErrorMsg || 'controlla connessione e regole Firestore')
+          : state.firebaseStatus === 'error' ? '⚠️ ' + friendlyCloudError(state.firebaseErrorMsg)
           : state.firebaseStatus === 'offline' ? '📴 Offline: si sincronizza appena torna la rete.'
           : `✅ Collegato a "${state.firebaseWorkspace}"${state.firebaseAuth ? ' come ' + state.firebaseAuth.email : ' (senza accesso protetto)'}${when ? ' • ultimo allineamento ' + when : ''}`;
       }
+    }
+
+    function friendlyCloudError(msg) {
+      const m = String(msg || '');
+      if (/40[13]|PERMISSION|DENIED/i.test(m)) return state.firebaseAuth
+        ? 'Accesso negato (403): le regole di Firestore non ti riconoscono. Ricontrolla email e password e premi Salva & Connetti.'
+        : 'Accesso negato (403): le regole di Firestore richiedono il login. Scrivi email e password nel riquadro Cloud e premi Salva & Connetti.';
+      return 'Errore: ' + (m || 'controlla connessione e regole Firestore');
     }
 
     function openFirebaseModal() {
@@ -1673,6 +1682,7 @@ service cloud.firestore {
         for (const item of list) {
           if (!item || !item.id) continue;
           seen.add(item.id);
+          if (k === 'a') migrateAthlete(item);     // stessa forma sempre: la migrazione non conta come modifica
           const h = canon(item);
           if (!(item.id in m.hashes[k])) {
             m.hashes[k][item.id] = h;
@@ -1715,6 +1725,7 @@ service cloud.firestore {
         const localArr = (SYNC_KINDS[k]() || []).filter(x => x && x.id);
         const remoteArr = (Array.isArray(remote[rKey]) ? remote[rKey] : []).filter(x => x && x.id);
         const L = new Map(localArr.map(x => [x.id, x]));
+        if (k === 'a') { localArr.forEach(migrateAthlete); remoteArr.forEach(migrateAthlete); }
         const R = new Map(remoteArr.map(x => [x.id, x]));
         const order = [...L.keys(), ...[...R.keys()].filter(id => !L.has(id))];
         const tombs = {};
@@ -2019,7 +2030,10 @@ service cloud.firestore {
       try {
         cfg = parseLooseFirebaseConfig(raw);
       } catch (err) {
-        showToast('Formato firebaseConfig non valido.', 'warning');
+        const looksRules = /rules_version|service cloud\.firestore|allow\s+(read|write)|match\s*\//.test(raw);
+        showToast(looksRules
+          ? 'Hai incollato le REGOLE. Qui serve la configurazione (apiKey, projectId...). Le regole vanno solo in Firestore → Regole.'
+          : 'Formato firebaseConfig non valido.', 'warning');
         return;
       }
       if (!cfg || !cfg.projectId || !cfg.apiKey) {
@@ -2537,8 +2551,12 @@ service cloud.firestore {
       return `
         <div class="space-y-1.5">${rows}</div>
         <label class="btn-press inline-flex items-center gap-1.5 mt-2 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] px-3 py-2 rounded-xl">
-          <span>＋</span><span>Allega PDF / foto</span>
+          <span>＋</span><span>Carica PDF / foto</span>
           <input type="file" accept="application/pdf,image/*" multiple class="hidden" onchange="attachFiles(this,'${k}','${id}','${slot}')" />
+        </label>
+        <label class="btn-press inline-flex items-center gap-1.5 mt-2 ml-1.5 cursor-pointer bg-sky-600 hover:bg-sky-500 text-white font-black text-[11px] px-3 py-2 rounded-xl">
+          <span>📷</span><span>Scatta foto</span>
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachFiles(this,'${k}','${id}','${slot}')" />
         </label>`;
     }
 
@@ -2632,6 +2650,76 @@ service cloud.firestore {
         run: { ...DEFAULT_CONTESTS[0].run, ...(found?.run || {}) },
         events: { ...DEFAULT_CONTESTS[0].events, ...(found?.events || {}) }
       };
+    }
+
+    // ===== Allievo con più concorsi =====
+    // a.contestIds = [id, id...] (il primo è il principale, resta anche in a.contestId)
+    // a.byContest[id] = { res: {chiaveProva: valore}, dates: {chiaveProva: data} }
+    function contestById(id) {
+      const list = Array.isArray(state.contests) && state.contests.length > 0 ? state.contests : DEFAULT_CONTESTS;
+      const found = list.find(c => c && c.id === id);
+      if (!found) return null;
+      return {
+        ...DEFAULT_CONTESTS[0],
+        ...found,
+        run: { ...DEFAULT_CONTESTS[0].run, ...(found.run || {}) },
+        events: { ...DEFAULT_CONTESTS[0].events, ...(found.events || {}) }
+      };
+    }
+    function migrateAthlete(a) {
+      if (!a || typeof a !== 'object') return a;
+      if (!Array.isArray(a.contestIds) || !a.contestIds.length) a.contestIds = [a.contestId || state.activeContestId || 'vvf'];
+      if (!a.byContest || typeof a.byContest !== 'object') {
+        a.byContest = {};
+        a.byContest[a.contestIds[0]] = { res: a.eventResults || {}, dates: a.eventTestDates || {} };
+      }
+      if ('eventResults' in a) delete a.eventResults;
+      if ('eventTestDates' in a) delete a.eventTestDates;
+      a.contestId = a.contestIds[0];
+      if (Array.isArray(a.tests)) a.tests.forEach(t => { if (t && !t.contestId) t.contestId = a.contestIds[0]; });
+      return a;
+    }
+    function athleteContests(a) {
+      migrateAthlete(a);
+      const list = a.contestIds.map(contestById).filter(Boolean);
+      return list.length ? list : [getActiveContest()];
+    }
+    function athleteBucket(a, cid) {
+      migrateAthlete(a);
+      a.byContest[cid] = a.byContest[cid] || { res: {}, dates: {} };
+      a.byContest[cid].res = a.byContest[cid].res || {};
+      a.byContest[cid].dates = a.byContest[cid].dates || {};
+      return a.byContest[cid];
+    }
+    function contestEventItems(c) {
+      return [
+        { key: 'run', label: `🏃 Corsa (${c.runDistance}m)`, unit: 'time', ref: c.run },
+        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({ key: k, label: ev.label, unit: ev.unit, ref: ev }))
+      ];
+    }
+    function examDateText(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return '';
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const n = Math.round((d - t) / 86400000);
+      const when = n > 1 ? `tra ${n} giorni` : n === 1 ? 'domani' : n === 0 ? 'OGGI' : 'data passata';
+      return `${formatItalianDate(dateStr)} (${when})`;
+    }
+    function refValueText(v, unit) {
+      if (v === undefined || v === null || v === '') return '—';
+      if (unit === 'time') return formatTime(v);
+      if (unit === 's') return `${v}"`;
+      if (unit === 'cm') return `${v} cm`;
+      return `${v} rep`;
+    }
+    function refText(item, gender) {
+      const r = item.ref || {};
+      const mn = gender === 'female' ? r.fMin : r.mMin;
+      const mx = gender === 'female' ? r.fMax : r.mMax;
+      if (mn === undefined && mx === undefined) return '';
+      if (mn === mx) return `Rif. ${refValueText(mn, item.unit)}`;
+      return `Min ${refValueText(mn, item.unit)} • Max ${refValueText(mx, item.unit)}`;
     }
 
     function formatTime(sec) {
@@ -4644,24 +4732,46 @@ service cloud.firestore {
       listEl.innerHTML = filtered.map(a => `
         <button onclick="selectAthlete('${a.id}')" class="w-full text-left btn-press p-3.5 rounded-2xl border transition ${a.id === state.selectedAthleteId ? 'bg-amber-500/15 border-amber-500' : 'card-tactical'}">
           <div class="font-black text-sm text-white">${a.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(formatSurnameFirst(a))}</div>
-          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0}${a.age ? ` • ${a.age} anni` : ''} • ${(a.tests || []).length} test • ${athleteDocChips(a)}</div>
+          <div class="text-[11px] text-slate-400 mt-1">Fase ${a.level || 0}${a.age ? ` • ${a.age} anni` : ''} • ${(a.tests || []).length} test${(a.contestIds && a.contestIds.length > 1) ? ` • ${a.contestIds.length} concorsi` : ''} • ${athleteDocChips(a)}</div>
         </button>
       `).join('');
       const sel = state.athletes.find(a => a.id === state.selectedAthleteId) || filtered[0];
-      const c = state.contests.find(x => x.id === sel.contestId) || getActiveContest();
-      const eventItems = [
-        { key: 'run', label: `🏃 Corsa (${c.runDistance}m)` },
-        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({ key: k, label: ev.label }))
-      ];
-      const evResults = sel.eventResults || {};
-      const evDates = sel.eventTestDates || {};
+      const contestsOfSel = athleteContests(sel);
+      const multi = contestsOfSel.length > 1;
+      const contestBlocks = contestsOfSel.map(c => {
+        const bucket = athleteBucket(sel, c.id);
+        return `
+          <div class="space-y-1.5 ${multi ? 'bg-tactical-900/60 border border-tactical-700 rounded-xl p-2.5' : ''}">
+            <div class="font-black text-amber-400 uppercase text-[11px]">🎯 ${escapeHtml(c.name)} — Prove, Riferimenti &amp; Test</div>
+            ${bucket.examDate ? `<div class="text-[11px] font-bold text-rose-300">📅 Prove fisiche: ${escapeHtml(examDateText(bucket.examDate))}</div>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${contestEventItems(c).map(item => {
+                const rawRes = String(bucket.res[item.key] || '').trim();
+                const rawDate = formatItalianDate(bucket.dates[item.key] || '');
+                const ref = refText(item, sel.gender);
+                return `
+                  <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-200 truncate">${escapeHtml(item.label)}</div>
+                      ${ref ? `<div class="text-[10px] text-sky-300 font-mono">${escapeHtml(ref)}</div>` : ''}
+                    </div>
+                    <div class="text-right font-mono shrink-0">
+                      ${rawRes
+                        ? `<div class="font-black text-emerald-300">${escapeHtml(rawRes)}</div>${rawDate ? `<div class="text-[10px] text-slate-400">${escapeHtml(rawDate)}</div>` : ''}`
+                        : `<span class="text-[11px] font-bold text-slate-500">Da rilevare</span>`}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
 
       detailEl.innerHTML = `
         <div class="card-tactical p-4 sm:p-5 space-y-3.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tactical-700 pb-3">
             <div>
               <h3 class="text-base font-black text-white">${sel.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(formatSurnameFirst(sel))}</h3>
-              <div class="text-slate-400">Concorso: <strong class="text-slate-200">${escapeHtml(c.name)}</strong></div>
+              <div class="text-slate-400">${multi ? 'Concorsi' : 'Concorso'}: <strong class="text-slate-200">${contestsOfSel.map(c => escapeHtml(c.name)).join(' • ')}</strong></div>
               <div class="text-[11px] text-slate-300 mt-0.5 font-mono">
                 ${sel.birthdate ? `Nascita: ${escapeHtml(formatItalianDate(sel.birthdate))} • ` : ''}${sel.age ? `Età: <strong>${sel.age} anni</strong>` : ''}${sel.fcMax ? ` • FC Max: <strong class="text-rose-400">${sel.fcMax} BPM</strong>` : ''}
               </div>
@@ -4674,26 +4784,7 @@ service cloud.firestore {
             </div>
           </div>
 
-          <div class="space-y-1.5">
-            <div class="font-black text-amber-400 uppercase text-[11px]">📋 Prove del Concorso — Risultati &amp; Data Test</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${eventItems.map(item => {
-                const rawRes = String(evResults[item.key] || '').trim();
-                const rawDate = formatItalianDate(evDates[item.key] || '');
-                const hasData = Boolean(rawRes);
-                return `
-                  <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                    <span class="font-bold text-slate-200 truncate">${escapeHtml(item.label)}</span>
-                    <div class="text-right font-mono shrink-0">
-                      ${hasData
-                        ? `<div class="font-black text-emerald-300">${escapeHtml(rawRes)}</div>${rawDate ? `<div class="text-[10px] text-slate-400">${escapeHtml(rawDate)}</div>` : ''}`
-                        : `<span class="text-[11px] font-bold text-slate-500">Da rilevare</span>`}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
+          ${contestBlocks}
 
           ${sel.notes ? `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3 text-slate-300"><span class="font-bold text-amber-400">Note:</span> ${escapeHtml(sel.notes)}</div>` : ''}
 
@@ -4705,7 +4796,8 @@ service cloud.firestore {
               <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
                 <div>
                   <span class="font-mono font-black text-emerald-400">${escapeHtml(t.displayValue)}</span>
-                  <span class="text-slate-300 font-bold ml-1.5">(${escapeHtml(t.eventKey)})</span>
+                  <span class="text-slate-300 font-bold ml-1.5">(${escapeHtml(testEventLabel(t))})</span>
+                  ${multi ? `<span class="text-sky-300 text-[10px] ml-1">${escapeHtml(testContestName(t))}</span>` : ''}
                   <span class="text-slate-400 ml-1.5">• ${escapeHtml(formatItalianDate(t.date))}</span>
                   ${t.notes ? `<div class="text-slate-400 mt-0.5">${escapeHtml(t.notes)}</div>` : ''}
                 </div>
@@ -4716,17 +4808,21 @@ service cloud.firestore {
       `;
     }
 
+    function testContestName(t) {
+      const c = contestById(t.contestId);
+      return c ? c.name : '';
+    }
+    function testEventLabel(t) {
+      const c = contestById(t.contestId);
+      if (!c) return t.eventKey;
+      const it = contestEventItems(c).find(i => i.key === t.eventKey);
+      return it ? it.label : t.eventKey;
+    }
+
     function sendAthleteCardToWhatsApp(athleteId) {
       const a = state.athletes.find(x => x.id === athleteId);
       if (!a) return;
-      const c = state.contests.find(x => x.id === a.contestId) || getActiveContest();
-      const eventItems = [
-        { key: 'run', label: `🏃 Corsa (${c.runDistance}m)` },
-        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({ key: k, label: ev.label }))
-      ];
-      const evResults = a.eventResults || {};
-      const evDates = a.eventTestDates || {};
-
+      const cs = athleteContests(a);
       const lines = [
         `*SCHEDA ALLIEVO*`,
         `👤 *Allievo:* ${formatSurnameFirst(a)} (${a.gender === 'male' ? 'M' : 'F'})`
@@ -4736,26 +4832,25 @@ service cloud.firestore {
         const aText = a.age ? `${a.age} anni` : '';
         lines.push(`🎂 *Età:* ${[bText, aText].filter(Boolean).join(' • ')}`);
       }
-      if (a.fcMax) {
-        lines.push(`❤️ *FC Max:* ${a.fcMax} BPM`);
-      }
-      lines.push(`🎯 *Concorso:* ${c.name}`);
-      lines.push('');
-      lines.push(`📋 *PROVE CONCORSO:*`);
-      eventItems.forEach(item => {
-        const res = String(evResults[item.key] || '').trim();
-        const dt = formatItalianDate(evDates[item.key] || '');
-        if (res) {
-          lines.push(`• ${item.label}: *${res}*${dt ? ` (test del ${dt})` : ''}`);
-        } else {
-          lines.push(`• ${item.label}: Da rilevare`);
-        }
+      if (a.fcMax) lines.push(`❤️ *FC Max:* ${a.fcMax} BPM`);
+      lines.push(`🎯 *${cs.length > 1 ? 'Concorsi' : 'Concorso'}:* ${cs.map(c => c.name).join(' + ')}`);
+      cs.forEach(c => {
+        const bucket = athleteBucket(a, c.id);
+        lines.push('');
+        lines.push(`📋 *PROVE — ${c.name.toUpperCase()}:*`);
+        if (bucket.examDate) lines.push(`📅 *Prove fisiche:* ${examDateText(bucket.examDate)}`);
+        contestEventItems(c).forEach(item => {
+          const res = String(bucket.res[item.key] || '').trim();
+          const dt = formatItalianDate(bucket.dates[item.key] || '');
+          const ref = refText(item, a.gender);
+          if (res) lines.push(`• ${item.label}: *${res}*${dt ? ` (test del ${dt})` : ''}${ref ? ` — ${ref}` : ''}`);
+          else lines.push(`• ${item.label}: Da rilevare${ref ? ` — ${ref}` : ''}`);
+        });
       });
       if (a.notes && a.notes.trim()) {
         lines.push('');
         lines.push(`📝 *Note:* ${a.notes.trim()}`);
       }
-
       openWaShareModal(`📲 Scheda WhatsApp — ${formatSurnameFirst(a)}`, lines.join('\n'));
     }
 
@@ -4796,46 +4891,91 @@ service cloud.firestore {
       updateAthleteAgeAndHrPreview();
     }
 
-    let draftAthleteEventResults = {};
-    let draftAthleteEventDates = {};
+    let draftAthleteBy = {};          // { idConcorso: { res:{}, dates:{} } }
+    let draftAthleteContests = [];    // concorsi spuntati
+
+    function harvestAthleteDraft() {
+      harvestExamDates();
+      document.querySelectorAll('[data-ev-res]').forEach(inp => {
+        const [cid, k] = inp.getAttribute('data-ev-res').split('|');
+        draftAthleteBy[cid] = draftAthleteBy[cid] || { res: {}, dates: {} };
+        const v = inp.value.trim();
+        if (v) draftAthleteBy[cid].res[k] = v; else delete draftAthleteBy[cid].res[k];
+      });
+      document.querySelectorAll('[data-ev-date]').forEach(inp => {
+        const [cid, k] = inp.getAttribute('data-ev-date').split('|');
+        draftAthleteBy[cid] = draftAthleteBy[cid] || { res: {}, dates: {} };
+        const v = inp.value.trim();
+        if (v) draftAthleteBy[cid].dates[k] = v; else delete draftAthleteBy[cid].dates[k];
+      });
+    }
+
+    function harvestExamDates() {
+      document.querySelectorAll('[data-exam-date]').forEach(inp => {
+        const cid = inp.getAttribute('data-exam-date');
+        draftAthleteBy[cid] = draftAthleteBy[cid] || { res: {}, dates: {} };
+        const v = inp.value.trim();
+        if (v) draftAthleteBy[cid].examDate = v; else delete draftAthleteBy[cid].examDate;
+      });
+    }
+
+    function renderAthleteContestChecks() {
+      const box = document.getElementById('ath-contests-box');
+      if (!box) return;
+      box.innerHTML = state.contests.map(c => `
+        <label class="flex items-center gap-2 bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" value="${escapeHtml(c.id)}" ${draftAthleteContests.includes(c.id) ? 'checked' : ''} onchange="handleAthleteContestChange()" class="w-4 h-4 accent-amber-500" />
+          <span class="font-bold text-slate-200 text-xs">${escapeHtml(c.name)}</span>
+        </label>`).join('');
+    }
 
     function handleAthleteContestChange() {
+      harvestAthleteDraft();
+      const boxes = [...document.querySelectorAll('#ath-contests-box input[type=checkbox]')];
+      let picked = boxes.filter(b => b.checked).map(b => b.value);
+      if (!picked.length) {            // ne serve almeno uno
+        const first = boxes[0];
+        if (first) { first.checked = true; picked = [first.value]; }
+        showToast('Serve almeno un concorso', 'warning');
+      }
+      draftAthleteContests = picked;
       renderAthleteEventLevelsInputs();
     }
 
     function renderAthleteEventLevelsInputs() {
       const container = document.getElementById('ath-event-levels-container');
-      const contestId = document.getElementById('ath-contest')?.value || state.activeContestId;
-      const c = state.contests.find(x => x.id === contestId) || getActiveContest();
       if (!container) return;
-
-      const items = [
-        { key: 'run', label: `🏃 Corsa (${c.runDistance}m)`, placeholder: 'Es. 4:15 oppure Da rilevare' },
-        ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => ({
-          key: k,
-          label: ev.label,
-          placeholder: ev.unit === 's' ? 'Es. 24.5" oppure Da rilevare' : ev.unit === 'cm' ? 'Es. 120 cm oppure Da rilevare' : 'Es. 6 rep oppure Da rilevare'
-        }))
-      ];
-
-      container.innerHTML = items.map(item => `
-        <div class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-          <div class="sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}</div>
-          <div class="sm:col-span-4">
-            <input type="text" data-ev-res="${escapeHtml(item.key)}" value="${escapeHtml(draftAthleteEventResults[item.key] || '')}" placeholder="${escapeHtml(item.placeholder)}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
-          </div>
-          <div class="sm:col-span-3">
-            <input type="date" data-ev-date="${escapeHtml(item.key)}" value="${escapeHtml(draftAthleteEventDates[item.key] || '')}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1.5 text-slate-300 font-mono text-[11px] outline-none focus:border-amber-500" />
-          </div>
-        </div>
-      `).join('');
+      const gender = document.getElementById('ath-gender')?.value || 'male';
+      container.innerHTML = draftAthleteContests.map(cid => {
+        const c = contestById(cid);
+        if (!c) return '';
+        const d = draftAthleteBy[cid] || { res: {}, dates: {} };
+        const rows = contestEventItems(c).map(item => {
+          const ph = item.unit === 'time' ? 'Es. 4:15 oppure Da rilevare' : item.unit === 's' ? 'Es. 24.5" oppure Da rilevare' : item.unit === 'cm' ? 'Es. 120 cm oppure Da rilevare' : 'Es. 6 rep oppure Da rilevare';
+          const ref = refText(item, gender);
+          const key = `${cid}|${item.key}`;
+          return `
+            <div class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <div class="sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}${ref ? `<div class="text-[10px] text-sky-300 font-mono font-normal">${escapeHtml(ref)}</div>` : ''}</div>
+              <div class="sm:col-span-4">
+                <input type="text" data-ev-res="${escapeHtml(key)}" value="${escapeHtml(d.res[item.key] || '')}" placeholder="${escapeHtml(ph)}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
+              </div>
+              <div class="sm:col-span-3">
+                <input type="date" data-ev-date="${escapeHtml(key)}" value="${escapeHtml(d.dates[item.key] || '')}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1.5 text-slate-300 font-mono text-[11px] outline-none focus:border-amber-500" />
+              </div>
+            </div>`;
+        }).join('');
+        return `<div class="space-y-2"><div class="font-black text-amber-400 text-[11px] uppercase">🎯 ${escapeHtml(c.name)}</div>
+          <label class="flex flex-wrap items-center gap-2 text-[11px] text-slate-300 bg-tactical-900 border border-tactical-800 rounded-xl px-2.5 py-2">📅 Data delle prove fisiche <span class="text-slate-500">(se la sai)</span>
+            <input type="date" data-exam-date="${escapeHtml(cid)}" value="${escapeHtml(d.examDate || '')}" class="bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1 text-slate-200 font-mono text-[11px] outline-none focus:border-amber-500" />
+          </label>${rows}</div>`;
+      }).join('');
     }
 
     function openAthleteModal(editId = null) {
       const m = document.getElementById('athlete-modal');
-      const athContestSel = document.getElementById('ath-contest');
-      athContestSel.innerHTML = state.contests.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
       const existing = editId ? state.athletes.find(a => a.id === editId) : null;
+      if (existing) migrateAthlete(existing);
       document.getElementById('ath-edit-id').value = existing ? existing.id : '';
       document.getElementById('ath-surname').value = existing ? existing.surname : '';
       document.getElementById('ath-name').value = existing ? existing.name : '';
@@ -4843,11 +4983,13 @@ service cloud.firestore {
       document.getElementById('ath-birthdate').value = existing ? (existing.birthdate || '') : '';
       document.getElementById('ath-age').value = existing && existing.age ? existing.age : '';
       document.getElementById('ath-level').value = existing ? String(existing.level || 0) : '0';
-      athContestSel.value = existing ? existing.contestId : state.activeContestId;
       document.getElementById('ath-notes').value = existing ? (existing.notes || '') : '';
 
-      draftAthleteEventResults = existing ? { ...(existing.eventResults || {}) } : {};
-      draftAthleteEventDates = existing ? { ...(existing.eventTestDates || {}) } : {};
+      const ids = state.contests.map(c => c.id);
+      draftAthleteContests = existing ? existing.contestIds.filter(id => ids.includes(id)) : [state.activeContestId];
+      if (!draftAthleteContests.length) draftAthleteContests = [ids.includes(state.activeContestId) ? state.activeContestId : ids[0]];
+      draftAthleteBy = existing ? JSON.parse(JSON.stringify(existing.byContest || {})) : {};
+      renderAthleteContestChecks();
       renderAthleteEventLevelsInputs();
       updateAthleteAgeAndHrPreview();
 
@@ -4866,17 +5008,13 @@ service cloud.firestore {
       const validAge = !isNaN(ageVal) && ageVal >= 14 && ageVal <= 80 ? ageVal : null;
       const fcMax = validAge ? (220 - validAge) : null;
 
-      const eventResults = {};
-      const eventTestDates = {};
-      document.querySelectorAll('[data-ev-res]').forEach(inp => {
-        const k = inp.getAttribute('data-ev-res');
-        const val = inp.value.trim();
-        if (val) eventResults[k] = val;
-      });
-      document.querySelectorAll('[data-ev-date]').forEach(inp => {
-        const k = inp.getAttribute('data-ev-date');
-        const val = inp.value.trim();
-        if (val) eventTestDates[k] = val;
+      harvestAthleteDraft();
+      const contestIds = state.contests.map(c => c.id).filter(id => draftAthleteContests.includes(id));
+      if (!contestIds.length) { showToast('Scegli almeno un concorso!', 'warning'); return; }
+      const byContest = {};
+      Object.entries(draftAthleteBy).forEach(([cid, d]) => {
+        const res = d.res || {}, dates = d.dates || {};
+        if (Object.keys(res).length || Object.keys(dates).length || d.examDate || contestIds.includes(cid)) byContest[cid] = d.examDate ? { res, dates, examDate: d.examDate } : { res, dates };
       });
 
       const payload = {
@@ -4887,9 +5025,9 @@ service cloud.firestore {
         age: validAge,
         fcMax,
         level: parseInt(document.getElementById('ath-level').value, 10) || 0,
-        contestId: document.getElementById('ath-contest').value,
-        eventResults,
-        eventTestDates,
+        contestId: contestIds[0],
+        contestIds,
+        byContest,
         notes: document.getElementById('ath-notes').value.trim()
       };
       if (editId) {
@@ -4921,14 +5059,13 @@ service cloud.firestore {
     function openTestModal(athleteId) {
       state.selectedAthleteId = athleteId;
       const a = state.athletes.find(x => x.id === athleteId);
-      const c = a ? (state.contests.find(x => x.id === a.contestId) || getActiveContest()) : getActiveContest();
+      const cs = a ? athleteContests(a) : [getActiveContest()];
       const evSel = document.getElementById('tst-event');
       if (evSel) {
-        const opts = [
-          `<option value="run">🏃 Corsa (${c.runDistance}m)</option>`,
-          ...Object.entries(c.events || {}).filter(([, ev]) => ev && ev.active).map(([k, ev]) => `<option value="${escapeHtml(k)}">${escapeHtml(ev.label)}</option>`)
-        ];
-        evSel.innerHTML = opts.join('');
+        const optsFor = c => contestEventItems(c).map(i => `<option value="${escapeHtml(c.id + '|' + i.key)}">${escapeHtml(i.label)}</option>`).join('');
+        evSel.innerHTML = cs.length > 1
+          ? cs.map(c => `<optgroup label="${escapeHtml(c.name)}">${optsFor(c)}</optgroup>`).join('')
+          : optsFor(cs[0]);
       }
       document.getElementById('tst-date').value = new Date().toISOString().slice(0, 10);
       document.getElementById('tst-value').value = '';
@@ -4944,14 +5081,13 @@ service cloud.firestore {
       if (!a) return;
       const val = document.getElementById('tst-value').value.trim();
       if (!val) { showToast('Inserisci valore rilevato!', 'warning'); return; }
-      const evKey = document.getElementById('tst-event').value;
+      const [cid, evKey] = document.getElementById('tst-event').value.split('|');
       const testDate = document.getElementById('tst-date').value;
       a.tests = a.tests || [];
-      a.tests.unshift({ id: 'tst_' + Date.now(), date: testDate, eventKey: evKey, displayValue: val, notes: document.getElementById('tst-notes').value.trim() });
-      a.eventResults = a.eventResults || {};
-      a.eventTestDates = a.eventTestDates || {};
-      a.eventResults[evKey] = val;
-      if (testDate) a.eventTestDates[evKey] = testDate;
+      a.tests.unshift({ id: 'tst_' + Date.now(), date: testDate, contestId: cid, eventKey: evKey, displayValue: val, notes: document.getElementById('tst-notes').value.trim() });
+      const bucket = athleteBucket(a, cid);
+      bucket.res[evKey] = val;
+      if (testDate) bucket.dates[evKey] = testDate;
       saveToStorage(true);
       closeTestModal();
       renderAthletesTab();
@@ -4978,6 +5114,7 @@ service cloud.firestore {
           const data = JSON.parse(e.target.result);
           if (data.contests) state.contests = data.contests;
           if (data.athletes) state.athletes = data.athletes;
+          state.athletes.forEach(migrateAthlete);
           saveToStorage(true);
           populateContestSelector();
           renderAll();
