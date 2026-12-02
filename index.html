@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.5)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v3.6)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +234,7 @@ service cloud.firestore {
               <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v3.2</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
+              <button type="button" id="wl-badge" onclick="wlToggle()" title="Tieni lo schermo sempre acceso" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☀️ Schermo</button>
             </div>
             <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v3.2</span></p>
           </div>
@@ -1052,7 +1053,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '3.5';
+    const APP_VERSION = '3.6';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3313,6 +3314,22 @@ service cloud.firestore {
     }
 
     let gpKey = 'piramidale_lattacido', gpCycle = 1, gpStepIdx = 0, gpRemaining = 260, gpRunning = false, gpInterval = null;
+    // Il tempo si calcola sempre da una scadenza assoluta (Date.now): anche se il telefono
+    // mette in pausa la pagina, al ritorno il cronometro è esatto e salta ai passi giusti.
+    let gpStepEnd = 0, gpLastShown = -1;
+    function gpSyncRemaining() { gpRemaining = Math.max(0, (gpStepEnd - Date.now()) / 1000); }
+    function gpTick() {
+      if (!gpRunning) return;
+      let advanced = false, guard = 0;
+      while (gpRunning && Date.now() >= gpStepEnd && guard++ < 500) {
+        advanced = true;
+        if (!advanceGuidedStep(gpStepEnd)) break;     // la nuova scadenza parte dalla vecchia, non da "adesso": zero deriva
+      }
+      if (advanced) playBeep(1240, 0.22, 2);
+      if (gpRunning) gpSyncRemaining();
+      const shown = Math.ceil(gpRemaining);
+      if (advanced || shown !== gpLastShown) { gpLastShown = shown; renderGuidedProtocolUI(!gpRunning && gpRemaining <= 0); }
+    }
 
     function selectGuidedProtocol(k) {
       clearInterval(gpInterval);
@@ -3376,7 +3393,7 @@ service cloud.firestore {
       if (lbl) lbl.textContent = done ? `✅ ${phaseInfo.phaseShort.toUpperCase()} • PROTOCOLLO COMPLETATO!` : step.label;
       if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
       if (disp) {
-        const s = Math.max(0, Math.round(gpRemaining));
+        const s = Math.max(0, Math.ceil(gpRemaining - 0.0001));
         disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
       }
       if (hrEl) {
@@ -3398,11 +3415,13 @@ service cloud.firestore {
       }
     }
 
-    function advanceGuidedStep() {
+    function advanceGuidedStep(carryEnd) {
       const proto = buildGuidedProtocolSteps(gpKey);
+      const base = typeof carryEnd === 'number' ? carryEnd : Date.now();
       if (gpStepIdx + 1 < proto.steps.length) {
         gpStepIdx++;
         gpRemaining = proto.steps[gpStepIdx].sec;
+        if (gpRunning) gpStepEnd = base + gpRemaining * 1000;
         renderGuidedProtocolUI(false);
         return true;
       }
@@ -3410,6 +3429,7 @@ service cloud.firestore {
         gpCycle++;
         gpStepIdx = 0;
         gpRemaining = proto.steps[0].sec;
+        if (gpRunning) gpStepEnd = base + gpRemaining * 1000;
         renderGuidedProtocolUI(false);
         return true;
       }
@@ -3432,21 +3452,15 @@ service cloud.firestore {
           gpRemaining = proto.steps[0].sec;
         }
         gpRunning = true;
+        gpStepEnd = Date.now() + gpRemaining * 1000;
+        gpLastShown = -1;
         if (startBtn) startBtn.textContent = '⏸ PAUSA';
         renderGuidedProtocolUI(false);
         playBeep(980, 0.15, 1);
         clearInterval(gpInterval);
-        gpInterval = setInterval(() => {
-          if (!gpRunning) return;
-          gpRemaining--;
-          if (gpRemaining <= 0) {
-            playBeep(1240, 0.22, 2);
-            advanceGuidedStep();
-          } else {
-            renderGuidedProtocolUI(false);
-          }
-        }, 1000);
+        gpInterval = setInterval(gpTick, 200);
       } else {
+        gpSyncRemaining();
         gpRunning = false;
         clearInterval(gpInterval);
         if (startBtn) startBtn.textContent = '▶ RIPRENDI';
@@ -4378,14 +4392,83 @@ service cloud.firestore {
       showToast('Messaggio copiato!');
     }
 
-    function copyWorkoutToWhatsApp() {
+    function gpProtoShareLines(key, n) {
+      const m = GP_META[key];
+      if (!m) return [];
+      const L = [`*${n}) ${m.title}*  (⏱ ~${gpFmtDur(gpTotalSec(key))})`, `▫️ ${m.struct}`];
+      const hr = [];
+      if (m.hrWork) hr.push(`${m.hrWorkLbl || 'Lavoro'} ${m.hrWork} BPM`);
+      if (m.hrRec) hr.push(`${m.hrRecLbl || 'Recupero'} ${m.hrRec} BPM`);
+      if (hr.length) L.push(`❤️ ${hr.join(' • ')}`);
+      if (m.recType === 'active') L.push(`🔄 Recupero attivo: ${m.recTxt}`);
+      else if (m.recType === 'passive') L.push(`🛑 Recupero passivo: ${m.recTxt}`);
+      else if (m.recTxt) L.push(`🏁 ${m.recTxt}`);
+      if (m.ref) {
+        L.push(`🔵 Maschi (Max – Min): ${m.ref.m}`);
+        L.push(`🌸 Femmine (Max – Min): ${m.ref.f}`);
+      }
+      if (m.note) L.push(`💡 ${m.note}`);
+      return L;
+    }
+
+    function buildWorkoutShareText(level, titleOverride) {
       const c = getActiveContest();
-      openWaShareModal('📲 Invia Scheda su WhatsApp', `🏋️‍♂️ *SCHEDA — ${c.name.toUpperCase()}*\nCorsa ${c.runDistance}m: M ${formatTime(c.run.mMax)}–${formatTime(c.run.mMin)} | F ${formatTime(c.run.fMax)}–${formatTime(c.run.fMin)}`);
+      const out = [];
+      const head = (t) => { out.push(`🏋️‍♂️ *${t}*`); out.push(`🎯 Concorso: ${c.name}`); };
+      if (level >= 0 && level <= 5 && GP_PHASES[level]) {
+        const ph = GP_PHASES[level];
+        head(titleOverride || 'SCHEDA ALLENAMENTO CORSA');
+        out.push(titleOverride ? `${ph.emoji} *${ph.weeks.toUpperCase()}*` : `${ph.emoji} *${ph.short.toUpperCase()} — ${ph.title.toUpperCase()}* (${ph.weeks})`);
+        out.push(`🏁 Prova gara ${c.runDistance}m: 🔵 M ${formatTime(c.run.mMax)}–${formatTime(c.run.mMin)} | 🌸 F ${formatTime(c.run.fMax)}–${formatTime(c.run.fMin)}`);
+        if (!/vvf/i.test(c.id) && ph.keys.some(k => GP_META[k] && GP_META[k].ref)) out.push(`ℹ️ I tempi di riferimento dei programmi sono quelli VVF 1.200m.`);
+        out.push('');
+        ph.keys.forEach((k, i) => { out.push(...gpProtoShareLines(k, i + 1)); out.push(''); });
+        out.push(`📐 *Ordine della seduta:* riscaldamento 10' corsa lentissima + 5' mobilità → corsa/intermittente a gambe fresche${level === 1 ? ' → allunghi' : ''} → forza → core → defaticamento 5' camminata + stretching.`);
+        out.push(`🔄 Recupero attivo = non ci si ferma (corsa blanda / cammino veloce). 🛑 Recupero passivo = fermi in piedi, senza sedersi.`);
+      } else if (level === 5 || level === 'pullups') {
+        head('SCHEDA TRAZIONI DA ZERO');
+      } else if (level === 6) {
+        head('SCHEDA PISCINA 25m');
+        out.push('');
+        POOL_25M_STEPS.forEach(st => {
+          out.push(`*${st.shortLabel}* — ${st.title}`);
+          out.push(`▫️ ${st.work}`);
+          out.push(`🎯 ${st.target}`);
+          out.push('');
+        });
+      }
+      return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    }
+
+    function buildPullupsShareText() {
+      const c = getActiveContest();
+      const out = [`🏋️‍♂️ *SCHEDA TRAZIONI DA ZERO (Step 1 → 3)*`, `🎯 Concorso: ${c.name}`, ''];
+      [1, 2, 3].forEach(n => {
+        const d = getStrengthStepData('pullups', n).stepData;
+        out.push(`*${d.badge}*`);
+        out.push(`▫️ ${d.ex1Title}: ${d.ex1Work}`);
+        out.push(`${d.ex1Rec}`);
+        out.push(`▫️ ${d.ex2Title}: ${d.ex2Work}`);
+        out.push(`${d.ex2Rec}`);
+        out.push(`${d.barrierLabel}: ${d.barrierText}`);
+        out.push('');
+      });
+      out.push(`📅 Almeno 2 volte a settimana, distanziando le sedute.`);
+      return out.join('\n').trim();
+    }
+
+    function copyWorkoutToWhatsApp() {
+      const lvl = Number(state.workoutLevel) || 0;
+      const text = lvl === 5 ? buildPullupsShareText() : buildWorkoutShareText(lvl);
+      const names = ['Fase 0', 'Fase 1', 'Fase 2', 'Fase 3', 'Fase 4', 'Trazioni', 'Piscina'];
+      openWaShareModal(`📲 Invia Scheda — ${lvl === 5 ? 'Trazioni da Zero' : (lvl === 6 ? 'Piscina 25m' : names[lvl] || 'Scheda')}`, text);
     }
 
     function copyTaperingToWhatsApp() {
       const c = getActiveContest();
-      openWaShareModal('📲 Invia Pre-Gara su WhatsApp', `🏁 *PRE-GARA — ${c.name.toUpperCase()}*\nScarico progressivo, niente cedimento negli ultimi giorni e riscaldamento 30' prima del via.`);
+      const intro = `Scarico progressivo: niente cedimento negli ultimi giorni e riscaldamento 30' prima del via.`;
+      const text = buildWorkoutShareText(5, 'PRE-GARA — SCARICO PRE-TEST').replace(/\n📐[\s\S]*$/, '');
+      openWaShareModal('📲 Invia Pre-Gara su WhatsApp', text + `\n\n📝 ${intro}`);
     }
 
     function startWarmupGuide() {
@@ -4394,7 +4477,7 @@ service cloud.firestore {
     }
 
     let swInterval = null, swRunning = false, swStartTime = 0, swElapsed = 0, swLaps = [];
-    let swRecInterval = null, swRecRemaining = 120, swRecDurationSec = 120, swRecMode = 'passive', swInRecovery = false;
+    let swRecEnd = 0, swRecInterval = null, swRecRemaining = 120, swRecDurationSec = 120, swRecMode = 'passive', swInRecovery = false;
 
     function playBeep(freq = 880, duration = 0.2, count = 1) {
       try {
@@ -4422,6 +4505,47 @@ service cloud.firestore {
       const secs = totalSec % 60;
       const mins = Math.floor(totalSec / 60);
       return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}.${tenths}`;
+    }
+
+    // ===== Schermo sempre acceso (Screen Wake Lock) =====
+    let wlSentinel = null, wlAsked = false;
+    function wlWanted() { try { return localStorage.getItem('ciro_wakelock_off') !== '1'; } catch (e) { return true; } }
+    function wlSupported() { return !!(navigator.wakeLock && navigator.wakeLock.request); }
+    async function wlRequest() {
+      if (!wlWanted() || !wlSupported() || document.hidden) return;
+      if (wlSentinel && !wlSentinel.released) return;
+      try {
+        wlSentinel = await navigator.wakeLock.request('screen');
+        wlSentinel.addEventListener('release', () => { wlRender(); });
+      } catch (e) { wlSentinel = null; }
+      wlRender();
+    }
+    function wlToggle() {
+      const on = wlWanted();
+      try { localStorage.setItem('ciro_wakelock_off', on ? '1' : '0'); } catch (e) {}
+      if (on) { if (wlSentinel) { try { wlSentinel.release(); } catch (e) {} wlSentinel = null; } }
+      else wlRequest();
+      wlRender();
+      showToast(on ? 'Lo schermo può spegnersi' : 'Schermo sempre acceso');
+    }
+    function wlRender() {
+      const b = document.getElementById('wl-badge');
+      if (!b) return;
+      const active = wlSentinel && !wlSentinel.released;
+      let txt, cls;
+      if (!wlSupported()) { txt = '☀️ Non supportato'; cls = 'bg-tactical-800 text-slate-500 border-tactical-700'; }
+      else if (!wlWanted()) { txt = '🌙 Schermo normale'; cls = 'bg-tactical-800 text-slate-400 border-tactical-700'; }
+      else if (active) { txt = '☀️ Schermo sempre acceso'; cls = 'bg-amber-500/20 text-amber-300 border-amber-500/40'; }
+      else { txt = '☀️ Tocca per attivare'; cls = 'bg-tactical-800 text-amber-300 border-amber-500/40'; }
+      b.textContent = txt;
+      b.className = 'text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border shrink-0 ' + cls;
+    }
+    // Quando si torna all'app, ridisegna subito tutti i timer con il tempo reale
+    function refreshTimersNow() {
+      try { if (gpRunning) gpTick(); } catch (e) {}
+      try { if (cdRunning) cdTick(); } catch (e) {}
+      try { if (swInRecovery && swRecRemaining > 0 && swRecEnd) swRecTick(); } catch (e) {}
+      try { if (swRunning) { swElapsed = Date.now() - swStartTime; const d = document.getElementById('stopwatch-display'); if (d) d.textContent = formatStopwatch(swElapsed); } } catch (e) {}
     }
 
     function toggleStopwatch() {
@@ -4477,19 +4601,21 @@ service cloud.firestore {
       swInRecovery = true;
       swRecDurationSec = parseInt(document.getElementById('sw-rec-seconds-select')?.value || '120', 10) || 120;
       swRecRemaining = swRecDurationSec;
+      swRecEnd = Date.now() + swRecDurationSec * 1000;
       const box = document.getElementById('stopwatch-recovery-box');
       if (box) box.classList.remove('hidden');
       clearInterval(swRecInterval);
-      swRecInterval = setInterval(() => {
-        swRecRemaining--;
-        const sec = Math.max(0, swRecRemaining);
-        const disp = document.getElementById('sw-rec-display');
-        if (disp) disp.textContent = `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`;
-        if (swRecRemaining <= 0) {
-          clearInterval(swRecInterval);
-          playBeep(1200, 0.25, 2);
-        }
-      }, 1000);
+      swRecInterval = setInterval(swRecTick, 200);
+    }
+    function swRecTick() {
+      swRecRemaining = Math.max(0, (swRecEnd - Date.now()) / 1000);
+      const sec = Math.ceil(swRecRemaining - 0.0001);
+      const disp = document.getElementById('sw-rec-display');
+      if (disp) disp.textContent = `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`;
+      if (swRecRemaining <= 0) {
+        clearInterval(swRecInterval);
+        playBeep(1200, 0.25, 2);
+      }
     }
 
     function changeSwRecoveryMode(val) { swRecMode = val; }
@@ -4526,35 +4652,37 @@ service cloud.firestore {
 
     function clearLaps() { swLaps = []; renderLapsList(); }
 
-    let cdInterval = null, cdRemaining = 0, cdRunning = false;
+    let cdInterval = null, cdRemaining = 0, cdRunning = false, cdEnd = 0;
     function startCountdown(seconds, label, mode) {
       clearInterval(cdInterval);
       cdRemaining = seconds;
       cdRunning = true;
+      cdEnd = Date.now() + seconds * 1000;
       document.getElementById('cd-label').textContent = label;
       const cdBox = document.getElementById('cd-box'), cdBadge = document.getElementById('cd-mode-badge');
       if (cdBox) cdBox.className = `bg-tactical-950 border-2 ${mode === 'passive' ? 'border-rose-500/60' : (mode === 'active' ? 'border-emerald-500/60' : 'border-amber-500/50')} rounded-2xl p-6 text-center transition-colors`;
       if (cdBadge) cdBadge.textContent = mode === 'passive' ? '🛑 Recupero passivo' : (mode === 'active' ? '🔄 Recupero attivo' : '🔥 Lavoro');
       updateCountdownDisplay();
-      cdInterval = setInterval(() => {
-        if (!cdRunning) return;
-        cdRemaining--;
-        updateCountdownDisplay();
-        if (cdRemaining <= 0) {
-          clearInterval(cdInterval);
-          cdRunning = false;
-          document.getElementById('cd-label').textContent = '✅ TEMPO TERMINATO!';
-          playBeep(1100, 0.25, 3);
-        }
-      }, 1000);
+      cdInterval = setInterval(cdTick, 200);
+    }
+    function cdTick() {
+      if (!cdRunning) return;
+      cdRemaining = Math.max(0, (cdEnd - Date.now()) / 1000);
+      updateCountdownDisplay();
+      if (cdRemaining <= 0) {
+        clearInterval(cdInterval);
+        cdRunning = false;
+        document.getElementById('cd-label').textContent = '✅ TEMPO TERMINATO!';
+        playBeep(1100, 0.25, 3);
+      }
     }
 
     function updateCountdownDisplay() {
-      const s = Math.max(0, cdRemaining);
+      const s = Math.ceil(Math.max(0, cdRemaining) - 0.0001);
       const disp = document.getElementById('cd-display');
       if (disp) disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
     }
-    function toggleCountdown() { cdRunning = !cdRunning; }
+    function toggleCountdown() { if (cdRunning) { cdRemaining = Math.max(0, (cdEnd - Date.now()) / 1000); cdRunning = false; } else if (cdRemaining > 0) { cdEnd = Date.now() + cdRemaining * 1000; cdRunning = true; } }
     function stopCountdown() { clearInterval(cdInterval); cdRunning = false; cdRemaining = 0; updateCountdownDisplay(); const b = document.getElementById('cd-mode-badge'); if (b) b.textContent = 'In attesa'; }
 
     // CONFIGURATORE PARAMETRI BANDO CON TUTTE LE PROVE E AGGIUNTA ESERCIZI PERSONALIZZATI
@@ -5168,8 +5296,16 @@ service cloud.firestore {
         startAutoSync();
       }
       document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          refreshTimersNow();
+          wlRequest();
+        }
         if (!document.hidden && state.firebaseConfig && state.firebaseConfig.projectId) syncCycle({ quiet: false });
       });
+      window.addEventListener('pageshow', () => { refreshTimersNow(); wlRequest(); });
+      window.addEventListener('focus', refreshTimersNow);
+      ['click', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => wlRequest(), { passive: true }));
+      wlRender(); wlRequest();
       window.addEventListener('hashchange', () => applyCloudLinkFromHash());
       window.addEventListener('online', () => { if (state.firebaseConfig) syncCycle({ quiet: false }); });
       window.addEventListener('offline', () => { if (state.firebaseConfig) setSyncStatus('offline'); });
