@@ -829,16 +829,16 @@ service cloud.firestore {
   </nav>
 
   <!-- MODALE CREA / MODIFICA SCHEDA ALLIEVO (COGNOME PRIMA DEL NOME) -->
-  <div id="athlete-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-tactical-900 border border-tactical-700 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="p-4 border-b border-tactical-700 flex items-center justify-between">
+  <div id="athlete-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-6">
+    <div class="bg-tactical-900 border border-tactical-700 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col" style="max-height:96vh;max-height:96dvh">
+      <div class="p-3 sm:p-4 border-b border-tactical-700 flex items-center justify-between gap-2 shrink-0">
         <div>
           <h3 id="athlete-modal-title" class="text-base font-black text-amber-400 uppercase">🧑‍🎓 Scheda Personale Allievo</h3>
           <p class="text-xs text-slate-400">Inserisci cognome e nome, i concorsi (anche più di uno) e risultati/date delle prove di ognuno.</p>
         </div>
-        <button onclick="closeAthleteModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
+        <button onclick="closeAthleteModal()" class="w-8 h-8 shrink-0 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
-      <div class="p-4 space-y-3 text-xs">
+      <div id="athlete-modal-body" class="p-3 sm:p-4 space-y-3 text-xs overflow-y-auto flex-1">
         <input type="hidden" id="ath-edit-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -850,22 +850,23 @@ service cloud.firestore {
             <input type="text" id="ath-name" placeholder="Es. Marco" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none focus:border-amber-500" />
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold text-slate-300 mb-1">Sesso</label>
-            <select id="ath-gender" onchange="updateAthleteAgeAndHrPreview(); harvestAthleteDraft(); renderAthleteEventLevelsInputs()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none">
-              <option value="male">🔵 Maschio</option>
-              <option value="female">🌸 Femmina</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">Data di Nascita</label>
-              <input type="date" id="ath-birthdate" onchange="updateAthleteAgeAndHrPreview()" oninput="updateAthleteAgeAndHrPreview()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-2.5 py-2 text-white font-mono text-xs font-bold outline-none focus:border-amber-500" />
+        <div>
+          <label class="block font-bold text-slate-300 mb-1">Sesso</label>
+          <select id="ath-gender" onchange="updateAthleteAgeAndHrPreview(); harvestAthleteDraft(); renderAthleteEventLevelsInputs()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-bold outline-none">
+            <option value="male">🔵 Maschio</option>
+            <option value="female">🌸 Femmina</option>
+          </select>
+        </div>
+        <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
+          <div class="font-black text-amber-400 uppercase text-[11px]">🎂 Data di nascita ed età</div>
+          <div class="grid grid-cols-5 gap-2">
+            <div class="col-span-3 min-w-0">
+              <label class="block font-bold text-slate-300 mb-1">Data di nascita</label>
+              <input type="date" id="ath-birthdate" onchange="updateAthleteAgeAndHrPreview()" oninput="updateAthleteAgeAndHrPreview()" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-xl px-2 py-2 text-white font-mono text-xs font-bold outline-none focus:border-amber-500" />
             </div>
-            <div>
+            <div class="col-span-2 min-w-0">
               <label class="block font-bold text-slate-300 mb-1">Età (anni)</label>
-              <input type="number" id="ath-age" min="14" max="65" placeholder="Es. 22" oninput="handleManualAgeInput()" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white font-mono font-bold outline-none focus:border-amber-500" />
+              <input type="number" id="ath-age" min="14" max="65" inputmode="numeric" placeholder="Es. 22" oninput="handleManualAgeInput()" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-xl px-2.5 py-2 text-white font-mono font-bold outline-none focus:border-amber-500" />
             </div>
           </div>
         </div>
@@ -901,7 +902,7 @@ service cloud.firestore {
           <textarea id="ath-notes" rows="2" placeholder="Es. Parte da zero trazioni (Step 1), buon ritmo sulla corsa, curare stacco salto in alto..." class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-white outline-none focus:border-amber-500"></textarea>
         </div>
       </div>
-      <div class="p-4 border-t border-tactical-700 flex justify-end gap-2">
+      <div class="p-3 sm:p-4 border-t border-tactical-700 flex justify-end gap-2 bg-tactical-900 shrink-0">
         <button onclick="closeAthleteModal()" class="btn-press px-4 py-2 rounded-xl bg-tactical-800 text-slate-300 text-xs font-bold">Annulla</button>
         <button onclick="saveAthlete()" class="btn-press px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-tactical-950 text-xs font-black">Salva Allievo</button>
       </div>
@@ -4738,6 +4739,8 @@ service cloud.firestore {
       const sel = state.athletes.find(a => a.id === state.selectedAthleteId) || filtered[0];
       const contestsOfSel = athleteContests(sel);
       const multi = contestsOfSel.length > 1;
+      const liveAge = (sel.birthdate && calculateAgeFromBirthdate(sel.birthdate)) || sel.age || '';
+      const liveFc = liveAge && liveAge >= 14 && liveAge <= 80 ? 220 - liveAge : (sel.fcMax || '');
       const contestBlocks = contestsOfSel.map(c => {
         const bucket = athleteBucket(sel, c.id);
         return `
@@ -4752,7 +4755,7 @@ service cloud.firestore {
                 return `
                   <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="font-bold text-slate-200 truncate">${escapeHtml(item.label)}</div>
+                      <div class="font-bold text-slate-200 leading-tight">${escapeHtml(item.label)}</div>
                       ${ref ? `<div class="text-[10px] text-sky-300 font-mono">${escapeHtml(ref)}</div>` : ''}
                     </div>
                     <div class="text-right font-mono shrink-0">
@@ -4772,16 +4775,29 @@ service cloud.firestore {
             <div>
               <h3 class="text-base font-black text-white">${sel.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(formatSurnameFirst(sel))}</h3>
               <div class="text-slate-400">${multi ? 'Concorsi' : 'Concorso'}: <strong class="text-slate-200">${contestsOfSel.map(c => escapeHtml(c.name)).join(' • ')}</strong></div>
-              <div class="text-[11px] text-slate-300 mt-0.5 font-mono">
-                ${sel.birthdate ? `Nascita: ${escapeHtml(formatItalianDate(sel.birthdate))} • ` : ''}${sel.age ? `Età: <strong>${sel.age} anni</strong>` : ''}${sel.fcMax ? ` • FC Max: <strong class="text-rose-400">${sel.fcMax} BPM</strong>` : ''}
-              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
               <button onclick="sendAthleteCardToWhatsApp('${sel.id}')" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 rounded-xl shadow">📲 WhatsApp</button>
               <button onclick="openTestModal('${sel.id}')" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black px-3 py-1.5 rounded-xl">+ Nuovo Test</button>
               <button onclick="openAthleteModal('${sel.id}')" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-400 px-3 py-1.5 rounded-xl font-bold border border-tactical-700">✏️ Modifica</button>
               <button onclick="deleteAthlete('${sel.id}')" class="btn-press bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 px-3 py-1.5 rounded-xl font-bold border border-rose-500/30">🗑️</button>
             </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-2.5 py-2">
+              <div class="text-[10px] font-black text-slate-400 uppercase">🎂 Nascita</div>
+              <div class="font-mono font-bold text-white text-[12px]">${sel.birthdate ? escapeHtml(formatItalianDate(sel.birthdate)) : '<span class="text-slate-500">non inserita</span>'}</div>
+            </div>
+            <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-2.5 py-2">
+              <div class="text-[10px] font-black text-slate-400 uppercase">Età</div>
+              <div class="font-mono font-bold text-white text-[12px]">${liveAge ? liveAge + ' anni' : '<span class="text-slate-500">—</span>'}</div>
+            </div>
+            <div class="bg-rose-950/30 border border-rose-500/30 rounded-xl px-2.5 py-2">
+              <div class="text-[10px] font-black text-rose-400 uppercase">❤️ FC Max</div>
+              <div class="font-mono font-bold text-white text-[12px]">${liveFc ? liveFc + ' BPM' : '<span class="text-slate-500">—</span>'}</div>
+            </div>
+            ${liveFc ? `<div class="col-span-3 text-[11px] text-slate-300 font-mono bg-tactical-950 border border-tactical-800 rounded-xl px-2.5 py-1.5">Fondo (65–75%): <strong class="text-emerald-300">${Math.round(liveFc * 0.65)}–${Math.round(liveFc * 0.75)}</strong> • Soglia (85–90%): <strong class="text-amber-300">${Math.round(liveFc * 0.85)}–${Math.round(liveFc * 0.90)}</strong> BPM</div>` : `<div class="col-span-3 text-[11px] text-amber-300">Inserisci data di nascita (✏️ Modifica) per calcolare la frequenza cardiaca.</div>`}
           </div>
 
           ${contestBlocks}
@@ -4832,7 +4848,9 @@ service cloud.firestore {
         const aText = a.age ? `${a.age} anni` : '';
         lines.push(`🎂 *Età:* ${[bText, aText].filter(Boolean).join(' • ')}`);
       }
-      if (a.fcMax) lines.push(`❤️ *FC Max:* ${a.fcMax} BPM`);
+      const _la = (a.birthdate && calculateAgeFromBirthdate(a.birthdate)) || a.age || '';
+      const _fc = _la && _la >= 14 && _la <= 80 ? 220 - _la : (a.fcMax || '');
+      if (_fc) lines.push(`❤️ *FC Max:* ${_fc} BPM (Fondo ${Math.round(_fc * 0.65)}-${Math.round(_fc * 0.75)} • Soglia ${Math.round(_fc * 0.85)}-${Math.round(_fc * 0.90)})`);
       lines.push(`🎯 *${cs.length > 1 ? 'Concorsi' : 'Concorso'}:* ${cs.map(c => c.name).join(' + ')}`);
       cs.forEach(c => {
         const bucket = athleteBucket(a, c.id);
@@ -4922,11 +4940,15 @@ service cloud.firestore {
     function renderAthleteContestChecks() {
       const box = document.getElementById('ath-contests-box');
       if (!box) return;
-      box.innerHTML = state.contests.map(c => `
-        <label class="flex items-center gap-2 bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 cursor-pointer">
-          <input type="checkbox" value="${escapeHtml(c.id)}" ${draftAthleteContests.includes(c.id) ? 'checked' : ''} onchange="handleAthleteContestChange()" class="w-4 h-4 accent-amber-500" />
-          <span class="font-bold text-slate-200 text-xs">${escapeHtml(c.name)}</span>
-        </label>`).join('');
+      box.className = 'flex flex-wrap gap-1.5';
+      box.innerHTML = state.contests.map(c => {
+        const on = draftAthleteContests.includes(c.id);
+        return `
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" value="${escapeHtml(c.id)}" ${on ? 'checked' : ''} onchange="handleAthleteContestChange()" class="sr-only peer" />
+          <span class="inline-block px-3 py-1.5 rounded-full border text-[11px] font-bold leading-tight peer-checked:bg-amber-500 peer-checked:text-tactical-950 peer-checked:border-amber-400 bg-tactical-950 text-slate-300 border-tactical-700">${on ? '✓ ' : ''}${escapeHtml(c.name)}</span>
+        </label>`;
+      }).join('');
     }
 
     function handleAthleteContestChange() {
@@ -4951,17 +4973,17 @@ service cloud.firestore {
         if (!c) return '';
         const d = draftAthleteBy[cid] || { res: {}, dates: {} };
         const rows = contestEventItems(c).map(item => {
-          const ph = item.unit === 'time' ? 'Es. 4:15 oppure Da rilevare' : item.unit === 's' ? 'Es. 24.5" oppure Da rilevare' : item.unit === 'cm' ? 'Es. 120 cm oppure Da rilevare' : 'Es. 6 rep oppure Da rilevare';
+          const ph = item.unit === 'time' ? 'Es. 4:15' : item.unit === 's' ? 'Es. 24.5"' : item.unit === 'cm' ? 'Es. 120 cm' : 'Es. 6 rep';
           const ref = refText(item, gender);
           const key = `${cid}|${item.key}`;
           return `
-            <div class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-              <div class="sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}${ref ? `<div class="text-[10px] text-sky-300 font-mono font-normal">${escapeHtml(ref)}</div>` : ''}</div>
-              <div class="sm:col-span-4">
-                <input type="text" data-ev-res="${escapeHtml(key)}" value="${escapeHtml(d.res[item.key] || '')}" placeholder="${escapeHtml(ph)}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
+            <div class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-5 sm:grid-cols-12 gap-2 items-center">
+              <div class="col-span-5 sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}${ref ? `<div class="text-[10px] text-sky-300 font-mono font-normal">${escapeHtml(ref)}</div>` : ''}</div>
+              <div class="col-span-3 sm:col-span-4 min-w-0">
+                <input type="text" data-ev-res="${escapeHtml(key)}" value="${escapeHtml(d.res[item.key] || '')}" placeholder="${escapeHtml(ph)}" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
               </div>
-              <div class="sm:col-span-3">
-                <input type="date" data-ev-date="${escapeHtml(key)}" value="${escapeHtml(d.dates[item.key] || '')}" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1.5 text-slate-300 font-mono text-[11px] outline-none focus:border-amber-500" />
+              <div class="col-span-2 sm:col-span-3 min-w-0">
+                <input type="date" data-ev-date="${escapeHtml(key)}" value="${escapeHtml(d.dates[item.key] || '')}" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-1.5 py-1.5 text-slate-300 font-mono text-[10px] outline-none focus:border-amber-500" />
               </div>
             </div>`;
         }).join('');
@@ -4994,6 +5016,7 @@ service cloud.firestore {
       updateAthleteAgeAndHrPreview();
 
       m.classList.remove('hidden'); m.classList.add('flex');
+      const body = document.getElementById('athlete-modal-body'); if (body) body.scrollTop = 0;
     }
 
     function closeAthleteModal() { const m = document.getElementById('athlete-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
