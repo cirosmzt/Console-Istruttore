@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.0)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -522,6 +522,11 @@ service cloud.firestore {
               </div>
             </div>
 
+            <div class="bg-tactical-950 border border-tactical-700 rounded-2xl p-3 mb-3 flex items-center gap-2">
+              <span class="text-[11px] font-black uppercase text-slate-400 shrink-0">Prova</span>
+              <select id="sw-event-select" onchange="setSwEvent(this.value)" class="flex-1 min-w-0 bg-tactical-900 border border-tactical-700 rounded-lg px-2 py-2 text-xs text-slate-100 font-sans outline-none"></select>
+              <button id="sw-add-entry-btn" onclick="addManualEntry()" class="hidden btn-press shrink-0 px-2.5 py-2 rounded-lg bg-sky-700 hover:bg-sky-600 text-white text-[11px] font-black font-sans">➕ Allievo</button>
+            </div>
             <div class="bg-tactical-950 border border-tactical-700 rounded-2xl p-4 text-center">
               <div id="stopwatch-display" class="font-mono text-5xl sm:text-6xl font-black tracking-tight text-white">00:00.0</div>
               <div id="stopwatch-split-display" class="font-mono text-2xl sm:text-3xl font-black tracking-tight text-slate-400 mt-1">00:00.00</div>
@@ -572,7 +577,7 @@ service cloud.firestore {
               </span>
             </div>
             <div id="laps-list" class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 max-h-96 overflow-y-auto space-y-1.5 text-xs font-mono">
-              <div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi.</div>
+              <div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>
             </div>
           </div>
         </div>
@@ -1041,7 +1046,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '4.0';
+    const APP_VERSION = '4.1';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -2754,6 +2759,7 @@ service cloud.firestore {
       }
       sel.innerHTML = html;
       sel.value = state.activeContestId;
+      try { renderSwEventSelect(); } catch (e) {}
     }
 
     // ===== Tempo limite delle ripetute: per maschi, femmine o tutti =====
@@ -3569,6 +3575,7 @@ service cloud.firestore {
             : 'nav-btn btn-press py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white transition';
         }
       });
+      if (tabName === 'timer') { try { renderSwEventSelect(); renderLapsList(); } catch (e) {} }
       if (tabName === 'allievi') renderAthletesTab();
       else if (tabName === 'schede') renderSchedeTab();
       else if (tabName === 'pista') renderPistaTab();
@@ -4834,16 +4841,16 @@ service cloud.firestore {
       if (sp) sp.textContent = formatCs(Math.max(0, swElapsed - swLastTotal()));
     }
 
-    function recordLap(silent) {
+    function recordLap(silent, manual) {
       if (swRunning) swElapsed = Date.now() - swStartTime;
-      if (swElapsed === 0) return;
+      if (swElapsed === 0 && !manual) return;
       const c = getActiveContest();
       const lapNum = swLaps.length + 1;
       const distCovered = Math.min(c.runDistance, lapNum * state.trackLength);
       const mDiffSec = Math.round(swElapsed / 1000 - (c.run.mMin / c.runDistance) * distCovered);
       const fDiffSec = Math.round(swElapsed / 1000 - (c.run.fMin / c.runDistance) * distCovered);
-      const splitMs = swElapsed - swLastTotal();
-      swLaps.unshift({ lapNum, distCovered, totalMs: swElapsed, splitMs, mDiffSec, fDiffSec, athleteId: '', saved: false, day: localDateISO() });
+      const splitMs = Math.max(0, swElapsed - swLastTotal());
+      swLaps.unshift({ lapNum, distCovered, totalMs: swElapsed, splitMs, mDiffSec, fDiffSec, athleteId: '', saved: false, value: '', day: localDateISO() });
       if (!silent) playBeep(1000, 0.12, 1);
       swUpdateDisplay();
       renderLapsList();
@@ -4860,30 +4867,69 @@ service cloud.firestore {
     function localDateISO(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+    // ---- Prova scelta nel cronometro (Corsa, Nuoto, Burpees, Piegamenti, Trazioni...) ----
+    let swEvent = 'run';
+    function swEventItem() {
+      const items = contestEventItems(getActiveContest());
+      return items.find(i => i.key === swEvent) || items[0];
+    }
+    function swIsCount() { const it = swEventItem(); return !!it && (it.unit === 'rep' || it.unit === 'cm'); }
+    function renderSwEventSelect() {
+      const sel = document.getElementById('sw-event-select');
+      if (!sel) return;
+      const items = contestEventItems(getActiveContest());
+      if (!items.some(i => i.key === swEvent)) swEvent = 'run';
+      sel.innerHTML = items.map(i => `<option value="${escapeHtml(i.key)}" ${i.key === swEvent ? 'selected' : ''}>${escapeHtml(i.label)}</option>`).join('');
+      const b = document.getElementById('sw-add-entry-btn');
+      if (b) b.classList.toggle('hidden', !swIsCount());
+    }
+    function setSwEvent(k) { swEvent = k; renderSwEventSelect(); renderLapsList(); }
+    function addManualEntry() { recordLap(true, true); }
+    function setLapValue(lapNum, v) {
+      const l = swLaps.find(x => x.lapNum === lapNum);
+      if (l) { l.value = v; l.saved = false; }
+    }
+    function swTargetContest(a, key) {
+      const cs = athleteContests(a);
+      const act = cs.find(c => c.id === state.activeContestId);
+      if (act) return act;
+      return cs.find(c => contestEventItems(c).some(i => i.key === key)) || cs[0];
+    }
+    function swResultValue(l, item) {
+      if (item.unit === 'rep' || item.unit === 'cm') {
+        const n = parseFloat(String(l.value).replace(',', '.'));
+        return (isFinite(n) && n >= 0 && String(l.value).trim() !== '') ? String(n) : '';
+      }
+      if (item.unit === 's') return `${(Math.round(l.totalMs / 10) / 100).toFixed(2)}"`;
+      return lapTimeText(l.totalMs);
+    }
     function saveLapToAthlete(lapNum, quiet) {
       const l = swLaps.find(x => x.lapNum === lapNum);
       if (!l || !l.athleteId) return false;
       const a = state.athletes.find(x => x.id === l.athleteId);
       if (!a) return false;
-      const cs = athleteContests(a);
-      const target = cs.find(c => c.id === state.activeContestId) || cs[0];
-      const val = lapTimeText(l.totalMs);
+      const key = swEventItem().key;
+      const target = swTargetContest(a, key);
+      const item = contestEventItems(target).find(i => i.key === key) || swEventItem();
+      const val = swResultValue(l, item);
+      if (!val) { if (!quiet) showToast('Scrivi prima il numero ottenuto', 'warning'); return false; }
       const day = l.day || localDateISO();
       a.tests = a.tests || [];
-      a.tests.unshift({ id: 'tst_' + Date.now() + '_' + lapNum, date: day, contestId: target.id, eventKey: 'run', displayValue: val, notes: 'Rilevato con il cronometro' });
+      a.tests.unshift({ id: 'tst_' + Date.now() + '_' + lapNum, date: day, contestId: target.id, eventKey: key, displayValue: val, notes: 'Rilevato con il cronometro' });
       const bucket = athleteBucket(a, target.id);
-      bucket.res.run = val;
-      bucket.dates.run = day;
+      bucket.res[key] = val;
+      bucket.dates[key] = day;
       l.saved = true;
       saveToStorage(true);
       renderLapsList();
-      if (!quiet) showToast(`✅ ${formatSurnameFirst(a)}: ${val} salvato in Corsa (${target.name})`);
+      if (!quiet) showToast(`✅ ${formatSurnameFirst(a)}: ${val} salvato in ${item.label} (${target.name})`);
       return true;
     }
     function saveAllLapsToAthletes() {
-      const todo = swLaps.filter(l => l.athleteId && !l.saved).map(l => l.lapNum);
+      let todo = swLaps.filter(l => l.athleteId && !l.saved).map(l => l.lapNum);
       if (!todo.length) { showToast('Scegli prima l\'allievo su almeno un tempo', 'warning'); return; }
-      todo.forEach(n => saveLapToAthlete(n, true));
+      todo = todo.filter(n => saveLapToAthlete(n, true));
+      if (!todo.length) { showToast('Scrivi prima il numero ottenuto', 'warning'); return; }
       if (typeof renderAthletesTab === 'function') renderAthletesTab();
       showToast(`✅ ${todo.length} temp${todo.length === 1 ? 'o salvato' : 'i salvati'} nelle schede degli allievi`);
     }
@@ -4913,12 +4959,13 @@ service cloud.firestore {
       const listEl = document.getElementById('laps-list');
       if (!listEl) return;
       if (!swLaps.length) {
-        listEl.innerHTML = `<div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi.</div>`;
+        listEl.innerHTML = `<div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>`;
         return;
       }
       const splits = swLaps.map(l => l.splitMs);
       const best = Math.min(...splits), worst = Math.max(...splits);
       const many = swLaps.length >= 2;
+      const count = swIsCount();
       const athletes = [...state.athletes].sort((a, b) => formatSurnameFirst(a).localeCompare(formatSurnameFirst(b), 'it'));
       const opts = (sel) => `<option value="">— allievo —</option>` + athletes.map(a => `<option value="${escapeHtml(a.id)}" ${a.id === sel ? 'selected' : ''}>${escapeHtml(formatSurnameFirst(a))}</option>`).join('');
       listEl.innerHTML = `
@@ -4935,6 +4982,7 @@ service cloud.firestore {
           </div>
           <div class="flex items-center gap-2">
             <select onchange="setLapAthlete(${l.lapNum}, this.value)" class="flex-1 min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200 font-sans outline-none">${opts(l.athleteId)}</select>
+            ${count ? `<input type="number" inputmode="decimal" min="0" placeholder="${swEventItem().unit === 'cm' ? 'cm' : 'n°'}" value="${escapeHtml(String(l.value ?? ''))}" ${l.saved ? 'disabled' : ''} oninput="setLapValue(${l.lapNum}, this.value)" class="w-16 shrink-0 bg-tactical-950 border border-sky-600/60 rounded-lg px-2 py-1.5 text-center text-sm text-white font-black font-sans outline-none">` : ''}
             ${l.athleteId ? (l.saved
               ? `<span class="shrink-0 px-2 py-1.5 rounded-lg bg-emerald-900/50 border border-emerald-500/50 text-emerald-300 text-[11px] font-black font-sans">✅ Nella scheda</span>`
               : `<button onclick="saveLapToAthlete(${l.lapNum})" class="btn-press shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black font-sans">💾 Salva in scheda</button>`) : ''}
@@ -5309,11 +5357,30 @@ service cloud.firestore {
                   <span class="text-slate-400 ml-1.5">• ${escapeHtml(formatItalianDate(t.date))}</span>
                   ${t.notes ? `<div class="text-slate-400 mt-0.5">${escapeHtml(t.notes)}</div>` : ''}
                 </div>
+                <button onclick="deleteAthleteTest('${escapeHtml(sel.id)}','${escapeHtml(t.id)}')" title="Cancella" class="btn-press shrink-0 w-9 h-9 rounded-lg bg-rose-900/40 border border-rose-500/40 text-rose-300 text-base">🗑</button>
               </div>
             `).join('') || `<div class="text-slate-500">Nessun test registrato.</div>`}
           </div>
         </div>
       `;
+    }
+
+    function deleteAthleteTest(athleteId, testId) {
+      const a = state.athletes.find(x => x.id === athleteId);
+      if (!a || !a.tests) return;
+      const t = a.tests.find(x => x.id === testId);
+      if (!t) return;
+      if (!confirm(`Cancellare questo test?\n${t.displayValue} (${testEventLabel(t)}) del ${formatItalianDate(t.date)}`)) return;
+      a.tests = a.tests.filter(x => x.id !== testId);
+      const b = athleteBucket(a, t.contestId);
+      if (b && b.res && b.res[t.eventKey] === t.displayValue) {
+        const prev = a.tests.find(x => x.contestId === t.contestId && x.eventKey === t.eventKey);
+        if (prev) { b.res[t.eventKey] = prev.displayValue; if (b.dates) b.dates[t.eventKey] = prev.date; }
+        else { delete b.res[t.eventKey]; if (b.dates) delete b.dates[t.eventKey]; }
+      }
+      saveToStorage(true);
+      renderAthletesTab();
+      showToast('Test cancellato');
     }
 
     function testContestName(t) {
