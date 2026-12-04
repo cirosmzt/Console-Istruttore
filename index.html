@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.3)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,6 +192,31 @@ service cloud.firestore {
             <button onclick="saveFirebaseConfig()" class="btn-press px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black">💾 Salva &amp; Connetti</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="word-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto no-print">
+    <div class="bg-tactical-900 border border-sky-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-sky-950/30">
+        <div>
+          <h3 class="text-sm sm:text-base font-black text-sky-300 uppercase">📄 File Word — Schede Allievi</h3>
+          <p class="text-xs text-slate-300">Scegli gli allievi: ogni scheda va su una pagina.</p>
+        </div>
+        <button onclick="closeWordModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="flex items-center gap-2">
+          <button onclick="wordSelectAll(true)" class="btn-press px-3 py-2 rounded-lg bg-tactical-800 border border-tactical-700 text-slate-200 font-bold">✔ Tutti</button>
+          <button onclick="wordSelectAll(false)" class="btn-press px-3 py-2 rounded-lg bg-tactical-800 border border-tactical-700 text-slate-200 font-bold">✖ Nessuno</button>
+          <span id="word-count" class="ml-auto font-mono font-bold text-sky-300"></span>
+        </div>
+        <div id="word-athletes" class="max-h-72 overflow-y-auto space-y-1.5"></div>
+        <label class="flex items-center gap-2 bg-amber-950/30 border border-amber-500/40 rounded-xl px-3 py-2 cursor-pointer font-bold text-amber-200">
+          <input type="checkbox" id="word-notes-check" class="w-4 h-4 accent-amber-500" />
+          <span>📝 Includi le note scritte degli allievi</span>
+        </label>
+        <button onclick="createWordFile()" class="w-full btn-press py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm uppercase tracking-wide">📄 Crea file Word</button>
       </div>
     </div>
   </div>
@@ -494,8 +519,8 @@ service cloud.firestore {
         <div class="card-tactical p-5 flex flex-col justify-between space-y-5">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⏱️ Cronometro Semplice / Pista &amp; Intertempi</span>
-              <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">⏱️ Cronometro Semplice Test</span>
+              <div id="sw-run-opts" class="flex flex-wrap items-center gap-1.5">
                 <select id="sw-track-select" onchange="setTrackLength(parseInt(this.value, 10))" class="bg-tactical-800 border border-tactical-700 text-amber-300 font-mono font-bold text-xs rounded-lg px-2 py-1 outline-none">
                   <option value="200">200m</option>
                   <option value="250" selected>250m</option>
@@ -537,6 +562,10 @@ service cloud.firestore {
                 <div class="flex items-center justify-between gap-2">
                   <span id="sw-rec-label" class="text-[11px] font-black uppercase text-rose-300">🛑 RECUPERO IN CORSO</span>
                   <span id="sw-rec-display" class="font-mono text-2xl sm:text-3xl font-black text-rose-300">02:00</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="adjustSwRecovery(-5)" class="btn-press py-2 rounded-lg bg-tactical-800 border border-rose-500/40 text-rose-200 font-black text-sm">− 5 s</button>
+                  <button onclick="adjustSwRecovery(5)" class="btn-press py-2 rounded-lg bg-tactical-800 border border-emerald-500/40 text-emerald-200 font-black text-sm">+ 5 s</button>
                 </div>
                 <button onclick="endRecoveryAndStartNextLap()" class="w-full btn-press py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider">
                   ▶ CHIUDI RECUPERO &amp; AVVIA GIRO/SERIE #<span id="sw-next-lap-num">2</span>
@@ -592,6 +621,10 @@ service cloud.firestore {
             <div id="cd-label" class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-1">SELEZIONA UN TIMER RAPIDO</div>
             <div id="cd-display" class="font-mono text-5xl sm:text-6xl font-black text-white">00:00</div>
             <div class="mt-3 flex justify-center gap-2">
+              <button onclick="adjustCountdown(-5)" class="btn-press px-4 py-2 rounded-xl bg-tactical-800 text-rose-200 font-black text-sm border border-rose-500/40">− 5 s</button>
+              <button onclick="adjustCountdown(5)" class="btn-press px-4 py-2 rounded-xl bg-tactical-800 text-emerald-200 font-black text-sm border border-emerald-500/40">+ 5 s</button>
+            </div>
+            <div class="mt-2 flex justify-center gap-2">
               <button onclick="toggleCountdown()" id="cd-toggle-btn" class="btn-press px-5 py-2 rounded-xl bg-amber-500 text-tactical-950 font-black text-xs uppercase">Pausa / Riprendi</button>
               <button onclick="stopCountdown()" class="btn-press px-4 py-2 rounded-xl bg-tactical-800 text-slate-300 font-bold text-xs uppercase border border-tactical-700">Stop</button>
             </div>
@@ -708,6 +741,9 @@ service cloud.firestore {
           </select>
           <button onclick="toggleBackupCsvDrawer()" id="backup-csv-toggle-btn" class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 font-extrabold text-xs px-3 py-2 rounded-xl">
             💾 Backup &amp; CSV ▼
+          </button>
+          <button onclick="openWordModal()" class="btn-press bg-sky-700 hover:bg-sky-600 border border-sky-400/50 text-white font-extrabold text-xs px-3 py-2 rounded-xl">
+            📄 File Word
           </button>
           <button onclick="openAthleteModal()" class="btn-press bg-amber-500 hover:bg-amber-400 text-tactical-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-lg">
             + Nuovo Allievo
@@ -1050,7 +1086,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '4.3';
+    const APP_VERSION = '4.5';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -4888,6 +4924,10 @@ service cloud.firestore {
       sel.innerHTML = items.map(i => `<option value="${escapeHtml(i.key)}" ${i.key === swEvent ? 'selected' : ''}>${escapeHtml(i.label)}</option>`).join('');
       const b = document.getElementById('sw-add-entry-btn');
       if (b) b.classList.toggle('hidden', !swIsCount());
+      const isRun = swEvent === 'run';
+      document.getElementById('sw-run-opts')?.classList.toggle('hidden', !isRun);
+      document.getElementById('sw-rec-btn')?.classList.toggle('hidden', !isRun);
+      if (!isRun && swInRecovery) { clearInterval(swRecInterval); swInRecovery = false; document.getElementById('stopwatch-recovery-box')?.classList.add('hidden'); }
     }
     function setSwEvent(k) { swEvent = k; renderSwEventSelect(); renderLapsList(); }
     function addManualEntry() { recordLap(true, true); }
@@ -5023,6 +5063,24 @@ service cloud.firestore {
       }
     }
 
+    function adjustSwRecovery(delta) {
+      if (!swInRecovery) return;
+      const left = Math.max(0, (swRecEnd - Date.now()) / 1000);
+      const next = Math.max(0, left + delta);
+      swRecEnd = Date.now() + next * 1000;
+      if (next > 0) { clearInterval(swRecInterval); swRecInterval = setInterval(swRecTick, 200); }
+      swRecTick();
+    }
+    function adjustCountdown(delta) {
+      if (cdRunning) {
+        cdEnd += delta * 1000;
+        cdRemaining = Math.max(0, (cdEnd - Date.now()) / 1000);
+        if (cdRemaining <= 0) { cdTick(); return; }
+      } else if (cdRemaining > 0) {
+        cdRemaining = Math.max(0, cdRemaining + delta);
+      } else return;
+      updateCountdownDisplay();
+    }
     function changeSwRecoveryMode(val) { swRecMode = val; }
     function changeSwRecoveryDuration(val) { swRecDurationSec = parseInt(val, 10) || 120; }
     function endRecoveryAndStartNextLap() {
@@ -5413,7 +5471,7 @@ service cloud.firestore {
         return;
       }
       const u = ev.unit;
-      const inp = (field, color) => `<input type="number" inputmode="decimal" step="any" value="${ev[field] ?? ''}" oninput="setProvaRef('${field}', this.value)" class="w-full bg-tactical-900 border ${color} rounded-lg px-2 py-2.5 text-center text-lg font-black font-mono text-white outline-none">`;
+      const inp = (field, color) => `<input type="number" inputmode="decimal" step="any" value="${ev[field] ?? ''}" oninput="setProvaRef('${field}', this.value)" class="w-full bg-tactical-900 border ${color} rounded-lg px-2 py-1.5 text-center text-base font-black font-mono text-white outline-none">`;
       const hint = u === 's' ? 'Meno secondi = meglio' : 'Più è alto = meglio';
       const extra = [];
       if (provaKey === 'swim') extra.push(`<button onclick="switchTab('piscina')" class="btn-press px-3 py-2.5 rounded-xl bg-sky-800/60 border border-sky-500/50 text-sky-100 font-bold text-xs">🏊 Protocollo Piscina</button>`);
@@ -5443,8 +5501,9 @@ service cloud.firestore {
             <button onclick="openTimerFor('${escapeHtml(provaKey)}')" class="btn-press px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs">⏱️ Cronometro / Test di questa prova</button>
             ${extra.join('')}
           </div>
+          <button onclick="document.getElementById('prova-athletes-card').scrollIntoView({behavior:'smooth',block:'start'})" class="w-full btn-press py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/50 text-amber-300 font-black text-xs">👥 Vedi allievi, risultati e ＋ Test ↓</button>
         </div>
-        <div class="card-tactical p-4 sm:p-5 space-y-2">
+        <div id="prova-athletes-card" class="card-tactical p-4 sm:p-5 space-y-2">
           <div class="font-black text-slate-300 uppercase text-[11px]">👥 Allievi di questo concorso — ultimo risultato</div>
           <div id="prova-athletes" class="space-y-1.5"></div>
         </div>`;
@@ -5543,6 +5602,124 @@ service cloud.firestore {
         lines.push(`📝 *Note:* ${a.notes.trim()}`);
       }
       return lines.join('\n');
+    }
+
+    // ===== File Word cumulativo (senza librerie: zip + XML scritti a mano) =====
+    let wordSel = {};
+    function openWordModal() {
+      wordSel = {};
+      state.athletes.forEach(a => { wordSel[a.id] = a.id === state.selectedAthleteId; });
+      try { document.getElementById('word-notes-check').checked = localStorage.getItem('ciro_word_notes') === '1'; } catch (e) {}
+      renderWordList();
+      const m = document.getElementById('word-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeWordModal() { const m = document.getElementById('word-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function wordSelectAll(v) { state.athletes.forEach(a => { wordSel[a.id] = v; }); renderWordList(); }
+    function wordToggle(id, v) { wordSel[id] = v; updateWordCount(); }
+    function updateWordCount() {
+      const n = state.athletes.filter(a => wordSel[a.id]).length;
+      const el = document.getElementById('word-count'); if (el) el.textContent = `${n} di ${state.athletes.length} scelti`;
+    }
+    function renderWordList() {
+      const el = document.getElementById('word-athletes'); if (!el) return;
+      const list = [...state.athletes].sort((x, y) => formatSurnameFirst(x).localeCompare(formatSurnameFirst(y), 'it'));
+      el.innerHTML = list.map(a => `<label class="flex items-center gap-2.5 bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2.5 cursor-pointer">
+        <input type="checkbox" ${wordSel[a.id] ? 'checked' : ''} onchange="wordToggle('${escapeHtml(a.id)}', this.checked)" class="w-5 h-5 accent-sky-500">
+        <span class="font-bold text-slate-100">${a.gender === 'female' ? '🌸' : '🔵'} ${escapeHtml(formatSurnameFirst(a))}</span>
+      </label>`).join('') || '<div class="text-slate-500">Nessun allievo.</div>';
+      updateWordCount();
+    }
+    function xmlEsc(t) { return String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function wRun(text, o = {}) {
+      return `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}<w:sz w:val="${o.sz || 22}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r>`;
+    }
+    function wPara(runs, o = {}) {
+      return `<w:p><w:pPr><w:spacing w:before="${o.before || 0}" w:after="${o.after === undefined ? 80 : o.after}"/></w:pPr>${Array.isArray(runs) ? runs.join('') : runs}</w:p>`;
+    }
+    function wCell(text, w, o = {}) {
+      return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ''}</w:tcPr>${wPara(wRun(text, { b: o.b, sz: 20, color: o.color }), { after: 20 })}</w:tc>`;
+    }
+    function wTable(head, rows, widths) {
+      const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('');
+      return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((x, y) => x + y, 0)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>`
+        + `<w:tr>${head.map((h, i) => wCell(h, widths[i], { b: true, fill: 'D9E2F3' })).join('')}</w:tr>`
+        + rows.map(r => `<w:tr>${r.map((c, i) => wCell(c, widths[i], i === 1 ? { b: true } : {})).join('')}</w:tr>`).join('')
+        + `</w:tbl>`;
+    }
+    function buildAthleteWordXml(a, includeNotes) {
+      migrateAthlete(a);
+      const cs = athleteContests(a);
+      const out = [];
+      out.push(wPara(wRun('SCHEDA ALLIEVO', { b: true, sz: 20, color: '2F5496' }), { after: 20 }));
+      out.push(wPara(wRun(`${formatSurnameFirst(a)} (${a.gender === 'male' ? 'M' : 'F'})`, { b: true, sz: 36 }), { after: 120 }));
+      if (a.birthdate || a.age) {
+        const bText = a.birthdate ? `Nato/a il ${formatItalianDate(a.birthdate)}` : '';
+        const aText = a.age ? `${a.age} anni` : '';
+        out.push(wPara([wRun('Età: ', { b: true }), wRun([bText, aText].filter(Boolean).join(' • '))]));
+      }
+      const la = (a.birthdate && calculateAgeFromBirthdate(a.birthdate)) || a.age || '';
+      const fc = la && la >= 14 && la <= 80 ? 220 - la : (a.fcMax || '');
+      if (fc) out.push(wPara([wRun('FC Max: ', { b: true }), wRun(`${fc} BPM (Fondo ${Math.round(fc * 0.65)}-${Math.round(fc * 0.75)} • Soglia ${Math.round(fc * 0.85)}-${Math.round(fc * 0.90)})`)]));
+      out.push(wPara([wRun(cs.length > 1 ? 'Concorsi: ' : 'Concorso: ', { b: true }), wRun(cs.map(c => c.name).join(' + '))]));
+      cs.forEach(c => {
+        const bucket = athleteBucket(a, c.id);
+        out.push(wPara(wRun(`PROVE — ${c.name.toUpperCase()}`, { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
+        if (bucket.examDate) out.push(wPara([wRun('Prove fisiche: ', { b: true }), wRun(examDateText(bucket.examDate))]));
+        const rows = contestEventItems(c).map(item => {
+          const res = String(bucket.res[item.key] || '').trim();
+          const dt = formatItalianDate(bucket.dates[item.key] || '');
+          return [item.label, res || 'Da rilevare', res ? dt : '', refText(item, a.gender)];
+        });
+        out.push(wTable(['Prova', 'Risultato', 'Data test', 'Riferimento'], rows, [3300, 1500, 1400, 3200]));
+      });
+      if (includeNotes && a.notes && a.notes.trim()) {
+        out.push(wPara(wRun('Note', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
+        a.notes.trim().split(/\r?\n/).forEach(l => out.push(wPara(wRun(l))));
+      }
+      return out.join('');
+    }
+    // zip senza compressione
+    const _crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+    function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = _crcT[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+    function zipStore(files) {
+      const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+      const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+      files.forEach(f => {
+        const name = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data);
+        const head = [0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0)];
+        parts.push(new Uint8Array(head), name, data);
+        central.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), name);
+        off += head.length + name.length + data.length;
+      });
+      let cSize = 0; central.forEach(c => { cSize += c.length; });
+      const end = new Uint8Array([0x50, 0x4B, 5, 6, ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cSize), ...u32(off), ...u16(0)]);
+      return new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    }
+    function buildWordBlob(list, includeNotes) {
+      const today = formatItalianDate(localDateISO());
+      const pb = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      const body = list.map((a, i) => (i ? pb : '') + buildAthleteWordXml(a, includeNotes)).join('')
+        + `<w:p/>` + wPara(wRun(`Console Istruttore — generato il ${today}`, { sz: 16, color: '808080' }));
+      const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+      return zipStore([
+        { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>' },
+        { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+        { name: 'word/document.xml', data: doc }
+      ]);
+    }
+    function createWordFile() {
+      const list = state.athletes.filter(a => wordSel[a.id]).sort((x, y) => formatSurnameFirst(x).localeCompare(formatSurnameFirst(y), 'it'));
+      if (!list.length) { showToast('Scegli almeno un allievo', 'warning'); return; }
+      const inc = document.getElementById('word-notes-check').checked;
+      try { localStorage.setItem('ciro_word_notes', inc ? '1' : '0'); } catch (e) {}
+      const blob = buildWordBlob(list, inc);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Schede_Allievi_${localDateISO()}.docx`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      closeWordModal();
+      showToast(`📄 File Word creato: ${list.length} allievi`);
     }
 
     function selectAthlete(id) { state.selectedAthleteId = id; saveToStorage(false); renderAthletesTab(); }
