@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.7)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.8)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1072,7 +1072,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '4.7';
+    const APP_VERSION = '4.8';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3640,15 +3640,15 @@ service cloud.firestore {
         A: { title: 'Seduta A • Schiena e spalle', items: [
           ['Dead hang (appeso, spalle attive)', ['3 × 15"', '3 × 20"', '4 × 20"', '2 × 20"', '4 × 25"', '4 × 30"', '5 × 30"', '2 × 20"'], 90],
           ['Trazioni scapolari (braccia tese, muovi solo le spalle)', ['3 × 8', '3 × 10', '4 × 10', '2 × 8', '4 × 10', '4 × 12', '4 × 12', '2 × 8'], 75],
-          ['Rematore inverso (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 12', '2 × 8', '4 × 10', '4 × 12', '4 × 12', ''], 90]] },
+          ['Australian pull-up (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 12', '2 × 8', '4 × 10', '4 × 12', '4 × 12', ''], 90]] },
         B: { title: 'Seduta B • Verso la prima trazione', items: [
-          ['Dead hang leggero (tecnica)', ['2 × 15"', '2 × 20"', '2 × 20"', '2 × 15"', '', '', '', ''], 75],
-          ['Rematore inverso lento (3" su, 3" giù)', ['2 × 6', '2 × 8', '', '', '', '', '', ''], 90],
+          ['Appeso alla sbarra, poche serie (tecnica)', ['2 × 15"', '2 × 20"', '2 × 20"', '2 × 15"', '', '', '', ''], 75],
+          ['Australian pull-up lenta (3" su, 3" giù)', ['2 × 6', '2 × 8', '', '', '', '', '', ''], 90],
           ['Discese lente dall\'alto (salta su, scendi piano)', ['', '', '3 × 3 da 3"', '2 × 3 da 3"', '4 × 3 da 5"', '5 × 3 da 5"', '5 × 3 da 6–7"', '1 × 1 da 10"'], 120],
           ['Trazioni con elastico (ti aiuta a salire)', ['', '', '', '', '3 × 3', '4 × 3', '4 × 4', ''], 120],
           ['Tenuta con mento sopra la sbarra', ['', '', '', '', '3 × 5"', '4 × 8"', '4 × 10"', ''], 90],
           ['TEST: 1 trazione completa', ['', '', '', '', '', '', '', '3 tentativi'], 150]] },
-        tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Prima di ogni seduta: 5 minuti di mobilità per spalle e scapole.', 'La settimana di scarico non si salta: serve per crescere.']
+        tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Prima di ogni seduta: 5 minuti di mobilità per spalle e scapole.', 'La settimana di scarico non si salta: serve per crescere.', 'A fine settimana 4 rifai il test di ingresso: se vai meglio, puoi saltare avanti.']
       },
       {
         key: 'pullups_adv', ev: 'pullups', group: 'Trazioni', level: 'Avviate', label: '🔥 Trazioni avviate', icon: '🔥',
@@ -3748,6 +3748,80 @@ service cloud.firestore {
     function spWeek(key) { const n = Number((state.strengthWave || {})[key]); return n >= 1 && n <= 8 ? n : 1; }
     function spItemsFor(sess, w) { return sess.items.filter(it => String(it[1][w - 1] || '').trim() !== ''); }
     function mmss(sec) { return `${Math.floor(sec / 60)}'${String(sec % 60).padStart(2, '0')}"`; }
+
+
+    // Test di ingresso: da che settimana parte un allievo nuovo (regola: conta il test PIÙ DEBOLE)
+    const SP_PLACE = {
+      pullups_zero: {
+        intro: 'Fai questi 3 test. Parti dalla settimana del test più debole: una catena è forte quanto il suo anello più debole.',
+        tests: [
+          { name: '1) Dead hang (appeso, braccia tese, spalle attive)', how: 'Quanti secondi resta appeso con postura pulita?', sec: 60, rows: [['Meno di 15"', 1], ['15"–24"', 2], ['25"–44"', 3], ['45" o più', 5]] },
+          { name: '2) Australian pull-up (sbarra bassa, corpo dritto)', how: 'Quante ne fa pulite, con il petto che tocca la sbarra?', rows: [['Meno di 5', 1], ['5–7', 2], ['8–11', 3], ['12 o più', 5]] },
+          { name: '3) Discesa lenta dall\'alto (salta su, scendi piano)', how: 'Quanti secondi riesce a scendere in modo controllato?', sec: 20, rows: [['Non riesce a controllare', 1], ['Circa 3"', 3], ['Circa 5"', 5], ['8–10"', 7]] }
+        ],
+        rule: 'Se un allievo fa già 1 trazione completa pulita: vai a «Trazioni avviate».',
+        jump: { p: 'pullups_adv', t: 'Fa già 1 trazione completa → Trazioni avviate' }
+      },
+      pullups_adv: {
+        intro: 'Qui basta il test di M: trazioni di fila fino al cedimento, una sola serie. Le serie si adattano da sole al tuo M.',
+        tests: [{ name: 'Test massimale M', how: 'Quante trazioni pulite di fila?', rows: [['Meno di 3', 'zero'], ['3 o più: parti dalla settimana 1', 1], ['Si allena già da mesi (dopo un test pulito): settimana 5', 5]] }],
+        rule: 'Non partire mai dal picco (settimana 7): il corpo ha bisogno delle settimane prima.',
+        jump: { p: 'pullups_zero', t: 'Meno di 3 trazioni → Trazioni da zero' }
+      },
+      pushups_zero: {
+        intro: 'Fai questi 3 test. Parti dalla settimana del test più debole.',
+        tests: [
+          { name: '1) Plank sugli avambracci (corpo dritto)', how: 'Quanti secondi regge senza abbassare il bacino?', sec: 60, rows: [['Meno di 20"', 1], ['20"–29"', 2], ['30"–44"', 3], ['45" o più', 5]] },
+          { name: '2) Piegamenti inclinati (mani su una panca alta)', how: 'Quanti ne fa puliti?', rows: [['Meno di 8', 1], ['8–9', 2], ['10–11', 3], ['12 o più', 5]] },
+          { name: '3) Piegamenti sulle ginocchia (petto sfiora terra)', how: 'Quanti ne fa puliti?', rows: [['Meno di 6', 1], ['6–8', 2], ['9–11', 3], ['12 o più', 5]] }
+        ],
+        rule: 'Se fa già 8 piegamenti completi: vai a «Piegamenti avviati».',
+        jump: { p: 'pushups_adv', t: 'Fa già 8 piegamenti completi → Piegamenti avviati' }
+      },
+      pushups_adv: {
+        intro: 'Qui basta il test di M: piegamenti puliti di fila, una sola serie. Le serie si adattano al tuo M.',
+        tests: [{ name: 'Test massimale M', how: 'Quanti piegamenti puliti di fila?', rows: [['Meno di 8', 'zero'], ['8 o più: parti dalla settimana 1', 1], ['Si allena già da mesi (dopo un test pulito): settimana 5', 5]] }],
+        rule: 'Non partire mai dal picco (settimana 7).',
+        jump: { p: 'pushups_zero', t: 'Meno di 8 piegamenti → Piegamenti da zero' }
+      },
+      jump_zero: {
+        intro: 'Fai questi 3 test di forza delle gambe. Parti dalla settimana del test più debole.',
+        tests: [
+          { name: '1) Squat a corpo libero (lenti, schiena dritta)', how: 'Quanti ne fa puliti?', rows: [['Meno di 10', 1], ['10–14', 2], ['15–19', 3], ['20 o più', 5]] },
+          { name: '2) Affondi alternati', how: 'Quanti per gamba, senza perdere l\'equilibrio?', rows: [['Meno di 8', 1], ['8–9', 2], ['10–11', 3], ['12 o più', 5]] },
+          { name: '3) Polpacci sulle punte', how: 'Quanti ne fa, saliti fino in alto?', rows: [['Meno di 15', 1], ['15–19', 2], ['20 o più', 3]] }
+        ],
+        rule: 'Se supera la quota minima della prova 3 volte su 5: vai a «Salto avviato».',
+        jump: { p: 'jump_adv', t: 'Supera la quota minima 3 volte su 5 → Salto avviato' }
+      },
+      jump_adv: {
+        intro: 'Quota minima della prova: 5 tentativi.',
+        tests: [{ name: 'Test quota minima', how: 'Quante volte su 5 supera la quota minima?', rows: [['Meno di 3 su 5', 'zero'], ['3 o più su 5: parti dalla settimana 1', 1], ['Si allena già da mesi: settimana 5', 5]] }],
+        rule: 'Non partire mai dal picco (settimana 7).',
+        jump: { p: 'jump_zero', t: 'Meno di 3 su 5 → Salto da zero' }
+      }
+    };
+    function spPlaceHtml(p) {
+      const pl = SP_PLACE[p.key];
+      if (!pl) return '';
+      const tests = pl.tests.map(t => `<div class="mt-3 space-y-1.5">
+        <div class="font-bold text-white">${escapeHtml(t.name)}</div>
+        <div class="text-slate-400">${escapeHtml(t.how)}</div>
+        ${t.sec ? `<button onclick="switchTab('timer'); startCountdown(${t.sec}, '🎯 Test ingresso ${t.sec} secondi', 'work')" class="btn-press px-3 py-1.5 rounded-lg bg-sky-800/60 border border-sky-500/50 text-sky-100 font-black">⏱ Cronometro test (${t.sec} secondi)</button>` : ''}
+        <div class="space-y-1">${t.rows.map(r => {
+          const toZero = r[1] === 'zero';
+          const go = toZero ? `selectStrengthDiscipline('${pl.jump.p}')` : `setStrengthWeek(${r[1]})`;
+          const lab = toZero ? 'Vai al percorso da zero ›' : `Parti dalla settimana ${r[1]} ›`;
+          return `<button onclick="${go}" class="w-full btn-press flex items-center justify-between gap-2 text-left px-3 py-2 rounded-lg bg-tactical-900 border border-tactical-700 hover:border-sky-400"><span class="text-slate-200">${escapeHtml(r[0])}</span><span class="font-black text-amber-300 shrink-0">${lab}</span></button>`;
+        }).join('')}</div></div>`).join('');
+      return `<details class="bg-sky-950/30 border border-sky-500/40 rounded-xl p-3.5">
+        <summary class="cursor-pointer font-black text-sky-300 uppercase text-[11px]">🎯 Test di ingresso — da che settimana parte un allievo nuovo?</summary>
+        <p class="mt-2 text-slate-300 leading-relaxed">${escapeHtml(pl.intro)}</p>
+        ${tests}
+        <p class="mt-3 text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">📌 ${escapeHtml(pl.rule)}</p>
+        <button onclick="selectStrengthDiscipline('${pl.jump.p}')" class="mt-2 w-full btn-press text-left rounded-lg border-2 border-emerald-500/50 bg-emerald-950/30 p-2.5 text-emerald-200 font-bold">🚀 ${escapeHtml(pl.jump.t)}</button>
+      </details>`;
+    }
 
     function openStrengthProtocol(k = null) {
       const c = getActiveContest();
@@ -3852,6 +3926,8 @@ service cloud.firestore {
             </div>
             <button onclick="shareStrengthToWhatsApp()" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-2 rounded-xl shadow">📲 Invia su WhatsApp</button>
           </div>
+
+          ${spPlaceHtml(p)}
 
           <div class="space-y-1.5">
             <div class="text-[11px] font-black uppercase tracking-wider text-slate-300">📅 In che settimana sei? (tocca)</div>
