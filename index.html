@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.9)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v5.0)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,6 +194,30 @@ service cloud.firestore {
             <button onclick="saveFirebaseConfig()" class="btn-press px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black">💾 Salva &amp; Connetti</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="att-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto no-print">
+    <div class="bg-tactical-900 border border-emerald-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-emerald-950/30">
+        <div>
+          <h3 class="text-sm sm:text-base font-black text-emerald-300 uppercase">✅ Presenze allenamento</h3>
+          <p class="text-xs text-slate-300">Spunta chi è venuto nel giorno scelto.</p>
+        </div>
+        <button onclick="closeAttendanceModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <label class="flex items-center gap-2 font-bold text-slate-300">📅 Giorno
+          <input type="date" id="att-date" onchange="renderAttendanceList()" class="bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1.5 text-white font-mono outline-none">
+        </label>
+        <div class="flex items-center gap-2">
+          <button onclick="attendanceAll(true)" class="btn-press px-3 py-2 rounded-lg bg-tactical-800 border border-tactical-700 text-slate-200 font-bold">✔ Tutti</button>
+          <button onclick="attendanceAll(false)" class="btn-press px-3 py-2 rounded-lg bg-tactical-800 border border-tactical-700 text-slate-200 font-bold">✖ Nessuno</button>
+          <span id="att-count" class="ml-auto font-mono font-bold text-emerald-300"></span>
+        </div>
+        <div id="att-list" class="max-h-72 overflow-y-auto space-y-1.5"></div>
+        <button onclick="saveAttendance()" class="w-full btn-press py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wide">💾 Salva presenze</button>
       </div>
     </div>
   </div>
@@ -744,6 +768,9 @@ service cloud.firestore {
           <button onclick="toggleBackupCsvDrawer()" id="backup-csv-toggle-btn" class="btn-press bg-tactical-800 hover:bg-tactical-700 border border-sky-500/40 text-sky-300 font-extrabold text-xs px-3 py-2 rounded-xl">
             💾 Backup &amp; CSV ▼
           </button>
+          <button onclick="openAttendanceModal()" class="btn-press bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/50 text-white font-extrabold text-xs px-3 py-2 rounded-xl">
+            ✅ Presenze
+          </button>
           <button onclick="openWordModal()" class="btn-press bg-sky-700 hover:bg-sky-600 border border-sky-400/50 text-white font-extrabold text-xs px-3 py-2 rounded-xl">
             📄 File Word
           </button>
@@ -1075,7 +1102,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '4.9';
+    const APP_VERSION = '5.0';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3690,7 +3717,7 @@ service cloud.firestore {
           ['Trazioni scapolari (braccia tese, muovi solo le spalle)', ['3 × 8', '3 × 10', '4 × 10', '2 × 8', '4 × 10', '4 × 12', '4 × 12', '2 × 8'], 75],
           ['Australian pull-up (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 12', '2 × 8', '4 × 10', '4 × 12', '4 × 12', ''], 90]] },
         B: { title: 'Seduta B • Verso la prima trazione', items: [
-          ['Appeso alla sbarra, poche serie (tecnica)', ['2 × 15"', '2 × 20"', '2 × 20"', '2 × 15"', '', '', '', ''], 75],
+          ['Appeso alla sbarra, facile (tecnica)', ['2 × 15"', '2 × 20"', '2 × 20"', '2 × 15"', '', '', '', ''], 75],
           ['Australian pull-up lenta (3" su, 3" giù)', ['2 × 6', '2 × 8', '', '', '', '', '', ''], 90],
           ['Discese lente dall\'alto (salta su, scendi piano)', ['', '', '3 × 3 da 3"', '2 × 3 da 3"', '4 × 3 da 5"', '5 × 3 da 5"', '5 × 3 da 6–7"', '1 × 1 da 10"'], 120],
           ['Trazioni con elastico (ti aiuta a salire)', ['', '', '', '', '3 × 3', '4 × 3', '4 × 4', ''], 120],
@@ -3789,8 +3816,44 @@ service cloud.firestore {
           ['Tentativi alti (90–100% della quota)', ['', '6 tentativi', '', '', '', '8 tentativi', '8 tentativi', '3 tentativi TEST'], 180]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Tentativi alti: riposa 3 minuti tra uno e l\'altro.', 'Se i salti diventano sporchi o lenti, scendi di quota.']
       }
+      ,
+      {
+        key: 'burpees_zero', ev: 'burpees', group: 'Burpees', level: 'Da zero', label: '🔥 Burpees da zero', icon: '🔥',
+        who: 'Fai meno di 10 burpees in 1 minuto, oppure non li hai mai fatti.',
+        goal: 'Arrivare a 18–20 burpees in 1 minuto con tecnica pulita.',
+        next: { key: 'burpees_adv', text: 'Quando fai 14 burpees in 1 minuto passa a «Burpees avviati».' },
+        legend: '',
+        notes: ['Impari il movimento lento e pulito: petto a terra, in piedi.', 'Un po\' più di ripetizioni, sempre lente.', 'Più volume. Primi blocchi a ritmo facile.', 'Settimana leggera: tecnica, niente fiatone.', 'Nuovo ciclo: il ritmo sale.', 'Più ritmo, stessa tecnica.', 'Picco: blocchi lunghi a ritmo costante.', 'Scarico, poi TEST: burpees in 1 minuto.'],
+        A: { title: 'Seduta A • Tecnica e forza di base', items: [
+          ['Burpees lenti senza salto (petto a terra, poi in piedi)', ['3 × 5', '3 × 6', '4 × 6', '2 × 5', '4 × 8', '4 × 8', '4 × 10', '2 × 6'], 90],
+          ['Squat a corpo libero', ['3 × 10', '3 × 12', '4 × 12', '2 × 10', '4 × 12', '4 × 15', '4 × 15', '2 × 10'], 60],
+          ['Plank (corpo dritto)', ['3 × 20"', '3 × 25"', '3 × 30"', '2 × 20"', '3 × 35"', '3 × 40"', '3 × 45"', '2 × 30"'], 60]] },
+        B: { title: 'Seduta B • Ritmo e fiato', items: [
+          ['Passi indietro e avanti (come il burpees, senza piegamento)', ['3 × 8', '3 × 10', '', '', '', '', '', ''], 60],
+          ['Burpees a ritmo facile (circa 1 ogni 4 secondi)', ['', '2 × 30"', '3 × 30"', '2 × 30"', '3 × 40"', '4 × 40"', '4 × 45"', ''], 90],
+          ['Salti a piedi uniti sul posto', ['2 × 10', '3 × 10', '3 × 12', '2 × 10', '3 × 12', '4 × 12', '4 × 12', ''], 60],
+          ['TEST: burpees in 1 minuto', ['', '', '', '', '', '', '', '1 × 1 min'], 0]] },
+        tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Petto a terra e salto in piedi: i burpees sporchi non contano nella prova.', 'La settimana di scarico non si salta.']
+      },
+      {
+        key: 'burpees_adv', ev: 'burpees', group: 'Burpees', level: 'Avviati', label: '🔥 Burpees avviati', icon: '🔥',
+        who: 'Fai già almeno 14 burpees puliti in 1 minuto.',
+        goal: 'Più burpees in 1 minuto con ritmo costante.',
+        next: null,
+        legend: 'M = i tuoi burpees in 1 minuto (test). M÷2 = metà di M.',
+        notes: ['Prima fai il TEST: quanti burpees in 1 minuto? Quel numero è M. Poi volume facile.', 'Intervalli più duri e esplosivi.', 'Il volume più alto del ciclo.', 'Scarico: metà lavoro, tutto facile.', 'Secondo ciclo: rifai il test di M.', 'Intensità: intervalli e burpees esplosivi.', 'Picco: simulazione della prova.', 'Scarico, poi TEST finale: burpees in 1 minuto.'],
+        A: { title: 'Seduta A • Volume', items: [
+          ['TEST: burpees in 1 minuto = M', ['1 prova', '', '', '', '1 prova', '', '', ''], 0],
+          ['Serie da metà di M, con recupero', ['4 × M÷2', '5 × M÷2', '5 × M÷2', '3 × M÷2', '5 × M÷2', '4 × M÷2', '4 × M÷2', '3 × M÷2'], 60],
+          ['Ogni minuto, a minuti (allo scattare del minuto fai M÷2 burpees, poi riposi)', ['8 min', '8 min', '10 min', '5 min', '10 min', '6 min', '8 min', ''], 0]] },
+        B: { title: 'Seduta B • Ritmo e gara', items: [
+          ['Intervalli: 30" forte + 30" riposo', ['6 × 30"', '8 × 30"', '8 × 30"', '4 × 30"', '10 × 30"', '8 × 30"', '10 × 30"', '4 × 30"'], 0],
+          ['Burpees esplosivi (salto alto, battito di mani)', ['', '3 × 5', '', '', '', '4 × 5', '4 × 5', ''], 90],
+          ['Simulazione gara: 1 minuto a ritmo costante', ['', '', '', '', '1 × 1 min', '2 × 1 min', '2 × 1 min', 'TEST 1 min'], 240]] },
+        tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Ritmo costante: meglio regolare che partire a razzo.', 'Il cedimento si fa solo nel test.']
+      }
     ];
-    const SP_OLD = { pullups: 'pullups_zero', pullups_active: 'pullups_adv', pushups: 'pushups_zero', highjump: 'jump_zero' };
+    const SP_OLD = { burpees: 'burpees_zero', pullups: 'pullups_zero', pullups_active: 'pullups_adv', pushups: 'pushups_zero', highjump: 'jump_zero' };
     function spKey(k) { k = SP_OLD[k] || k; return SP_PROGRAMS.some(p => p.key === k) ? k : 'pullups_zero'; }
     function spProg(k) { return SP_PROGRAMS.find(p => p.key === spKey(k)); }
     function spWeek(key) { const n = Number((state.strengthWave || {})[key]); return n >= 1 && n <= 8 ? n : 1; }
@@ -3847,6 +3910,23 @@ service cloud.firestore {
         tests: [{ name: 'Test quota minima', how: 'Quante volte su 5 supera la quota minima?', rows: [['Meno di 3 su 5', 'zero'], ['3 o più su 5: parti dalla settimana 1', 1], ['Si allena già da mesi: settimana 5', 5]] }],
         rule: 'Non partire mai dal picco (settimana 7).',
         jump: { p: 'jump_zero', t: 'Meno di 3 su 5 → Salto da zero' }
+      }
+      ,
+      burpees_zero: {
+        intro: 'Fai questi 3 test. Parti dalla settimana del test più debole.',
+        tests: [
+          { name: '1) Burpees lenti e puliti, di fila', how: 'Quanti ne fa senza fermarsi, petto a terra?', rows: [['Meno di 5', 1], ['5–7', 2], ['8–11', 3], ['12 o più', 5]] },
+          { name: '2) Squat a corpo libero', how: 'Quanti ne fa puliti?', rows: [['Meno di 10', 1], ['10–14', 2], ['15 o più', 3]] },
+          { name: '3) Burpees in 1 minuto', how: 'Quanti ne fa in 60 secondi?', sec: 60, rows: [['Meno di 8', 1], ['8–11', 3], ['12–13', 5]] }
+        ],
+        rule: 'Se fa già 14 burpees in 1 minuto: vai a «Burpees avviati».',
+        jump: { p: 'burpees_adv', t: 'Fa già 14 burpees in 1 minuto → Burpees avviati' }
+      },
+      burpees_adv: {
+        intro: 'Qui basta il test di M: burpees in 1 minuto.',
+        tests: [{ name: 'Test M', how: 'Quanti burpees puliti in 60 secondi?', sec: 60, rows: [['Meno di 14', 'zero'], ['14 o più: parti dalla settimana 1', 1], ['Si allena già da mesi: settimana 5', 5]] }],
+        rule: 'Non partire mai dal picco (settimana 7).',
+        jump: { p: 'burpees_zero', t: 'Meno di 14 burpees → Burpees da zero' }
       }
     };
     function spPlaceHtml(p) {
@@ -3970,7 +4050,8 @@ service cloud.firestore {
               <p class="text-slate-300 leading-relaxed"><b class="text-sky-300">Per chi è:</b> ${escapeHtml(p.who)}</p>
               <p class="text-slate-300 leading-relaxed"><b class="text-emerald-300">Obiettivo:</b> ${escapeHtml(p.goal)}</p>
               ${refHtml}
-              ${p.legend ? `<p class="text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">ℹ️ ${escapeHtml(p.legend)}</p>` : ''}
+              <p class="text-slate-400 bg-tactical-950 border border-tactical-800 rounded-lg px-2.5 py-1.5 leading-relaxed">📖 <b>Come leggere:</b> «3 × 8» = 3 serie da 8 ripetizioni (una serie = un blocco fatto di fila). «3 × 20"» = 3 volte, ognuna da 20 secondi (appeso o fermo in posizione). Tra una serie e l'altra c'è il recupero (tasto ⏱).</p>
+          ${p.legend ? `<p class="text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">ℹ️ ${escapeHtml(p.legend)}</p>` : ''}
             </div>
             <button onclick="shareStrengthToWhatsApp()" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-2 rounded-xl shadow">📲 Invia su WhatsApp</button>
           </div>
@@ -4452,6 +4533,10 @@ service cloud.firestore {
         if (c.events?.pushups?.active) {
           btns.push(`<button onclick="openStrengthProtocol('pushups_zero')" class="btn-press px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-extrabold text-xs">💪 Piegamenti da zero</button>`);
           btns.push(`<button onclick="openStrengthProtocol('pushups_adv')" class="btn-press px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-extrabold text-xs">🔥 Piegamenti avviati</button>`);
+        }
+        if (c.events?.burpees?.active) {
+          btns.push(`<button onclick="openStrengthProtocol('burpees_zero')" class="btn-press px-3 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 font-extrabold text-xs">🔥 Burpees da zero</button>`);
+          btns.push(`<button onclick="openStrengthProtocol('burpees_adv')" class="btn-press px-3 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 font-extrabold text-xs">🔥 Burpees avviati</button>`);
         }
         if (c.events?.highjump?.active) {
           btns.push(`<button onclick="openStrengthProtocol('jump_zero')" class="btn-press px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 font-extrabold text-xs">🦘 Salto da zero</button>`);
@@ -5317,6 +5402,10 @@ service cloud.firestore {
 
           ${sel.notes ? `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3 text-slate-300"><span class="font-bold text-amber-400">Note:</span> ${escapeHtml(sel.notes)}</div>` : ''}
 
+          ${athleteRecoHtml(sel, contestsOfSel)}
+
+          ${athleteAttendanceHtml(sel)}
+
           ${athleteDocsHtml(sel)}
 
           <div class="space-y-1.5">
@@ -5404,7 +5493,7 @@ service cloud.firestore {
       const extra = [];
       if (provaKey === 'run') extra.push(`<button onclick="switchTab('pista')" class="btn-press px-3 py-2.5 rounded-xl bg-sky-800/60 border border-sky-500/50 text-sky-100 font-bold text-xs">🏃 Tabelle Pista</button>`);
       if (provaKey === 'swim') extra.push(`<button onclick="switchTab('piscina')" class="btn-press px-3 py-2.5 rounded-xl bg-sky-800/60 border border-sky-500/50 text-sky-100 font-bold text-xs">🏊 Protocollo Piscina</button>`);
-      if (['pullups', 'pushups', 'highjump'].includes(provaKey)) extra.push(`<button onclick="openStrengthProtocol('${provaKey}')" class="btn-press px-3 py-2.5 rounded-xl bg-sky-800/60 border border-sky-500/50 text-sky-100 font-bold text-xs">🏋️ Protocollo Forza</button>`);
+      if (['pullups', 'pushups', 'highjump', 'burpees'].includes(provaKey)) extra.push(`<button onclick="openStrengthProtocol('${provaKey}')" class="btn-press px-3 py-2.5 rounded-xl bg-sky-800/60 border border-sky-500/50 text-sky-100 font-bold text-xs">🏋️ Protocollo Forza</button>`);
       box.innerHTML = `
         <div class="card-tactical p-4 sm:p-5 border-sky-500/40 space-y-3.5">
           <button onclick="switchTab('pista')" class="text-[11px] font-bold text-slate-400 hover:text-white">← Indietro</button>
@@ -5526,12 +5615,175 @@ service cloud.firestore {
           if (res) lines.push(`• ${item.label}: *${res}*${jst === 'fail' ? ' ❌ NON IDONEO' : (jst === 'none' ? '' : ' ✅')}${dt ? ` (test del ${dt})` : ''}${ref ? ` — ${ref}` : ''}`);
           else lines.push(`• ${item.label}: Da rilevare${ref ? ` — ${ref}` : ''}`);
         });
+        const _rec = athleteRecoLines(a, c);
+        if (_rec.length) { lines.push(''); lines.push('🎯 *Lavoro consigliato:*'); _rec.forEach(r => lines.push(`• ${r[0].replace(/\s*\(.*?\)/g, '')}: ${r[1]}`)); }
       });
+      { const _at = attSummaryText(a); if (_at) { lines.push(''); lines.push(`📅 *Presenze:* ${_at}`); } }
       if (includeNotes && a.notes && a.notes.trim()) {
         lines.push('');
         lines.push(`📝 *Note:* ${a.notes.trim()}`);
       }
       return lines.join('\n');
+    }
+
+
+    // ===== Lavoro consigliato in base ai risultati =====
+    function recommendFor(a, c, item, raw) {
+      const t = String(raw ?? '').trim();
+      if (!t || !item) return null;
+      const g = a.gender === 'female' ? 'female' : 'male';
+      const r = item.ref || {};
+      const mn = g === 'female' ? r.fMin : r.mMin;
+      const v = item.unit === 'time' ? provaToSec(t) : parseFloat(t.replace(',', '.'));
+      if (!isFinite(v) || !mn) return null;
+      const st = judgeResult(item, g, t).st;
+      const gap = st === 'fail' ? 'Non idoneo' : 'Idoneo';
+      const strength = (key, week, why) => {
+        const pr = spProg(key);
+        return { text: `${pr.label.replace(/^[^A-Za-zÀ-ú]+/, '')} — parti dalla settimana ${week}. ${why}`, act: `openRecommendation('strength','${key}',${week})` };
+      };
+      if (item.key === 'run') {
+        const q = v / mn;
+        const n = q >= 1.25 ? 0 : q >= 1.12 ? 1 : q >= 1.04 ? 2 : q > 1 ? 3 : 4;
+        const ph = GP_PHASES[n];
+        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}.`, act: `openRecommendation('run',${n})` };
+      }
+      if (item.key === 'swim') {
+        const q = v / mn;
+        const i = q >= 1.3 ? 0 : q >= 1.15 ? 1 : q > 1 ? 2 : 3;
+        return { text: `Piscina — ${POOL_25M_STEPS[i].shortLabel}. ${gap}.`, act: `openRecommendation('pool',${i})` };
+      }
+      if (item.key === 'pullups') {
+        if (v < 1) return strength('pullups_zero', 1, 'Non fa ancora trazioni: costruisce la base.');
+        if (v < 3) return strength('pullups_zero', 5, 'Quasi la prima trazione: lavora su discese e tenute.');
+        return v >= mn ? strength('pullups_adv', 5, 'Idoneo: spinge verso il massimo.') : strength('pullups_adv', 1, `Obiettivo: arrivare a ${mn} trazioni.`);
+      }
+      if (item.key === 'pushups') {
+        if (v < 3) return strength('pushups_zero', 1, 'Costruisce la base.');
+        if (v < 6) return strength('pushups_zero', 3, 'Rafforza il piegamento completo.');
+        if (v < 8) return strength('pushups_zero', 5, 'Quasi pronto per gli avviati.');
+        return v >= mn ? strength('pushups_adv', 5, 'Idoneo: spinge verso il massimo.') : strength('pushups_adv', 1, `Obiettivo: arrivare a ${mn} piegamenti.`);
+      }
+      if (item.key === 'burpees') {
+        if (v < 5) return strength('burpees_zero', 1, 'Impara il movimento.');
+        if (v < 8) return strength('burpees_zero', 2, 'Più ripetizioni lente.');
+        if (v < 12) return strength('burpees_zero', 3, 'Primi blocchi a ritmo.');
+        if (v < 14) return strength('burpees_zero', 5, 'Quasi pronto per gli avviati.');
+        return v >= mn ? strength('burpees_adv', 5, 'Idoneo: spinge verso il massimo.') : strength('burpees_adv', 1, `Obiettivo: arrivare a ${mn} burpees.`);
+      }
+      if (item.key === 'highjump') {
+        if (v >= mn) return strength('jump_adv', st === 'top' ? 5 : 1, 'Idoneo: sale di quota.');
+        return v >= mn * 0.9 ? strength('jump_zero', 5, `Vicino alla quota minima (${mn}).`) : strength('jump_zero', 1, `Obiettivo: quota minima ${mn}.`);
+      }
+      return null;
+    }
+    function openRecommendation(kind, a1, a2) {
+      if (kind === 'strength') {
+        state.strengthWave = state.strengthWave || {};
+        state.strengthWave[a1] = a2;
+        saveToStorage(false);
+        openStrengthProtocol(a1);
+      } else if (kind === 'run') {
+        switchTab('pista'); gpSetPhaseTab(a1);
+      } else if (kind === 'pool') {
+        selectPoolStep(a1); switchTab('piscina');
+      }
+    }
+    function athleteRecoHtml(a, cs) {
+      const rows = [];
+      cs.forEach(c => {
+        const b = athleteBucket(a, c.id);
+        contestEventItems(c).forEach(item => {
+          const raw = b.res[item.key];
+          const rec = recommendFor(a, c, item, raw);
+          if (!rec) return;
+          const st = judgeResult(item, a.gender, raw).st;
+          rows.push(`<div class="bg-tactical-950 border ${st === 'fail' ? 'border-rose-500/60' : 'border-emerald-500/40'} rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2"><div class="font-bold text-slate-200">${escapeHtml(item.label)}${cs.length > 1 ? ` <span class="text-sky-300 text-[10px]">${escapeHtml(c.name)}</span>` : ''}</div>
+            <div class="font-mono font-black ${st === 'fail' ? 'text-rose-300' : 'text-emerald-300'}">${escapeHtml(String(raw))}</div></div>
+            <div class="text-slate-300 leading-snug">👉 ${escapeHtml(rec.text)}</div>
+            <button onclick="${rec.act}" class="btn-press px-3 py-1.5 rounded-lg bg-amber-500 text-tactical-950 font-black">Apri il lavoro ›</button></div>`);
+        });
+      });
+      if (!rows.length) return '';
+      return `<div class="space-y-1.5"><div class="font-black text-amber-400 uppercase text-[11px]">🎯 Lavoro consigliato (in base ai test)</div>${rows.join('')}</div>`;
+    }
+    function athleteRecoLines(a, c) {
+      const b = athleteBucket(a, c.id), out = [];
+      contestEventItems(c).forEach(item => {
+        const rec = recommendFor(a, c, item, b.res[item.key]);
+        if (rec) out.push([item.label, rec.text]);
+      });
+      return out;
+    }
+
+    // ===== Presenze =====
+    function attDates(a) { return [...new Set((a.attendance || []).filter(Boolean))].sort().reverse(); }
+    function shortDate(d) { const x = String(d).split('-'); return x.length === 3 ? `${x[2]}/${x[1]}` : d; }
+    function attSummaryText(a) {
+      const d = attDates(a);
+      if (!d.length) return '';
+      const month = localDateISO().slice(0, 7);
+      const nMonth = d.filter(x => x.startsWith(month)).length;
+      return `${d.length} allenamenti (${nMonth} questo mese) • ultime: ${d.slice(0, 8).map(shortDate).join(', ')}`;
+    }
+    function toggleAthletePresentToday(id) {
+      const a = state.athletes.find(x => x.id === id); if (!a) return;
+      const day = localDateISO(); const cur = new Set(a.attendance || []);
+      if (cur.has(day)) cur.delete(day); else cur.add(day);
+      a.attendance = [...cur].sort();
+      saveToStorage(true); renderAthletesTab();
+      showToast(cur.has(day) ? '✅ Presente oggi' : 'Presenza di oggi tolta');
+    }
+    function removeAttendance(id, day) {
+      const a = state.athletes.find(x => x.id === id); if (!a) return;
+      if (!confirm(`Togliere la presenza del ${formatItalianDate(day)}?`)) return;
+      a.attendance = (a.attendance || []).filter(x => x !== day);
+      saveToStorage(true); renderAthletesTab();
+    }
+    function athleteAttendanceHtml(a) {
+      const d = attDates(a);
+      const today = localDateISO();
+      const here = d.includes(today);
+      return `<div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2"><div class="font-black text-slate-300 uppercase text-[11px]">📅 Presenze agli allenamenti (${d.length})</div>
+        <button onclick="toggleAthletePresentToday('${escapeHtml(a.id)}')" class="btn-press px-3 py-1.5 rounded-lg font-black ${here ? 'bg-emerald-700 text-white' : 'bg-tactical-800 border border-emerald-500/50 text-emerald-300'}">${here ? '✅ Presente oggi' : '＋ Presente oggi'}</button></div>
+        ${d.length ? `<div class="flex flex-wrap gap-1.5">${d.slice(0, 30).map(x => `<span class="inline-flex items-center gap-1 bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1 font-mono text-[11px] text-slate-200">${escapeHtml(formatItalianDate(x))}<button onclick="removeAttendance('${escapeHtml(a.id)}','${escapeHtml(x)}')" class="text-rose-400 font-black" title="Togli">✕</button></span>`).join('')}</div>` : '<div class="text-slate-500">Nessuna presenza segnata.</div>'}
+      </div>`;
+    }
+    function openAttendanceModal() {
+      document.getElementById('att-date').value = localDateISO();
+      renderAttendanceList();
+      const m = document.getElementById('att-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAttendanceModal() { const m = document.getElementById('att-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function renderAttendanceList() {
+      const day = document.getElementById('att-date').value;
+      const list = [...state.athletes].sort((x, y) => formatSurnameFirst(x).localeCompare(formatSurnameFirst(y), 'it'));
+      document.getElementById('att-list').innerHTML = list.map(a => `<label class="flex items-center gap-2.5 bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2.5 cursor-pointer">
+        <input type="checkbox" data-att="${escapeHtml(a.id)}" ${(a.attendance || []).includes(day) ? 'checked' : ''} onchange="updateAttendanceCount()" class="w-5 h-5 accent-emerald-500">
+        <span class="font-bold text-slate-100 flex-1">${a.gender === 'female' ? '🌸' : '🔵'} ${escapeHtml(formatSurnameFirst(a))}</span>
+        <span class="text-[10px] text-slate-500 font-mono">${attDates(a).length} pres.</span></label>`).join('') || '<div class="text-slate-500">Nessun allievo.</div>';
+      updateAttendanceCount();
+    }
+    function attendanceAll(v) { document.querySelectorAll('[data-att]').forEach(i => { i.checked = v; }); updateAttendanceCount(); }
+    function updateAttendanceCount() {
+      const n = document.querySelectorAll('[data-att]:checked').length;
+      document.getElementById('att-count').textContent = `${n} presenti`;
+    }
+    function saveAttendance() {
+      const day = document.getElementById('att-date').value;
+      if (!day) { showToast('Scegli la data', 'warning'); return; }
+      let n = 0;
+      document.querySelectorAll('[data-att]').forEach(i => {
+        const a = state.athletes.find(x => x.id === i.getAttribute('data-att')); if (!a) return;
+        const cur = new Set(a.attendance || []);
+        const had = cur.has(day);
+        if (i.checked) { cur.add(day); n++; } else cur.delete(day);
+        if (had !== i.checked) a.attendance = [...cur].sort();
+      });
+      saveToStorage(true); closeAttendanceModal(); renderAthletesTab();
+      showToast(`✅ Presenze del ${formatItalianDate(day)} salvate: ${n} presenti`);
     }
 
     // ===== File Word cumulativo (senza librerie: zip + XML scritti a mano) =====
@@ -5602,7 +5854,10 @@ service cloud.firestore {
           return [item.label, res || 'Da rilevare', res ? dt : '', refText(item, a.gender), jst === 'none' ? '' : { t: jst === 'fail' ? 'NON IDONEO' : 'IDONEO', color: jst === 'fail' ? 'C00000' : '00803C' }];
         });
         out.push(wTable(['Prova', 'Risultato', 'Data test', 'Riferimento', 'Esito'], rows, [2900, 1300, 1300, 2800, 1300]));
+        const _rec = athleteRecoLines(a, c);
+        if (_rec.length) { out.push(wPara(wRun('Lavoro consigliato', { b: true, sz: 22, color: '2F5496' }), { before: 140, after: 40 })); _rec.forEach(r => out.push(wPara([wRun(r[0].replace(/\s*\(.*?\)/g, '') + ': ', { b: true, sz: 20 }), wRun(r[1], { sz: 20 })], { after: 30 }))); }
       });
+      { const _at = attSummaryText(a); if (_at) { out.push(wPara(wRun('Presenze agli allenamenti', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 })); out.push(wPara(wRun(_at))); } }
       if (includeNotes && a.notes && a.notes.trim()) {
         out.push(wPara(wRun('Note', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
         a.notes.trim().split(/\r?\n/).forEach(l => out.push(wPara(wRun(l))));
