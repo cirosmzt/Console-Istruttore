@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.8)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v4.9)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +125,8 @@
         padding: 0 !important;
       }
     }
+  .jd-ok { border-color: #10b981 !important; color: #6ee7b7 !important; }
+  .jd-fail { border-color: #f43f5e !important; color: #fda4af !important; background: rgba(127,29,29,.35) !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24">
@@ -952,7 +954,8 @@ service cloud.firestore {
         </div>
         <div>
           <label id="tst-value-label" class="block font-bold text-slate-300 mb-1">Valore Rilevato *</label>
-          <input type="text" id="tst-value" placeholder="Es. 4:10" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2.5 text-white font-mono font-black text-sm outline-none focus:border-emerald-500" />
+          <input type="text" id="tst-value" oninput="updateTestJudge()" placeholder="Es. 4:10" class="w-full bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2.5 text-white font-mono font-black text-sm outline-none focus:border-emerald-500" />
+          <div id="tst-judge" class="mt-1 text-sm font-black"></div>
           <p id="tst-hint" class="text-[11px] text-slate-400 mt-1">Inserisci minuti e secondi (es. 3:48 oppure 228 secondi).</p>
         </div>
         <div>
@@ -1072,7 +1075,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '4.8';
+    const APP_VERSION = '4.9';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -2740,6 +2743,51 @@ service cloud.firestore {
       if (unit === 's') return `${v}"`;
       if (unit === 'cm') return `${v} cm`;
       return `${v} rep`;
+    }
+    // Idoneità: il risultato rispetta la soglia minima del concorso (maschi/femmine)?
+    function judgeResult(item, gender, raw) {
+      const t = String(raw ?? '').trim();
+      if (!t || !item) return { st: 'none' };
+      const r = item.ref || {};
+      const mn = gender === 'female' ? r.fMin : r.mMin;
+      const mx = gender === 'female' ? r.fMax : r.mMax;
+      const v = item.unit === 'time' ? provaToSec(t) : parseFloat(t.replace(',', '.'));
+      if (!isFinite(v) || mn === undefined || mn === null || mn === '') return { st: 'none' };
+      const low = item.unit === 'time' || item.unit === 's';
+      const pass = low ? v <= mn : v >= mn;
+      if (!pass) return { st: 'fail' };
+      const top = mx !== undefined && mx !== null && mx !== '' && (low ? v <= mx : v >= mx);
+      return { st: top ? 'top' : 'ok' };
+    }
+    function judgeBadge(st) { return st === 'fail' ? '❌ NON IDONEO' : (st === 'ok' || st === 'top') ? '✅ IDONEO' : ''; }
+    function judgeTest(t, gender) {
+      const c = contestById(t.contestId);
+      const it = c && contestEventItems(c).find(i => i.key === t.eventKey);
+      return judgeResult(it, gender, t.displayValue).st;
+    }
+    function updateEvJudge(inp) {
+      const key = inp.getAttribute('data-ev-res') || '';
+      const [cid, k] = key.split('|');
+      const c = contestById(cid);
+      const it = c && contestEventItems(c).find(i => i.key === k);
+      const gender = document.getElementById('ath-gender')?.value || 'male';
+      const st = judgeResult(it, gender, inp.value).st;
+      inp.classList.remove('jd-ok', 'jd-fail');
+      if (st === 'fail') inp.classList.add('jd-fail'); else if (st === 'ok' || st === 'top') inp.classList.add('jd-ok');
+      const b = inp.closest('[data-ev-row]')?.querySelector('[data-ev-badge]');
+      if (b) { b.textContent = judgeBadge(st); b.className = 'text-[10px] font-black ' + (st === 'fail' ? 'text-rose-400' : 'text-emerald-400'); }
+    }
+    function updateTestJudge() {
+      const el = document.getElementById('tst-judge'); if (!el) return;
+      const a = state.athletes.find(x => x.id === state.selectedAthleteId);
+      const [cid, k] = String(document.getElementById('tst-event')?.value || '').split('|');
+      const c = contestById(cid);
+      const it = c && contestEventItems(c).find(i => i.key === k);
+      const st = judgeResult(it, a ? a.gender : 'male', document.getElementById('tst-value').value).st;
+      el.textContent = judgeBadge(st);
+      el.className = 'mt-1 text-sm font-black ' + (st === 'fail' ? 'text-rose-400' : 'text-emerald-400');
+      document.getElementById('tst-value').classList.remove('jd-ok', 'jd-fail');
+      if (st === 'fail') document.getElementById('tst-value').classList.add('jd-fail'); else if (st === 'ok' || st === 'top') document.getElementById('tst-value').classList.add('jd-ok');
     }
     function refText(item, gender) {
       const r = item.ref || {};
@@ -5214,15 +5262,18 @@ service cloud.firestore {
                 const rawRes = String(bucket.res[item.key] || '').trim();
                 const rawDate = formatItalianDate(bucket.dates[item.key] || '');
                 const ref = refText(item, sel.gender);
+                const jst = judgeResult(item, sel.gender, rawRes).st;
+                const bad = jst === 'fail';
                 return `
-                  <div class="bg-tactical-950 border border-tactical-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="${bad ? 'bg-rose-950/40 border-2 border-rose-500' : (jst === 'none' ? 'bg-tactical-950 border border-tactical-800' : 'bg-emerald-950/20 border border-emerald-500/60')} rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="font-bold text-slate-200 leading-tight">${escapeHtml(item.label)}</div>
                       ${ref ? `<div class="text-[10px] text-sky-300 font-mono">${escapeHtml(ref)}</div>` : ''}
+                      ${jst !== 'none' ? `<div class="text-[10px] font-black ${bad ? 'text-rose-400' : 'text-emerald-400'}">${judgeBadge(jst)}</div>` : ''}
                     </div>
                     <div class="text-right font-mono shrink-0">
                       ${rawRes
-                        ? `<div class="font-black text-emerald-300">${escapeHtml(rawRes)}</div>${rawDate ? `<div class="text-[10px] text-slate-400">${escapeHtml(rawDate)}</div>` : ''}`
+                        ? `<div class="font-black ${bad ? 'text-rose-300' : 'text-emerald-300'}">${escapeHtml(rawRes)}</div>${rawDate ? `<div class="text-[10px] text-slate-400">${escapeHtml(rawDate)}</div>` : ''}`
                         : `<span class="text-[11px] font-bold text-slate-500">Da rilevare</span>`}
                     </div>
                   </div>`;
@@ -5273,7 +5324,7 @@ service cloud.firestore {
             ${(sel.tests || []).map(t => `
               <div class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <span class="font-mono font-black text-emerald-400">${escapeHtml(t.displayValue)}</span>
+                  <span class="font-mono font-black ${judgeTest(t, sel.gender) === 'fail' ? 'text-rose-400' : 'text-emerald-400'}">${escapeHtml(t.displayValue)}</span>${judgeTest(t, sel.gender) === 'fail' ? ' <span class="text-[10px] font-black text-rose-400">❌ NON IDONEO</span>' : ''}
                   <span class="text-slate-300 font-bold ml-1.5">(${escapeHtml(testEventLabel(t))})</span>
                   ${multi ? `<span class="text-sky-300 text-[10px] ml-1">${escapeHtml(testContestName(t))}</span>` : ''}
                   <span class="text-slate-400 ml-1.5">• ${escapeHtml(formatItalianDate(t.date))}</span>
@@ -5471,7 +5522,8 @@ service cloud.firestore {
           const res = String(bucket.res[item.key] || '').trim();
           const dt = formatItalianDate(bucket.dates[item.key] || '');
           const ref = refText(item, a.gender);
-          if (res) lines.push(`• ${item.label}: *${res}*${dt ? ` (test del ${dt})` : ''}${ref ? ` — ${ref}` : ''}`);
+          const jst = judgeResult(item, a.gender, res).st;
+          if (res) lines.push(`• ${item.label}: *${res}*${jst === 'fail' ? ' ❌ NON IDONEO' : (jst === 'none' ? '' : ' ✅')}${dt ? ` (test del ${dt})` : ''}${ref ? ` — ${ref}` : ''}`);
           else lines.push(`• ${item.label}: Da rilevare${ref ? ` — ${ref}` : ''}`);
         });
       });
@@ -5521,7 +5573,7 @@ service cloud.firestore {
       const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(k => `<w:${k} w:val="single" w:sz="4" w:space="0" w:color="999999"/>`).join('');
       return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((x, y) => x + y, 0)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>`
         + `<w:tr>${head.map((h, i) => wCell(h, widths[i], { b: true, fill: 'D9E2F3' })).join('')}</w:tr>`
-        + rows.map(r => `<w:tr>${r.map((c, i) => wCell(c, widths[i], i === 1 ? { b: true } : {})).join('')}</w:tr>`).join('')
+        + rows.map(r => `<w:tr>${r.map((c, i) => (c && typeof c === 'object') ? wCell(c.t, widths[i], { b: true, color: c.color }) : wCell(c, widths[i], i === 1 ? { b: true } : {})).join('')}</w:tr>`).join('')
         + `</w:tbl>`;
     }
     function buildAthleteWordXml(a, includeNotes) {
@@ -5546,9 +5598,10 @@ service cloud.firestore {
         const rows = contestEventItems(c).map(item => {
           const res = String(bucket.res[item.key] || '').trim();
           const dt = formatItalianDate(bucket.dates[item.key] || '');
-          return [item.label, res || 'Da rilevare', res ? dt : '', refText(item, a.gender)];
+          const jst = judgeResult(item, a.gender, res).st;
+          return [item.label, res || 'Da rilevare', res ? dt : '', refText(item, a.gender), jst === 'none' ? '' : { t: jst === 'fail' ? 'NON IDONEO' : 'IDONEO', color: jst === 'fail' ? 'C00000' : '00803C' }];
         });
-        out.push(wTable(['Prova', 'Risultato', 'Data test', 'Riferimento'], rows, [3300, 1500, 1400, 3200]));
+        out.push(wTable(['Prova', 'Risultato', 'Data test', 'Riferimento', 'Esito'], rows, [2900, 1300, 1300, 2800, 1300]));
       });
       if (includeNotes && a.notes && a.notes.trim()) {
         out.push(wPara(wRun('Note', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
@@ -5704,11 +5757,13 @@ service cloud.firestore {
           const ph = item.unit === 'time' ? 'Es. 4:15' : item.unit === 's' ? 'Es. 24.5"' : item.unit === 'cm' ? 'Es. 120 cm' : 'Es. 6 rep';
           const ref = refText(item, gender);
           const key = `${cid}|${item.key}`;
+          const jst = judgeResult(item, gender, d.res[item.key]).st;
+          const jcls = jst === 'fail' ? 'jd-fail' : (jst === 'ok' || jst === 'top') ? 'jd-ok' : '';
           return `
-            <div class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-5 sm:grid-cols-12 gap-2 items-center">
-              <div class="col-span-5 sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}${ref ? `<div class="text-[10px] text-sky-300 font-mono font-normal">${escapeHtml(ref)}</div>` : ''}</div>
+            <div data-ev-row class="bg-tactical-900 border border-tactical-800 rounded-xl p-2.5 grid grid-cols-5 sm:grid-cols-12 gap-2 items-center">
+              <div class="col-span-5 sm:col-span-5 font-bold text-slate-200 text-xs">${escapeHtml(item.label)}${ref ? `<div class="text-[10px] text-sky-300 font-mono font-normal">${escapeHtml(ref)}</div>` : ''}<div data-ev-badge class="text-[10px] font-black ${jst === 'fail' ? 'text-rose-400' : 'text-emerald-400'}">${judgeBadge(jst)}</div></div>
               <div class="col-span-3 sm:col-span-4 min-w-0">
-                <input type="text" data-ev-res="${escapeHtml(key)}" value="${escapeHtml(d.res[item.key] || '')}" placeholder="${escapeHtml(ph)}" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
+                <input type="text" data-ev-res="${escapeHtml(key)}" oninput="updateEvJudge(this)" value="${escapeHtml(d.res[item.key] || '')}" placeholder="${escapeHtml(ph)}" class="${jcls} w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2.5 py-1.5 text-white font-mono text-xs outline-none focus:border-amber-500" />
               </div>
               <div class="col-span-2 sm:col-span-3 min-w-0">
                 <input type="date" data-ev-date="${escapeHtml(key)}" value="${escapeHtml(d.dates[item.key] || '')}" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-1.5 py-1.5 text-slate-300 font-mono text-[10px] outline-none focus:border-amber-500" />
@@ -5821,11 +5876,12 @@ service cloud.firestore {
       document.getElementById('tst-date').value = new Date().toISOString().slice(0, 10);
       document.getElementById('tst-value').value = '';
       document.getElementById('tst-notes').value = '';
+      updateTestJudge();
       const m = document.getElementById('test-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeTestModal() { const m = document.getElementById('test-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function updateTestInputHint() {}
+    function updateTestInputHint() { updateTestJudge(); }
 
     function saveAthleteTest() {
       const a = state.athletes.find(x => x.id === state.selectedAthleteId);
