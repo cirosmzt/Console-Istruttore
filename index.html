@@ -12,7 +12,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v5.3)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v5.5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,13 +302,13 @@ service cloud.firestore {
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v5.3</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v5.5</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
               <button type="button" id="beep-badge" onclick="cycleBeepLevel()" title="Volume dei bip (tocca per cambiare e provare)" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">🔊 Bip</button>
               <button type="button" id="wl-badge" onclick="wlToggle()" title="Tieni lo schermo sempre acceso" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☀️ Schermo</button>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v5.3</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v5.5</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -334,7 +334,7 @@ service cloud.firestore {
         Applicazione ideata e curata dall'allenatore <strong class="text-amber-400">Ciro Accennato</strong>
       </div>
       <div class="font-mono text-slate-300">
-        Versione <strong id="footer-version-label" class="text-amber-300">v5.3</strong>
+        Versione <strong id="footer-version-label" class="text-amber-300">v5.5</strong>
       </div>
     </div>
   </div>
@@ -1118,7 +1118,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '5.3';
+    const APP_VERSION = '5.5';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3308,6 +3308,37 @@ service cloud.firestore {
       }
     };
 
+    // Scaletta della settimana: per ogni fase, quali lavori fare nelle sedute (3 incontri).
+    // weeks = lista di settimane (ognuna con 3 sedute); se ha 1 sola voce vale per ogni settimana della fase.
+    const GP_WEEK_PLAN = {
+      0: { weeks: [['galloway_s1', 'galloway_s1', 'galloway_s1'], ['galloway_s1', 'galloway_s2', 'galloway_s2'], ['galloway_s2', 'galloway_s3', 'galloway_s3'], ['galloway_s3', 'galloway_s4', 'galloway_s4']], first: 1, tip: 'Si sale piano: la corsa aumenta e il cammino diminuisce.' },
+      1: { weeks: [['girale', 'allunghi80', 'girale']], first: 5, tip: 'Corsa continua a ritmo allegro, e una seduta a gambe fresche con gli allunghi.' },
+      2: { weeks: [['gibala60_bando', 'rip_400', 'rip_500']], first: 9, tip: 'Una seduta di intermittente e due di ripetute. Non fare le due ripetute in giorni attaccati.' },
+      3: { weeks: [['piramidale_lattacido', 'gibala60_nativo', 'rip_400']], first: 13, tip: 'Le sedute più dure: tra una e l\'altra serve almeno 1 giorno di riposo.' },
+      4: { weeks: [['norvegese', 'capannelle_400x3', 'rip_400'], ['norvegese', 'capannelle_642', 'rip_500'], ['norvegese', 'capannelle_400x3', 'capannelle_642'], ['norvegese', 'capannelle_642', 'test_finale_1200']], first: 17, tip: 'Alla fine della sett. 20 c\'è la simulazione completa dei 1200 m.' }
+    };
+    const GP_SCARICO_PLAN = ['scarico_m4', 'scarico_m3', 'scarico_m2', 'scarico_m1'];
+    function gpPlanLine(n) {
+      const pl = GP_WEEK_PLAN[n]; if (!pl) return '';
+      const w = pl.weeks[0];
+      return 'Nella settimana alterna: ' + w.map(k => (GP_META[k] || {}).title || k).filter((x, i, arr) => arr.indexOf(x) === i).join(' • ') + '.';
+    }
+    function gpPlanHtml(n) {
+      const pl = GP_WEEK_PLAN[n]; if (!pl) return '';
+      const item = (k, i) => { const m = GP_META[k] || {}; return `<div class="flex items-center justify-between gap-2 bg-tactical-950 border border-tactical-700 rounded-xl p-2.5">
+        <div class="min-w-0"><div class="font-black text-amber-300">Seduta ${i + 1} — ${escapeHtml(m.title || k)}</div><div class="text-[11px] text-slate-300 font-mono">${escapeHtml(m.struct || '')}</div></div>
+        <button onclick="goToTimerProtocol('${k}')" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-tactical-950 font-black">⏱ Timer</button></div>`; };
+      const multi = pl.weeks.length > 1;
+      const blocks = pl.weeks.map((w, wi) => `<div class="space-y-1.5">${multi ? `<div class="font-black text-sky-300 text-[11px] uppercase">Settimana ${pl.first + wi}</div>` : `<div class="font-black text-sky-300 text-[11px] uppercase">Ogni settimana della fase</div>`}${w.map(item).join('')}</div>`).join('');
+      return `<div class="space-y-2"><div class="font-black text-emerald-300 uppercase text-[11px]">📅 Scaletta della settimana (3 incontri)</div>
+        <p class="text-slate-300">${escapeHtml(pl.tip)}</p>${blocks}
+        <p class="text-[11px] text-slate-400">Hai solo 2 incontri? Fai la Seduta 1 e la Seduta 2. Con 1 solo incontro, alterna: una volta la Seduta 1, la volta dopo la 2.</p></div>`;
+    }
+    function gpScaricoHtml() {
+      const item = (k, i) => { const m = GP_META[k] || {}; return `<div class="flex items-center justify-between gap-2 bg-tactical-950 border border-tactical-700 rounded-xl p-2.5"><div class="min-w-0"><div class="font-black text-slate-200">${escapeHtml(m.title || k)}</div><div class="text-[11px] text-slate-300 font-mono">${escapeHtml(m.struct || '')}</div></div><button onclick="goToTimerProtocol('${k}')" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-slate-600 text-white font-black">⏱ Timer</button></div>`; };
+      return `<div class="space-y-2"><div class="font-black text-slate-300 uppercase text-[11px]">⚪ Ultime 4 sedute prima del test: scarico</div>${GP_SCARICO_PLAN.map(item).join('')}</div>`;
+    }
+
     function gpPhaseOf(key) {
       return GP_PHASES.find(p => p.keys.includes(key)) || GP_PHASES[0];
     }
@@ -4066,6 +4097,7 @@ service cloud.firestore {
               <p class="text-slate-300 leading-relaxed"><b class="text-sky-300">Per chi è:</b> ${escapeHtml(p.who)}</p>
               <p class="text-slate-300 leading-relaxed"><b class="text-emerald-300">Obiettivo:</b> ${escapeHtml(p.goal)}</p>
               ${refHtml}
+              <p class="text-emerald-200 bg-tactical-950 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">📅 <b>Nella settimana:</b> con 2 incontri fai Seduta A e Seduta B. Con 3 incontri: A, B, A. La settimana dopo: B, A, B. Così non fai sempre lo stesso lavoro.</p>
               <p class="text-slate-400 bg-tactical-950 border border-tactical-800 rounded-lg px-2.5 py-1.5 leading-relaxed">📖 <b>Come leggere:</b> «3 × 8» = 3 serie da 8 ripetizioni (una serie = un blocco fatto di fila). «3 × 20"» = 3 volte, ognuna da 20 secondi (appeso o fermo in posizione). Tra una serie e l'altra c'è il recupero (tasto ⏱).</p>
           ${p.legend ? `<p class="text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">ℹ️ ${escapeHtml(p.legend)}</p>` : ''}
             </div>
@@ -4627,6 +4659,8 @@ service cloud.firestore {
             </div>
           </div>
           <p class="text-slate-200">${b.detail}</p>
+          ${gpPlanHtml(state.workoutLevel)}
+          ${state.workoutLevel === 4 ? gpScaricoHtml() : ''}
           <p class="text-slate-300">Concorso attivo: <strong class="text-white">${escapeHtml(c.name)}</strong> • Distanza gara: <strong class="font-mono text-amber-300">${c.runDistance}m</strong> (Maschi Max ${formatTime(c.run.mMax)} / Min ${formatTime(c.run.mMin)} • Femmine Max ${formatTime(c.run.fMax)} / Min ${formatTime(c.run.fMin)}).</p>
         </div>
       `;
@@ -5690,9 +5724,11 @@ service cloud.firestore {
     function daysText(a, c) {
       const ds = athleteBucket(a, c.id).examDate;
       const D = examDaysLeft(ds);
-      if (D === null) return ds ? 'Data della prova già passata' : 'Data della prova non inserita (consiglio basato solo sul risultato)';
+      if (D === null) return ds ? 'Data della prova già passata' : 'Data della prova non ancora uscita: vai avanti col percorso. Appena la sai, inseriscila e il consiglio si adatta';
       if (D === 0) return 'La prova è OGGI';
-      return `Mancano ${D} giorni (circa ${Math.floor(D / 7)} settimane) alla prova`;
+      const W0 = Math.floor(D / 7);
+      const ph = W0 > 20 ? `, il percorso da 20 settimane parte tra ${W0 - 20} settimane (ora: base)` : (W0 >= 4 ? ', sei dentro il percorso finale' : ', ultime sedute: scarico');
+      return `Mancano ${D} giorni (circa ${W0} settimane) alla prova${ph}`;
     }
     // Il consiglio dipende dal risultato del test (tempo o numero) E dai giorni che mancano alla prova
     function recommendFor(a, c, item, raw) {
@@ -5716,8 +5752,16 @@ service cloud.firestore {
           else if (W < 9 - week) w = Math.min(8, Math.max(week, 9 - W));
           if (w !== week) adj = ` ⚠️ Il tempo è poco: invece della settimana ${week} parti dalla ${w}.`;
         }
-        return { text: `${pr.label.replace(/^[^A-Za-zÀ-ú]+/, '')} — parti dalla settimana ${w}. ${why}${adj}`, days, act: `openRecommendation('strength','${key}',${w})` };
+        const farTxt = (W !== null && W > 20) ? ` ⏳ Mancano ${W} settimane: hai tempo, fai il programma per intero senza saltare settimane. Con 3 incontri: A, B, A (la settimana dopo B, A, B).` : '';
+        return { text: `${pr.label.replace(/^[^A-Za-zÀ-ú]+/, '')} — parti dalla settimana ${w}. ${why}${adj}${farTxt}`, days, act: `openRecommendation('strength','${key}',${w})` };
       };
+      if (item.key === 'run' && W !== null && W > 20) {
+        const q0 = v / mn;
+        const nb = Math.min(q0 >= 1.25 ? 0 : q0 >= 1.12 ? 1 : q0 >= 1.04 ? 2 : q0 > 1 ? 3 : 4, 1);
+        const ph = GP_PHASES[nb];
+        const lead = st === 'fail' ? 'Ora fai la BASE' : 'Idoneo: mantieni la base';
+        return { text: `Mancano ${W} settimane. ${lead} (${ph.short}, ${ph.title}). Il percorso di 20 settimane parte tra ${W - 20} settimane. ${gpPlanLine(nb)}`, days, act: `openRecommendation('run',${nb})` };
+      }
       if (item.key === 'run') {
         const q = v / mn;
         const n0 = q >= 1.25 ? 0 : q >= 1.12 ? 1 : q >= 1.04 ? 2 : q > 1 ? 3 : 4;
@@ -5728,7 +5772,7 @@ service cloud.firestore {
         }
         const ph = GP_PHASES[n];
         const adj = n !== n0 ? ` ⚠️ Il tempo è poco: dal risultato sarebbe la ${GP_PHASES[n0].short}.` : '';
-        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}.${adj}`, days, act: `openRecommendation('run',${n})` };
+        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}. ${gpPlanLine(Math.min(n, 4))}${adj}`, days, act: `openRecommendation('run',${n})` };
       }
       if (item.key === 'swim') {
         const q = v / mn;
