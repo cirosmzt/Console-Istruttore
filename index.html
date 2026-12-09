@@ -13,7 +13,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.0)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,14 +306,14 @@ service cloud.firestore {
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.0</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.1</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
               <button type="button" id="theme-badge" onclick="toggleTheme()" title="Cambia tra schermo giorno e notte" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">☀️ Giorno</button>
               <button type="button" id="beep-badge" onclick="cycleBeepLevel()" title="Volume dei bip (tocca per cambiare e provare)" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">🔊 Bip</button>
               <button type="button" id="wl-badge" onclick="wlToggle()" title="Tieni lo schermo sempre acceso" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☀️ Schermo</button>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.0</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.1</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -339,7 +339,7 @@ service cloud.firestore {
         Applicazione ideata e curata dall'allenatore <strong class="text-amber-400">Ciro Accennato</strong>
       </div>
       <div class="font-mono text-slate-300">
-        Versione <strong id="footer-version-label" class="text-amber-300">v6.0</strong>
+        Versione <strong id="footer-version-label" class="text-amber-300">v6.1</strong>
       </div>
     </div>
   </div>
@@ -1123,7 +1123,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '6.0';
+    const APP_VERSION = '6.1';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3318,9 +3318,9 @@ service cloud.firestore {
     const GP_WEEK_PLAN = {
       0: { weeks: [['galloway_s1', 'galloway_s1', 'galloway_s1'], ['galloway_s1', 'galloway_s2', 'galloway_s2'], ['galloway_s2', 'galloway_s3', 'galloway_s3'], ['galloway_s3', 'galloway_s4', 'galloway_s4']], first: 1, tip: 'Si sale piano: la corsa aumenta e il cammino diminuisce.' },
       1: { weeks: [['girale', 'allunghi80', 'girale']], first: 5, tip: 'Corsa continua a ritmo allegro, e una seduta a gambe fresche con gli allunghi.' },
-      2: { weeks: [['gibala60_bando', 'rip_400', 'rip_500']], first: 9, tip: 'Una seduta di intermittente e due di ripetute. Non fare le due ripetute in giorni attaccati.' },
-      3: { weeks: [['piramidale_lattacido', 'gibala60_nativo', 'rip_400']], first: 13, tip: 'Le sedute più dure: tra una e l\'altra serve almeno 1 giorno di riposo.' },
-      4: { weeks: [['norvegese', 'capannelle_400x3', 'rip_400'], ['norvegese', 'capannelle_642', 'rip_500'], ['norvegese', 'capannelle_400x3', 'capannelle_642'], ['norvegese', 'capannelle_642', 'test_finale_1200']], first: 17, tip: 'Alla fine della sett. 20 c\'è la simulazione completa dei 1200 m.' }
+      2: { weeks: [['gibala60_bando', 'allunghi80', 'rip_400'], ['gibala60_bando', 'allunghi80', 'rip_500'], ['gibala60_bando', 'allunghi80', 'rip_400'], ['girale', 'allunghi80', 'rip_500']], first: 9, tip: 'Solo 2 sedute dure a settimana (la 1 e la 3). La seduta di mezzo è leggera. La sett. 12 è più morbida.' },
+      3: { weeks: [['piramidale_lattacido', 'allunghi80', 'gibala60_nativo'], ['rip_400', 'allunghi80', 'gibala60_bando'], ['piramidale_lattacido', 'allunghi80', 'gibala60_nativo'], ['rip_400', 'allunghi80', 'girale']], first: 13, tip: 'Sono le sedute più dure: solo 2 a settimana, con la leggera in mezzo. La sett. 16 è più morbida.' },
+      4: { weeks: [['norvegese', 'allunghi80', 'capannelle_400x3'], ['norvegese', 'allunghi80', 'capannelle_642'], ['capannelle_400x3', 'allunghi80', 'capannelle_642'], ['capannelle_642', 'allunghi80', 'test_finale_1200']], first: 17, tip: 'Solo 2 sedute dure a settimana. Nella sett. 20 la simulazione dei 1200 m è l\'ultima seduta, a gambe fresche.' }
     };
     const GP_SCARICO_PLAN = ['scarico_m4', 'scarico_m3', 'scarico_m2', 'scarico_m1'];
     function gpPlanLine(n) {
@@ -3337,7 +3337,7 @@ service cloud.firestore {
       const blocks = pl.weeks.map((w, wi) => `<div class="space-y-1.5">${multi ? `<div class="font-black text-sky-300 text-[11px] uppercase">Settimana ${pl.first + wi}</div>` : `<div class="font-black text-sky-300 text-[11px] uppercase">Ogni settimana della fase</div>`}${w.map(item).join('')}</div>`).join('');
       return `<div class="space-y-2"><div class="font-black text-emerald-300 uppercase text-[11px]">📅 Scaletta della settimana (3 incontri)</div>
         <p class="text-slate-300">${escapeHtml(pl.tip)}</p>${blocks}
-        <p class="text-[11px] text-slate-400">Hai solo 2 incontri? Fai la Seduta 1 e la Seduta 2. Con 1 solo incontro, alterna: una volta la Seduta 1, la volta dopo la 2.</p></div>`;
+        <p class="text-[11px] text-slate-400">Fai anche forza o nuoto nello stesso giorno? Nella corsa tieni solo la seduta leggera. Le sedute dure di corsa e la forza pesante non vanno nello stesso giorno.<br>Hai solo 2 incontri? Fai la Seduta 1 e la Seduta 2. Con 1 solo incontro, alterna: una volta la Seduta 1, la volta dopo la 2.</p></div>`;
     }
     function gpScaricoHtml() {
       const item = (k, i) => { const m = GP_META[k] || {}; return `<div class="flex items-center justify-between gap-2 bg-tactical-950 border border-tactical-700 rounded-xl p-2.5"><div class="min-w-0"><div class="font-black text-slate-200">${escapeHtml(m.title || k)}</div><div class="text-[11px] text-slate-300 font-mono">${escapeHtml(m.struct || '')}</div></div><button onclick="goToTimerProtocol('${k}')" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-slate-600 text-white font-black">⏱ Timer</button></div>`; };
@@ -3765,15 +3765,15 @@ service cloud.firestore {
         legend: '',
         notes: ['Impari a stare appeso e a usare le spalle. Tutto facile.', 'Meno serie ma più tenuta: la schiena lavora di più.', 'Più serie. Cominci le discese lente dall\'alto.', 'Settimana leggera: tecnica e recuperi lunghi, mai a cedimento.', 'Nuovo ciclo: arriva l\'elastico per aiutarti nella salita.', 'Meno aiuto e più tenuta in alto.', 'Picco: salite con poco aiuto.', 'Scarico, poi TEST: prova 1 trazione completa.'],
         A: { title: 'Seduta A • Schiena e spalle', items: [
-          ['Dead hang (appeso, spalle attive)', ['3 × 15"', '3 × 20"', '4 × 20"', '2 × 20"', '4 × 25"', '4 × 30"', '5 × 30"', '2 × 20"'], 90],
-          ['Trazioni scapolari (braccia tese, muovi solo le spalle)', ['3 × 8', '3 × 10', '4 × 10', '2 × 8', '4 × 10', '4 × 12', '4 × 12', '2 × 8'], 75],
-          ['Australian pull-up (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 12', '2 × 8', '4 × 10', '4 × 12', '4 × 12', ''], 90]] },
+          ['Dead hang (appeso, spalle attive)', ['3 × 15"', '3 × 20"', '3 × 20"', '2 × 20"', '3 × 25"', '4 × 25"', '4 × 30"', '2 × 20"'], 90],
+          ['Trazioni scapolari (braccia tese, muovi solo le spalle)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '3 × 10', '4 × 10', '4 × 10', '2 × 8'], 75],
+          ['Australian pull-up (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '3 × 10', '4 × 10', '4 × 10', ''], 90]] },
         B: { title: 'Seduta B • Verso la prima trazione', items: [
           ['Appeso alla sbarra, facile (tecnica)', ['2 × 15"', '2 × 20"', '2 × 20"', '2 × 15"', '', '', '', ''], 75],
           ['Australian pull-up lenta (3" su, 3" giù)', ['2 × 6', '2 × 8', '', '', '', '', '', ''], 90],
-          ['Discese lente dall\'alto (salta su, scendi piano)', ['', '', '3 × 3 da 3"', '2 × 3 da 3"', '4 × 3 da 5"', '5 × 3 da 5"', '5 × 3 da 6–7"', '1 × 1 da 10"'], 120],
-          ['Trazioni con elastico (ti aiuta a salire)', ['', '', '', '', '3 × 3', '4 × 3', '4 × 4', ''], 120],
-          ['Tenuta con mento sopra la sbarra', ['', '', '', '', '3 × 5"', '4 × 8"', '4 × 10"', ''], 90],
+          ['Discese lente dall\'alto (salta su, scendi piano)', ['', '', '3 × 3 da 3"', '2 × 3 da 3"', '3 × 3 da 5"', '4 × 3 da 5"', '4 × 3 da 6–7"', '1 × 1 da 10"'], 120],
+          ['Trazioni con elastico (ti aiuta a salire)', ['', '', '', '', '3 × 3', '3 × 3', '4 × 3', ''], 120],
+          ['Tenuta con mento sopra la sbarra', ['', '', '', '', '3 × 5"', '3 × 8"', '4 × 8"', ''], 90],
           ['TEST: 1 trazione completa', ['', '', '', '', '', '', '', '3 tentativi'], 150]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Prima di ogni seduta: 5 minuti di mobilità per spalle e scapole.', 'La settimana di scarico non si salta: serve per crescere.', 'A fine settimana 4 rifai il test di ingresso: se vai meglio, puoi saltare avanti.']
       },
@@ -3786,14 +3786,14 @@ service cloud.firestore {
         notes: ['Prima fai il TEST: quante trazioni di fila? Quel numero è M. Poi tanto volume, facile.', 'Poche serie, più dure e più lente.', 'Il volume più alto del ciclo.', 'Scarico: metà lavoro, tutto facile.', 'Secondo ciclo: rifai il test di M e ricalcola.', 'Intensità: zavorra e pause in alto.', 'Picco: simulazione della prova da 1 minuto.', 'Scarico, poi TEST finale: quante trazioni in 1 minuto.'],
         A: { title: 'Seduta A • Volume', items: [
           ['TEST massimale (1 serie a cedimento) = M', ['1 serie', '', '', '', '1 serie', '', '', ''], 0],
-          ['Serie controllate (fermati 2–3 trazioni prima del cedimento)', ['4 × M−3', '5 × M−3', '5 × M−2', '3 × M−3', '5 × M−2', '5 × M−3', '4 × M−3', '3 × M−4'], 120],
-          ['Ogni minuto, a minuti (allo scattare del minuto fai le trazioni, il resto del minuto riposi)', ['8 min da 2', '8 min da 3', '10 min da 3', '5 min da 2', '10 min da 3', '6 min da 3', '8 min da 3', ''], 0],
-          ['Scala 1-2-3-4 (poche pause tra i gradini)', ['', '', '3 scale', '', '3 scale', '', '2 scale fino a 5', ''], 120]] },
+          ['Serie controllate (fermati 2–3 trazioni prima del cedimento)', ['4 × M−3', '4 × M−3', '4 × M−2', '3 × M−3', '4 × M−2', '4 × M−3', '4 × M−3', '3 × M−4'], 120],
+          ['Scala 1-2-3-4 (poche pause tra i gradini)', ['', '', '2 scale', '', '3 scale', '', '2 scale fino a 5', ''], 120]] },
         B: { title: 'Seduta B • Forza e gara', items: [
-          ['Trazioni lente (3" su, 3" giù)', ['3 × M÷2', '4 × 3', '4 × M÷2', '2 × M÷2', '4 × M÷2', '5 × 3', '3 × M÷2', '2 × M÷2'], 150],
-          ['Con pausa 2" mento sopra la sbarra', ['', '3 × 3', '', '', '', '4 × 3', '4 × 2', ''], 150],
-          ['Con zavorra (zaino 3–5 kg)', ['', '4 × 3', '', '', '', '5 × 2', '', ''], 150],
-          ['Simulazione gara: 1 minuto, più trazioni possibili', ['', '', '', '', '1 × 1 min', '1 × 1 min', '2 × 1 min', 'TEST 1 min'], 240]] },
+          ['Trazioni lente (3" su, 3" giù)', ['3 × M÷2', '3 × 3', '3 × M÷2', '2 × M÷2', '3 × M÷2', '4 × 3', '3 × M÷2', '2 × M÷2'], 150],
+          ['Con pausa 2" mento sopra la sbarra', ['', '3 × 3', '', '', '', '3 × 3', '', ''], 150],
+          ['Con zavorra (zaino 3–5 kg)', ['', '', '3 × 3', '', '', '', '4 × 2', ''], 150],
+          ['Simulazione gara: 1 minuto, più trazioni possibili', ['', '', '', '', '1 × 1 min', '1 × 1 min', '2 × 1 min', 'TEST 1 min'], 240],
+          ['Ogni minuto, a minuti (a ogni minuto fai M÷3 ripetizioni, il resto del minuto riposi)', ['6 min da M÷3', '6 min da M÷3', '', '', '6 min da M÷3', '', '', ''], 0]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Nelle serie fermati prima del cedimento: il cedimento si fa solo nel test.', 'Mai trazioni a cedimento nei 3 giorni prima della prova.']
       },
       {
@@ -3804,12 +3804,12 @@ service cloud.firestore {
         legend: '',
         notes: ['Mani su un rialzo alto: il lavoro è più facile.', 'Più tenuta e piegamenti sulle ginocchia.', 'Più serie. Arrivano le discese lente a terra.', 'Settimana leggera: tecnica, niente cedimento.', 'Nuovo ciclo: rialzo più basso.', 'Rialzo basso e discese più lente.', 'Picco: primi piegamenti completi.', 'Scarico, poi TEST: 3 tentativi di piegamento completo.'],
         A: { title: 'Seduta A • Spinta e corpo dritto', items: [
-          ['Piegamenti inclinati (mani su un rialzo, sempre più basso)', ['3 × 8 panca alta', '3 × 10 panca alta', '4 × 10 panca media', '2 × 8 panca media', '4 × 10 panca media', '4 × 8 sedia bassa', '4 × 10 sedia bassa', '2 × 8 sedia bassa'], 75],
-          ['Plank sugli avambracci (corpo dritto)', ['3 × 20"', '3 × 25"', '3 × 30"', '2 × 20"', '3 × 40"', '3 × 45"', '3 × 50"', '2 × 30"'], 60]] },
+          ['Piegamenti inclinati (mani su un rialzo, sempre più basso)', ['3 × 8 panca alta', '3 × 10 panca alta', '3 × 10 panca media', '2 × 8 panca media', '3 × 10 panca media', '4 × 8 sedia bassa', '4 × 8 sedia bassa', '2 × 8 sedia bassa'], 75],
+          ['Plank sugli avambracci (corpo dritto)', ['3 × 20"', '3 × 25"', '3 × 30"', '2 × 20"', '3 × 35"', '3 × 40"', '3 × 40"', '2 × 30"'], 60]] },
         B: { title: 'Seduta B • Verso il piegamento completo', items: [
-          ['Piegamenti sulle ginocchia (il petto sfiora terra)', ['2 × 6', '3 × 6', '3 × 8', '2 × 6', '3 × 10', '3 × 12', '3 × 12', ''], 75],
-          ['Discese lente a terra (dal plank, 4" per scendere)', ['', '', '3 × 4', '2 × 3', '4 × 4 da 4"', '4 × 5 da 4"', '4 × 5 da 5"', ''], 90],
-          ['Piegamento completo (anche uno alla volta)', ['', '', '', '', '3 × 2', '3 × 3', '4 × 3', 'TEST 3 tentativi'], 120]] },
+          ['Piegamenti sulle ginocchia (il petto sfiora terra)', ['2 × 6', '3 × 6', '3 × 8', '2 × 6', '3 × 8', '3 × 10', '3 × 10', ''], 75],
+          ['Discese lente a terra (dal plank, 4" per scendere)', ['', '', '3 × 4', '2 × 3', '3 × 4 da 4"', '4 × 4 da 4"', '4 × 4 da 5"', ''], 90],
+          ['Piegamento completo (anche uno alla volta)', ['', '', '', '', '3 × 2', '3 × 3', '3 × 3', 'TEST 3 tentativi'], 120]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Petto che sfiora il suolo e bacino in linea: le ripetizioni sporche non contano.', 'La settimana di scarico non si salta.']
       },
       {
@@ -3821,14 +3821,14 @@ service cloud.firestore {
         notes: ['Prima fai il TEST: quanti piegamenti di fila? Quel numero è M. Poi volume facile.', 'Meno ripetizioni ma più difficili.', 'Il volume più alto del ciclo.', 'Scarico: metà lavoro, tutto facile.', 'Secondo ciclo: rifai il test di M e ricalcola.', 'Intensità: piedi rialzati, pause ed esplosivi.', 'Picco: simulazione della prova.', 'Scarico, poi TEST finale nel tempo della prova.'],
         A: { title: 'Seduta A • Volume', items: [
           ['TEST massimale (1 serie a cedimento) = M', ['1 serie', '', '', '', '1 serie', '', '', ''], 0],
-          ['Serie controllate (fermati 2–3 piegamenti prima del cedimento)', ['4 × M−3', '4 × M−3', '5 × M−3', '3 × M−3', '5 × M−3', '4 × M−3', '4 × M−3', '3 × M−4'], 90],
-          ['Ogni minuto, a minuti (allo scattare del minuto fai i piegamenti, il resto del minuto riposi)', ['8 min da M÷2', '8 min da M÷2', '10 min da M÷2', '5 min da M÷2', '10 min da M÷2', '6 min da M÷2', '8 min da M÷2', ''], 0],
+          ['Serie controllate (fermati 2–3 piegamenti prima del cedimento)', ['4 × M−3', '4 × M−3', '4 × M−3', '3 × M−3', '4 × M−3', '4 × M−3', '4 × M−3', '3 × M−4'], 90],
           ['Serie a ritmo (1 piegamento ogni 2 secondi)', ['', '', '3 × 30"', '', '3 × 40"', '', '3 × 45"', ''], 90]] },
         B: { title: 'Seduta B • Forza e gara', items: [
-          ['Piedi rialzati (su una panca)', ['3 × 6', '4 × 5', '4 × 8', '2 × 6', '4 × 8', '5 × 5', '4 × 8', '2 × 6'], 90],
-          ['Pausa 2" con il petto in basso', ['', '3 × 5', '', '', '', '4 × 5', '4 × 4', ''], 90],
-          ['Esplosivi (spingi forte, le mani si staccano)', ['', '3 × 4', '', '', '', '4 × 4', '5 × 3', ''], 120],
-          ['Simulazione gara (nel tempo della prova)', ['', '', '', '', '1 prova', '1 prova', '2 prove', 'TEST finale'], 240]] },
+          ['Piedi rialzati (su una panca)', ['3 × 6', '3 × 5', '3 × 8', '2 × 6', '3 × 8', '4 × 5', '3 × 8', '2 × 6'], 90],
+          ['Pausa 2" con il petto in basso', ['', '3 × 5', '', '', '', '', '3 × 4', ''], 90],
+          ['Esplosivi (spingi forte, le mani si staccano)', ['', '', '', '', '', '3 × 4', '', ''], 120],
+          ['Simulazione gara (nel tempo della prova)', ['', '', '', '', '1 prova', '1 prova', '2 prove', 'TEST finale'], 240],
+          ['Ogni minuto, a minuti (a ogni minuto fai M÷3 ripetizioni, il resto del minuto riposi)', ['6 min da M÷3', '', '6 min da M÷3', '', '6 min da M÷3', '', '', ''], 0]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Ritmo costante: meglio piano e puliti che veloci e sporchi.', 'Il cedimento si fa solo nel test.']
       },
       {
@@ -3839,14 +3839,14 @@ service cloud.firestore {
         legend: '',
         notes: ['Gambe forti e tecnica di stacco. Tutto facile.', 'Un po\' più di lavoro e rincorsa più lunga.', 'Più volume. Primi salti sopra l\'asticella bassa.', 'Settimana leggera: pochi salti, tecnica pulita.', 'Nuovo ciclo: salti un po\' più alti.', 'Più qualità: stacco forte e veloce.', 'Picco: salti vicino alla quota di gara.', 'Scarico, poi TEST: la quota della prova, 3 tentativi.'],
         A: { title: 'Seduta A • Forza delle gambe', items: [
-          ['Squat a corpo libero', ['3 × 10', '3 × 12', '4 × 12', '2 × 10', '4 × 12', '4 × 15', '4 × 15', '2 × 10'], 75],
-          ['Affondi alternati (per gamba)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '4 × 10', '4 × 10', '4 × 12', '2 × 8'], 75],
-          ['Polpacci sulle punte', ['3 × 15', '3 × 15', '4 × 15', '2 × 15', '4 × 20', '4 × 20', '4 × 20', '2 × 15'], 60]] },
+          ['Squat a corpo libero', ['3 × 10', '3 × 12', '3 × 12', '2 × 10', '3 × 12', '4 × 12', '4 × 12', '2 × 10'], 75],
+          ['Affondi alternati (per gamba)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '3 × 10', '4 × 10', '4 × 10', '2 × 8'], 75],
+          ['Polpacci sulle punte', ['3 × 15', '3 × 15', '3 × 15', '2 × 15', '3 × 20', '4 × 15', '4 × 15', '2 × 15'], 60]] },
         B: { title: 'Seduta B • Tecnica di salto', items: [
-          ['Skip alti (ginocchio alto, 15 m)', ['4 × 15 m', '4 × 15 m', '5 × 15 m', '3 × 15 m', '5 × 15 m', '6 × 15 m', '6 × 15 m', '3 × 15 m'], 60],
-          ['Rincorsa e stacco senza asticella', ['5 × 5 passi', '6 × 5 passi', '6 × 7 passi', '4 × 5 passi', '6 × 7 passi', '8 × 7 passi', '8 × 7 passi', '4 × 5 passi'], 60],
-          ['Salti sopra asticella bassa (60–70% della quota di gara)', ['', '', '8 salti', '5 salti', '10 salti', '10 salti', '12 salti', ''], 90],
-          ['Balzi su un gradino (pochi, di qualità)', ['', '', '', '', '3 × 5', '4 × 5', '4 × 5', ''], 90],
+          ['Skip alti (ginocchio alto, 15 m)', ['4 × 15 m', '4 × 15 m', '4 × 15 m', '3 × 15 m', '4 × 15 m', '5 × 15 m', '5 × 15 m', '3 × 15 m'], 60],
+          ['Rincorsa e stacco senza asticella', ['5 × 5 passi', '5 × 5 passi', '6 × 5 passi', '4 × 5 passi', '6 × 5 passi', '6 × 7 passi', '6 × 7 passi', '4 × 5 passi'], 60],
+          ['Salti sopra asticella bassa (60–70% della quota di gara)', ['', '', '8 salti', '5 salti', '8 salti', '10 salti', '10 salti', ''], 90],
+          ['Balzi su un gradino (pochi, di qualità)', ['', '', '', '', '3 × 5', '3 × 5', '4 × 5', ''], 90],
           ['TEST: quota di gara', ['', '', '', '', '', '', '', '3 tentativi'], 180]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Riscaldamento lungo prima di ogni salto.', 'Alza la quota solo se i salti sono puliti.']
       },
@@ -3858,14 +3858,14 @@ service cloud.firestore {
         legend: '',
         notes: ['Forza ed elasticità: tanto volume facile.', 'Pochi salti, alle quote alte.', 'Il volume più alto del ciclo.', 'Scarico: pochi salti facili.', 'Secondo ciclo: un po\' più di carico.', 'Intensità: tentativi alti, recupero lungo.', 'Picco: quote vicine alla gara.', 'Scarico, poi TEST: la quota della prova.'],
         A: { title: 'Seduta A • Forza ed elasticità', items: [
-          ['Squat con zaino (5–10 kg)', ['3 × 8', '4 × 6', '4 × 8', '2 × 6', '4 × 8', '5 × 5', '4 × 6', '2 × 6'], 120],
-          ['Balzi in lungo da fermo', ['4 × 5', '4 × 5', '5 × 5', '3 × 4', '5 × 5', '5 × 4', '4 × 4', '3 × 4'], 90],
-          ['Salti sul box (30–50 cm), scendi piano', ['3 × 5', '3 × 5', '4 × 5', '2 × 5', '4 × 5', '4 × 4', '4 × 4', '2 × 4'], 90],
-          ['Polpacci con zaino', ['3 × 12', '4 × 10', '4 × 12', '2 × 10', '4 × 12', '4 × 10', '4 × 12', '2 × 10'], 60]] },
+          ['Squat con zaino (5–10 kg)', ['3 × 8', '3 × 6', '4 × 6', '2 × 6', '3 × 8', '4 × 5', '3 × 6', '2 × 6'], 120],
+          ['Balzi in lungo da fermo', ['3 × 5', '3 × 5', '4 × 5', '2 × 5', '4 × 5', '4 × 4', '3 × 4', '2 × 4'], 90],
+          ['Salti sul box (30–50 cm), scendi piano', ['3 × 5', '3 × 4', '3 × 5', '2 × 5', '3 × 5', '3 × 4', '3 × 4', '2 × 4'], 90],
+          ['Polpacci con zaino', ['3 × 12', '3 × 10', '3 × 12', '2 × 10', '3 × 12', '3 × 10', '3 × 12', '2 × 10'], 60]] },
         B: { title: 'Seduta B • Salto specifico', items: [
-          ['Rincorsa e stacco veloce, senza salto (6–8 passi)', ['6 × 7 passi', '6 × 7 passi', '8 × 7 passi', '4 × 7 passi', '8 × 7 passi', '6 × 7 passi', '6 × 7 passi', '4 × 7 passi'], 60],
-          ['Salti a quota media (70–85% della quota di gara)', ['20 salti', '10 salti', '30 salti', '10 salti', '25 salti', '12 salti', '20 salti', '8 salti'], 90],
-          ['Tentativi alti (90–100% della quota)', ['', '6 tentativi', '', '', '', '8 tentativi', '8 tentativi', '3 tentativi TEST'], 180]] },
+          ['Rincorsa e stacco veloce, senza salto (6–8 passi)', ['5 × 7 passi', '5 × 7 passi', '6 × 7 passi', '4 × 7 passi', '6 × 7 passi', '5 × 7 passi', '5 × 7 passi', '4 × 7 passi'], 60],
+          ['Salti a quota media (70–85% della quota di gara)', ['15 salti', '10 salti', '20 salti', '10 salti', '20 salti', '10 salti', '15 salti', '8 salti'], 90],
+          ['Tentativi alti (90–100% della quota)', ['', '6 tentativi', '', '', '', '6 tentativi', '6 tentativi', '3 tentativi TEST'], 180]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Tentativi alti: riposa 3 minuti tra uno e l\'altro.', 'Se i salti diventano sporchi o lenti, scendi di quota.']
       }
       ,
@@ -3877,13 +3877,13 @@ service cloud.firestore {
         legend: '',
         notes: ['Impari il movimento lento e pulito: petto a terra, in piedi.', 'Un po\' più di ripetizioni, sempre lente.', 'Più volume. Primi blocchi a ritmo facile.', 'Settimana leggera: tecnica, niente fiatone.', 'Nuovo ciclo: il ritmo sale.', 'Più ritmo, stessa tecnica.', 'Picco: blocchi lunghi a ritmo costante.', 'Scarico, poi TEST: burpees in 1 minuto.'],
         A: { title: 'Seduta A • Tecnica e forza di base', items: [
-          ['Burpees lenti senza salto (petto a terra, poi in piedi)', ['3 × 5', '3 × 6', '4 × 6', '2 × 5', '4 × 8', '4 × 8', '4 × 10', '2 × 6'], 90],
-          ['Squat a corpo libero', ['3 × 10', '3 × 12', '4 × 12', '2 × 10', '4 × 12', '4 × 15', '4 × 15', '2 × 10'], 60],
-          ['Plank (corpo dritto)', ['3 × 20"', '3 × 25"', '3 × 30"', '2 × 20"', '3 × 35"', '3 × 40"', '3 × 45"', '2 × 30"'], 60]] },
+          ['Burpees lenti senza salto (petto a terra, poi in piedi)', ['3 × 5', '3 × 6', '3 × 6', '2 × 5', '3 × 8', '4 × 8', '4 × 8', '2 × 6'], 90],
+          ['Squat a corpo libero', ['3 × 10', '3 × 12', '3 × 12', '2 × 10', '3 × 12', '3 × 15', '3 × 15', '2 × 10'], 60],
+          ['Plank (corpo dritto)', ['3 × 20"', '3 × 25"', '3 × 30"', '2 × 20"', '3 × 30"', '3 × 35"', '3 × 40"', '2 × 30"'], 60]] },
         B: { title: 'Seduta B • Ritmo e fiato', items: [
           ['Passi indietro e avanti (come il burpees, senza piegamento)', ['3 × 8', '3 × 10', '', '', '', '', '', ''], 60],
-          ['Burpees a ritmo facile (circa 1 ogni 4 secondi)', ['', '2 × 30"', '3 × 30"', '2 × 30"', '3 × 40"', '4 × 40"', '4 × 45"', ''], 90],
-          ['Salti a piedi uniti sul posto', ['2 × 10', '3 × 10', '3 × 12', '2 × 10', '3 × 12', '4 × 12', '4 × 12', ''], 60],
+          ['Burpees a ritmo facile (circa 1 ogni 4 secondi)', ['', '2 × 30"', '3 × 30"', '2 × 30"', '3 × 30"', '3 × 40"', '4 × 40"', ''], 90],
+          ['Salti a piedi uniti sul posto', ['2 × 10', '3 × 10', '3 × 10', '2 × 10', '3 × 12', '3 × 12', '3 × 12', ''], 60],
           ['TEST: burpees in 1 minuto', ['', '', '', '', '', '', '', '1 × 1 min'], 0]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Petto a terra e salto in piedi: i burpees sporchi non contano nella prova.', 'La settimana di scarico non si salta.']
       },
@@ -3896,12 +3896,12 @@ service cloud.firestore {
         notes: ['Prima fai il TEST: quanti burpees in 1 minuto? Quel numero è M. Poi volume facile.', 'Intervalli più duri e esplosivi.', 'Il volume più alto del ciclo.', 'Scarico: metà lavoro, tutto facile.', 'Secondo ciclo: rifai il test di M.', 'Intensità: intervalli e burpees esplosivi.', 'Picco: simulazione della prova.', 'Scarico, poi TEST finale: burpees in 1 minuto.'],
         A: { title: 'Seduta A • Volume', items: [
           ['TEST: burpees in 1 minuto = M', ['1 prova', '', '', '', '1 prova', '', '', ''], 0],
-          ['Serie da metà di M, con recupero', ['4 × M÷2', '5 × M÷2', '5 × M÷2', '3 × M÷2', '5 × M÷2', '4 × M÷2', '4 × M÷2', '3 × M÷2'], 60],
-          ['Ogni minuto, a minuti (allo scattare del minuto fai M÷2 burpees, il resto del minuto riposi)', ['8 min da M÷2', '8 min da M÷2', '10 min da M÷2', '5 min da M÷2', '10 min da M÷2', '6 min da M÷2', '8 min da M÷2', ''], 0]] },
+          ['Serie da metà di M, con recupero', ['4 × M÷2', '3 × M÷2', '4 × M÷2', '3 × M÷2', '4 × M÷2', '3 × M÷2', '4 × M÷2', '3 × M÷2'], 60]] },
         B: { title: 'Seduta B • Ritmo e gara', items: [
-          ['Intervalli: 30" forte + 30" riposo', ['6 × 30"', '8 × 30"', '8 × 30"', '4 × 30"', '10 × 30"', '8 × 30"', '10 × 30"', '4 × 30"'], 0],
-          ['Burpees esplosivi (salto alto, battito di mani)', ['', '3 × 5', '', '', '', '4 × 5', '4 × 5', ''], 90],
-          ['Simulazione gara: 1 minuto a ritmo costante', ['', '', '', '', '1 × 1 min', '2 × 1 min', '2 × 1 min', 'TEST 1 min'], 240]] },
+          ['Intervalli: 30" forte + 30" riposo', ['6 × 30"', '6 × 30"', '8 × 30"', '4 × 30"', '8 × 30"', '6 × 30"', '8 × 30"', '4 × 30"'], 0],
+          ['Burpees esplosivi (salto alto, battito di mani)', ['', '3 × 5', '', '', '', '3 × 5', '', ''], 90],
+          ['Simulazione gara: 1 minuto a ritmo costante', ['', '', '', '', '1 × 1 min', '1 × 1 min', '2 × 1 min', 'TEST 1 min'], 240],
+          ['Ogni minuto, a minuti (a ogni minuto fai M÷3 ripetizioni, il resto del minuto riposi)', ['6 min da M÷3', '', '6 min da M÷3', '', '', '', '', ''], 0]] },
         tips: ['2 sedute a settimana, con almeno 48 ore di pausa.', 'Ritmo costante: meglio regolare che partire a razzo.', 'Il cedimento si fa solo nel test.']
       }
     ];
@@ -4103,7 +4103,7 @@ service cloud.firestore {
               <p class="text-slate-300 leading-relaxed"><b class="text-emerald-300">Obiettivo:</b> ${escapeHtml(p.goal)}</p>
               ${refHtml}
               <p class="text-emerald-200 bg-tactical-950 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">📅 <b>Nella settimana:</b> con 2 incontri fai Seduta A e Seduta B. Con 3 incontri: A, B, A. La settimana dopo: B, A, B. Così non fai sempre lo stesso lavoro.</p>
-              <p class="text-slate-400 bg-tactical-950 border border-tactical-800 rounded-lg px-2.5 py-1.5 leading-relaxed">📖 <b>Come leggere:</b> «3 × 8» = 3 serie da 8 ripetizioni (una serie = un blocco fatto di fila). «3 × 20"» = 3 volte, ognuna da 20 secondi (appeso o fermo in posizione). Tra una serie e l'altra c'è il recupero (tasto ⏱).<br>🔢 <b>M</b> = il tuo massimo nel test. <b>M−2</b> = il massimo meno 2. <b>M÷2</b> = la metà (arrotonda per eccesso). Esempio: se M = 10 → M−2 = 8 e M÷2 = 5. Se il numero viene 0 o meno, fai almeno 1.<br>⏲️ <b>«10 min da 3»</b> (a minuti): per 10 minuti, ogni volta che scatta il minuto fai 3 ripetizioni e riposi fino al minuto dopo. Con «da M÷2» fai la metà di M a ogni minuto.</p>
+              <p class="text-slate-400 bg-tactical-950 border border-tactical-800 rounded-lg px-2.5 py-1.5 leading-relaxed">📖 <b>Come leggere:</b> «3 × 8» = 3 serie da 8 ripetizioni (una serie = un blocco fatto di fila). «3 × 20"» = 3 volte, ognuna da 20 secondi (appeso o fermo in posizione). Tra una serie e l'altra c'è il recupero (tasto ⏱).<br>🔢 <b>M</b> = il tuo massimo nel test. <b>M−2</b> = il massimo meno 2. <b>M÷2</b> = la metà, <b>M÷3</b> = un terzo (arrotonda per eccesso). Esempio: se M = 10 → M−2 = 8, M÷2 = 5, M÷3 = 4. Se il numero viene 0 o meno, fai almeno 1.<br>⏲️ <b>«10 min da 3»</b> (a minuti): per 10 minuti, ogni volta che scatta il minuto fai 3 ripetizioni e riposi fino al minuto dopo. Con «da M÷3» fai un terzo di M a ogni minuto (M = 10 → 4 ripetizioni).</p>
           ${p.legend ? `<p class="text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">ℹ️ ${escapeHtml(p.legend)}</p>` : ''}
             </div>
             <button onclick="shareStrengthToWhatsApp()" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-2 rounded-xl shadow">📲 Invia su WhatsApp</button>
