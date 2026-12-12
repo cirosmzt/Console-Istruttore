@@ -13,7 +13,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.5)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.7)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,14 +306,14 @@ service cloud.firestore {
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.5</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.7</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
               <button type="button" id="theme-badge" onclick="toggleTheme()" title="Cambia tra schermo giorno e notte" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">☀️ Giorno</button>
               <button type="button" id="beep-badge" onclick="cycleBeepLevel()" title="Volume dei bip (tocca per cambiare e provare)" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">🔊 Bip</button>
               <button type="button" id="wl-badge" onclick="wlToggle()" title="Tieni lo schermo sempre acceso" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☀️ Schermo</button>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.5</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.7</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -339,7 +339,7 @@ service cloud.firestore {
         Applicazione ideata e curata dall'allenatore <strong class="text-amber-400">Ciro Accennato</strong>
       </div>
       <div class="font-mono text-slate-300">
-        Versione <strong id="footer-version-label" class="text-amber-300">v6.5</strong>
+        Versione <strong id="footer-version-label" class="text-amber-300">v6.7</strong>
       </div>
     </div>
   </div>
@@ -1123,7 +1123,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '6.5';
+    const APP_VERSION = '6.7';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -1902,7 +1902,9 @@ service cloud.firestore {
       try { const j = await res.json(); st = (j.error && j.error.status) || ''; msg = (j.error && j.error.message) || ''; } catch (e) {}
       const kb = Math.round(JSON.stringify(syncPayload()).length / 1024);
       const low = (st + ' ' + msg).toLowerCase();
-      if (res.status === 401 || res.status === 403 || /permission|unauthenticated/.test(low)) return `Accesso negato (${res.status}): rifai il collegamento Cloud o controlla le regole Firebase`;
+      if (res.status === 401 || res.status === 403 || /permission|unauthenticated/.test(low)) return (state.firebaseAuth && state.firebaseAuth.refreshToken)
+        ? `Accesso negato (${res.status}): le regole di Firebase bloccano i dati. Controlla Firestore → Regole (potrebbero essere scadute)`
+        : `Accesso negato (${res.status}): questo dispositivo non ha fatto l'accesso. Apri ☁️ Cloud, scrivi email e password e premi Salva e Connetti`;
       if (/exceeds|too large|maximum|size/.test(low) || kb > 950) return `Troppi dati per il cloud (${kb} KB, limite 1000 KB). ${msg}`.trim();
       if (res.status === 429) return 'Troppe richieste al cloud: riprova tra un minuto';
       if (res.status >= 500) return `Il cloud non risponde (${res.status}): riprova più tardi`;
@@ -3366,13 +3368,17 @@ service cloud.firestore {
       const w = pl.weeks[0];
       return 'Nella settimana alterna: ' + w.map(k => (GP_META[k] || {}).title || k).filter((x, i, arr) => arr.indexOf(x) === i).join(' • ') + '.';
     }
+    function gpPlanWeekIdx(n) { const pl = GP_WEEK_PLAN[n]; const i = (state.planWeek && state.planWeek[n]) || 0; return pl ? Math.min(i, pl.weeks.length - 1) : 0; }
+    function setPlanWeek(n, i) { state.planWeek = state.planWeek || {}; state.planWeek[n] = i; renderSchedeTab(); }
     function gpPlanHtml(n) {
       const pl = GP_WEEK_PLAN[n]; if (!pl) return '';
       const item = (k, i) => { const m = GP_META[k] || {}; return `<div class="flex items-center justify-between gap-2 bg-tactical-950 border border-tactical-700 rounded-xl p-2.5">
         <div class="min-w-0"><div class="font-black text-amber-300">Seduta ${i + 1} — ${escapeHtml(m.title || k)}</div><div class="text-[11px] text-slate-300 font-mono">${escapeHtml(m.struct || '')}</div></div>
         <button onclick="goToTimerProtocol('${k}')" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 text-tactical-950 font-black">⏱ Timer</button></div>`; };
       const multi = pl.weeks.length > 1;
-      const blocks = pl.weeks.map((w, wi) => `<div class="space-y-1.5">${multi ? `<div class="font-black text-sky-300 text-[11px] uppercase">Settimana ${pl.first + wi}</div>` : `<div class="font-black text-sky-300 text-[11px] uppercase">Ogni settimana della fase</div>`}${w.map(item).join('')}</div>`).join('');
+      const cur = gpPlanWeekIdx(n);
+      const tabs = multi ? `<div class="flex gap-1.5">${pl.weeks.map((w, wi) => `<button onclick="setPlanWeek(${n},${wi})" class="btn-press flex-1 py-1.5 rounded-lg border font-black ${wi === cur ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-tactical-800 text-slate-300 border-tactical-700'}">S${pl.first + wi}</button>`).join('')}</div>` : '';
+      const blocks = tabs + `<div class="space-y-1.5"><div class="font-black text-sky-300 text-[11px] uppercase">${multi ? 'Settimana ' + (pl.first + cur) : 'Ogni settimana della fase'}</div>${pl.weeks[cur].map(item).join('')}</div>`;
       return `<div class="space-y-2"><div class="font-black text-emerald-300 uppercase text-[11px]">📅 Scaletta della settimana (3 incontri)</div>
         <p class="text-slate-300">${escapeHtml(pl.tip)}</p>${blocks}
         <p class="text-[11px] text-slate-400">Fai anche forza o nuoto nello stesso giorno? Nella corsa tieni solo la seduta leggera. Le sedute dure di corsa e la forza pesante non vanno nello stesso giorno.<br>Hai solo 2 incontri? Fai la Seduta 1 e la Seduta 3 (le due dure), in giorni lontani tra loro (per esempio martedì e venerdì). La corsa facile falla fare da soli, se possono. Con 1 solo incontro, alterna: una volta la Seduta 1, la volta dopo la 2.</p></div>`;
@@ -3803,7 +3809,7 @@ service cloud.firestore {
         legend: '',
         notes: ['Impari a stare appeso e a usare le spalle. Tutto facile.', 'Meno serie ma più tenuta: la schiena lavora di più.', 'Più serie. Cominci le discese lente dall\'alto.', 'Settimana leggera: tecnica e recuperi lunghi, mai a cedimento.', 'Nuovo ciclo: arriva l\'elastico per aiutarti nella salita.', 'Meno aiuto e più tenuta in alto.', 'Picco: salite con poco aiuto.', 'Scarico, poi TEST: prova 1 trazione completa.'],
         A: { title: 'Seduta A • Schiena e spalle', items: [
-          ['Dead hang (appeso, spalle attive)', ['3 × 15"', '3 × 20"', '3 × 20"', '2 × 20"', '3 × 25"', '4 × 25"', '4 × 30"', '2 × 20"'], 90],
+          ['Appeso alla sbarra (braccia tese, spalle attive)', ['3 × 15"', '3 × 20"', '3 × 20"', '2 × 20"', '3 × 25"', '4 × 25"', '4 × 30"', '2 × 20"'], 90],
           ['Trazioni scapolari (braccia tese, muovi solo le spalle)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '3 × 10', '4 × 10', '4 × 10', '2 × 8'], 75],
           ['Australian pull-up (sbarra bassa, corpo dritto)', ['3 × 8', '3 × 10', '3 × 10', '2 × 8', '3 × 10', '4 × 10', '4 × 10', ''], 90]] },
         B: { title: 'Seduta B • Verso la prima trazione', items: [
@@ -3956,7 +3962,7 @@ service cloud.firestore {
       pullups_zero: {
         intro: 'Fai questi 3 test. Parti dalla settimana del test più debole: una catena è forte quanto il suo anello più debole.',
         tests: [
-          { name: '1) Dead hang (appeso, braccia tese, spalle attive)', how: 'Quanti secondi resta appeso con postura pulita?', sec: 60, rows: [['Meno di 15"', 1], ['15"–24"', 2], ['25"–44"', 3], ['45" o più', 5]] },
+          { name: '1) Appeso alla sbarra (braccia tese, spalle attive)', how: 'Quanti secondi resta appeso con postura pulita?', sec: 60, rows: [['Meno di 15"', 1], ['15"–24"', 2], ['25"–44"', 3], ['45" o più', 5]] },
           { name: '2) Australian pull-up (sbarra bassa, corpo dritto)', how: 'Quante ne fa pulite, con il petto che tocca la sbarra?', rows: [['Meno di 5', 1], ['5–7', 2], ['8–11', 3], ['12 o più', 5]] },
           { name: '3) Discesa lenta dall\'alto (salta su, scendi piano)', how: 'Quanti secondi riesce a scendere in modo controllato?', sec: 20, rows: [['Non riesce a controllare', 1], ['Circa 3"', 3], ['Circa 5"', 5], ['8–10"', 7]] }
         ],
@@ -4062,26 +4068,26 @@ service cloud.firestore {
       renderStrengthProtocolTab();
     }
 
-    function buildStrengthShareText(k) {
+    function buildStrengthShareText(k, week) {
       const p = spProg(k), c = getActiveContest();
-      const out = [`🏋️‍♂️ *${p.label.replace(/^[^A-Za-zÀ-ú]+/, '').toUpperCase()} — 8 SETTIMANE*`, `🎯 Concorso: ${c.name}`, `👤 Per chi: ${p.who}`, `🏁 Obiettivo: ${p.goal}`];
-      if (p.legend) out.push(`ℹ️ ${p.legend}`);
-      out.push('');
-      SP_WEEKS.forEach(w => {
-        out.push(`*Sett. ${w.n} — ${w.icon} ${w.type}*: ${p.notes[w.n - 1]}`);
-        [p.A, p.B].forEach(s => {
-          const its = spItemsFor(s, w.n);
-          out.push(`${s.title.split('•')[0].trim()}: ` + its.map(it => `${it[0].replace(/\s*\(.*?\)/g, '')} ${it[1][w.n - 1]}${it[2] ? ` (rec. ${mmss(it[2])})` : ''}`).join(' • '));
-        });
+      const wk = Number(week) || spWeek(p.key);
+      const w = SP_WEEKS.find(x => x.n === wk) || SP_WEEKS[0];
+      const out = [`🏋️‍♂️ *${p.label.replace(/^[^A-Za-zÀ-ú]+/, '').toUpperCase()} — SETTIMANA ${w.n} DI 8*`, `🎯 Concorso: ${c.name}`, `${w.icon} *${w.type}*: ${p.notes[w.n - 1]}`, ''];
+      [p.A, p.B].forEach(s => {
+        const its = spItemsFor(s, w.n);
+        out.push(`*${s.title.split('•')[0].trim()}* (${s.title.split('•')[1] ? s.title.split('•')[1].trim() : ''})`);
+        its.forEach(it => out.push(`▫️ ${it[0].replace(/\s*\(.*?\)/g, '')}: *${it[1][w.n - 1]}*${it[2] ? ` — recupero ${mmss(it[2])}` : ''}`));
         out.push('');
       });
-      p.tips.forEach(t => out.push(`💡 ${t}`));
+      out.push('📅 Con 2 incontri: A e B. Con 3 incontri: A, B, A (la settimana dopo B, A, B).');
+      if (p.legend) out.push(`ℹ️ ${p.legend}`);
+      if (/M[÷−-]/.test(out.join(' '))) out.push('🔢 M = il tuo massimo nel test. M÷2 = la metà, M÷3 = un terzo, M−2 = il massimo meno 2.');
       return out.join('\n').trim();
     }
     function buildPullupsShareText() { return buildStrengthShareText('pullups_zero'); }
     function shareStrengthToWhatsApp() {
       const p = spProg(state.strengthDiscipline);
-      openWaShareModal(`📲 Invia Scheda — ${p.label.replace(/^[^A-Za-zÀ-ú]+/, '')}`, buildStrengthShareText(p.key));
+      openWaShareModal(`📲 Invia Settimana ${spWeek(p.key)} — ${p.label.replace(/^[^A-Za-zÀ-ú]+/, '')}`, buildStrengthShareText(p.key, spWeek(p.key)));
     }
 
     function renderStrengthProtocolTab() {
@@ -4674,7 +4680,7 @@ service cloud.firestore {
         },
         {
           title: '🏋️ SEZIONE 3: PROTOCOLLO SPECIFICO DI AVANZAMENTO PER TRAZIONI DA ZERO',
-          detail: 'Eseguire almeno 2 volte a settimana all\'inizio del blocco di forza: Step 1 (Dead Hang 4×Max + Scapolari 4×10 • Sbarramento 45"), Step 2 (Eccentriche 5×3 da 5–7" + Orizzontali 4×8–10 • Sbarramento 10"), Step 3 (Isometria mento sopra 4×Max + Assistite 4×5 veloci).',
+          detail: 'Eseguire almeno 2 volte a settimana all\'inizio del blocco di forza: Step 1 (Appeso alla sbarra 4×Max + Scapolari 4×10 • Sbarramento 45"), Step 2 (Eccentriche 5×3 da 5–7" + Orizzontali 4×8–10 • Sbarramento 10"), Step 3 (Isometria mento sopra 4×Max + Assistite 4×5 veloci).',
           protoKey: null,
           protoLabel: '',
           actionHtml: `<button onclick="openStrengthProtocol('pullups_zero')" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-2 rounded-xl shadow">🏋️ Apri il percorso Trazioni da zero</button>`
@@ -4797,7 +4803,7 @@ service cloud.firestore {
     function gpProtoShareLines(key, n) {
       const m = GP_META[key];
       if (!m) return [];
-      const L = [`*${n}) ${m.title}*  (⏱ ~${gpFmtDur(gpTotalSec(key))})`, `▫️ ${m.struct}`];
+      const L = [`*${n}${typeof n === 'number' ? ')' : ' —'} ${m.title}*  (⏱ ~${gpFmtDur(gpTotalSec(key))})`, `▫️ ${m.struct}`];
       const hr = [];
       if (m.hrWork) hr.push(`${m.hrWorkLbl || 'Lavoro'} ${m.hrWork} BPM`);
       if (m.hrRec) hr.push(`${m.hrRecLbl || 'Recupero'} ${m.hrRec} BPM`);
@@ -4824,7 +4830,13 @@ service cloud.firestore {
         out.push(`🏁 Prova gara ${c.runDistance}m: 🔵 M ${formatTime(c.run.mMax)}–${formatTime(c.run.mMin)} | 🌸 F ${formatTime(c.run.fMax)}–${formatTime(c.run.fMin)}`);
         if (!/vvf/i.test(c.id) && ph.keys.some(k => GP_META[k] && GP_META[k].ref)) out.push(`ℹ️ I tempi di riferimento dei programmi sono quelli VVF 1.200m.`);
         out.push('');
-        ph.keys.forEach((k, i) => { out.push(...gpProtoShareLines(k, i + 1)); out.push(''); });
+        const pl = !titleOverride && level <= 4 ? GP_WEEK_PLAN[level] : null;
+        if (pl) {
+          const wi = gpPlanWeekIdx(level);
+          out.push(`📅 *${pl.weeks.length > 1 ? 'SETTIMANA ' + (pl.first + wi) : 'OGNI SETTIMANA DELLA FASE'}* — 3 sedute (con 2 incontri: Seduta 1 e 3)`);
+          out.push('');
+          pl.weeks[wi].forEach((k, i) => { out.push(...gpProtoShareLines(k, 'Seduta ' + (i + 1))); out.push(''); });
+        } else ph.keys.forEach((k, i) => { out.push(...gpProtoShareLines(k, i + 1)); out.push(''); });
         out.push(`📐 *Ordine della seduta:* riscaldamento 10' corsa lentissima + 5' mobilità → corsa/intermittente a gambe fresche${level === 1 ? ' → allunghi' : ''} → forza → core → defaticamento 5' camminata + stretching.`);
         out.push(`🔄 Recupero attivo = non ci si ferma (corsa blanda / cammino veloce). 🛑 Recupero passivo = fermi in piedi, senza sedersi.`);
       } else if (level === 5 || level === 'pullups') {
@@ -4832,7 +4844,7 @@ service cloud.firestore {
       } else if (level === 6) {
         head('SCHEDA PISCINA 25m');
         out.push('');
-        POOL_25M_STEPS.forEach(st => {
+        [POOL_25M_STEPS[state.poolStepIndex] || POOL_25M_STEPS[0]].forEach(st => {
           out.push(`*${st.shortLabel}* — ${st.title}`);
           out.push(`▫️ ${st.work}`);
           out.push(`🎯 ${st.target}`);
