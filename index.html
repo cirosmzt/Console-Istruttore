@@ -13,7 +13,7 @@
   <link id="shortcut-icon-link" rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='54' y='14' width='20' height='10' rx='4' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='42' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='70' r='33' fill='%230f1623'/%3E%3Cline x1='64' y1='70' x2='64' y2='47' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='64' y1='70' x2='81' y2='60' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='64' cy='70' r='4.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1220'/%3E%3Crect x='76' y='20' width='28' height='14' rx='5' fill='%23f59e0b'/%3E%3Crect x='84' y='32' width='12' height='10' fill='%23f59e0b'/%3E%3Cpath d='M130 46l11-11 8 8-11 11z' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='58' fill='%23f59e0b'/%3E%3Ccircle cx='90' cy='98' r='46' fill='%230f1623'/%3E%3Cline x1='90' y1='98' x2='90' y2='66' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='90' y1='98' x2='114' y2='84' stroke='%23f59e0b' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='98' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
   <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Console%20Istruttore%20Concorsi%22%2C%22short_name%22%3A%22Console%20Istruttore%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090d16%22%2C%22theme_color%22%3A%22%230f1623%22%7D" />
-  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.7)</title>
+  <title>Console Istruttore — Preparazione Atletica Concorsi 2025/2026 (v6.8)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +226,29 @@ service cloud.firestore {
     </div>
   </div>
 
+  <div id="st-modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-3 no-print">
+    <div class="w-full max-w-md max-h-[94vh] overflow-y-auto card-tactical p-4 space-y-3 text-xs">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0"><div class="text-[10px] font-black uppercase text-amber-400">⏱ Timer serie</div><div id="st-title" class="font-black text-white text-sm leading-tight"></div></div>
+        <button onclick="closeSetTimer()" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-tactical-800 border border-tactical-700 text-slate-200 font-black">✕ Chiudi</button>
+      </div>
+      <div id="st-mrow" class="hidden flex items-center gap-2 bg-tactical-950 border border-tactical-800 rounded-xl p-2">
+        <label class="font-bold text-slate-300">Il massimo (M) dell'allievo:</label>
+        <input id="st-m" type="number" min="1" inputmode="numeric" oninput="stSetM(this.value)" class="w-16 bg-tactical-900 border border-tactical-700 rounded-lg px-2 py-1 text-white font-mono text-center" placeholder="M">
+      </div>
+      <div id="st-box" class="bg-tactical-950 border-2 border-amber-500/50 rounded-2xl p-4 text-center">
+        <div id="st-ex" class="text-[11px] font-bold text-slate-400 leading-snug"></div>
+        <div id="st-label" class="mt-1 font-black text-amber-300 text-base leading-snug"></div>
+        <div id="st-display" class="mt-2 font-mono font-black text-white text-6xl leading-none">00:00</div>
+        <div id="st-hint" class="mt-2 text-slate-400"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="st-main" onclick="stMain()" class="btn-press py-3 rounded-xl bg-emerald-600 text-white font-black text-sm">▶ AVVIA</button>
+        <button onclick="stSkip()" class="btn-press py-3 rounded-xl bg-amber-500 text-tactical-950 font-black text-sm">⏭ SALTA</button>
+      </div>
+      <div id="st-queue" class="space-y-1"></div>
+    </div>
+  </div>
   <div id="word-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto no-print">
     <div class="bg-tactical-900 border border-sky-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-sky-950/30">
@@ -306,14 +329,14 @@ service cloud.firestore {
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-base font-black tracking-tight text-white uppercase truncate">Console Istruttore</h1>
-              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.7</span>
+              <span id="app-version-badge" class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">v6.8</span>
               <span class="text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">🔓 LIBERO</span>
               <button type="button" id="fb-status-badge" onclick="syncCycle({manual:true})" title="Tocca per sincronizzare subito" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☁️ Locale</button>
               <button type="button" id="theme-badge" onclick="toggleTheme()" title="Cambia tra schermo giorno e notte" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">☀️ Giorno</button>
               <button type="button" id="beep-badge" onclick="cycleBeepLevel()" title="Volume dei bip (tocca per cambiare e provare)" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-amber-300 border border-amber-500/40 shrink-0">🔊 Bip</button>
               <button type="button" id="wl-badge" onclick="wlToggle()" title="Tieni lo schermo sempre acceso" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-tactical-800 text-slate-400 border border-tactical-700 shrink-0">☀️ Schermo</button>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.7</span></p>
+            <p class="text-[11px] text-slate-400 font-medium hidden sm:block">Preparazione Atletica Concorsi — Allenatore <strong class="text-amber-300">Ciro Accennato</strong> • <span id="header-version-label" class="font-mono text-slate-300">v6.8</span></p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap w-full md:w-auto no-print">
@@ -339,7 +362,7 @@ service cloud.firestore {
         Applicazione ideata e curata dall'allenatore <strong class="text-amber-400">Ciro Accennato</strong>
       </div>
       <div class="font-mono text-slate-300">
-        Versione <strong id="footer-version-label" class="text-amber-300">v6.7</strong>
+        Versione <strong id="footer-version-label" class="text-amber-300">v6.8</strong>
       </div>
     </div>
   </div>
@@ -1123,7 +1146,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '6.7';
+    const APP_VERSION = '6.8';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -3150,9 +3173,10 @@ service cloud.firestore {
           phaseNum: 1,
           phaseCycles: 1,
           cycles: 1,
-          summary: 'Seduta leggera (tutte le fasi) — 20\' di corsa facile a ritmo di chiacchiera + 5 allunghi da 80m a fine seduta. Serve a recuperare e a costruire la base.',
+          summary: 'Seduta leggera (tutte le fasi) — 20\' di corsa facile a ritmo di chiacchiera, 2\' di recupero (poi premi AVVIA) e 5 allunghi da 80m. Serve a recuperare e a costruire la base.',
           steps: [
-            { sec: 1200, mode: 'active', label: '🟢 CORSA FACILE — 20\' (si deve poter parlare)', nextText: 'Poi 5 allunghi da 80m' },
+            { sec: 1200, mode: 'active', label: '🟢 CORSA FACILE — 20\' (si deve poter parlare)', nextText: 'Poi 2\'00" di recupero' },
+            { sec: 120, mode: 'passive', hold: true, label: '🛑 RECUPERO — 2\'00" (cammina, bevi, mobilità)', nextText: 'Poi premi AVVIA: 5 allunghi da 80m' },
             { sec: 15, mode: 'work', label: '⚡ ALLUNGO 1/5 • 80m progressivo (80–85%)', nextText: 'Poi 1\'00" da fermi 🛑' },
             { sec: 60, mode: 'passive', label: '🛑 RECUPERO — 1\'00" DA FERMI', nextText: 'Poi allungo 2' },
             { sec: 15, mode: 'work', label: '⚡ ALLUNGO 2/5 • 80m progressivo (80–85%)', nextText: 'Poi 1\'00" da fermi 🛑' },
@@ -3193,7 +3217,8 @@ service cloud.firestore {
           cycles: 1,
           summary: 'Scarico Seduta −3 (6–7 gg prima) — 20\' corsa lenta regolare in zona aerobica (130–140 BPM) + 5 allunghi da 80m (80–85%) con 1\'00" camminando a ritroso 🔄.',
           steps: [
-            { sec: 1200, mode: 'work', noCount: true, hr: '130–140', label: '⚪ SCARICO −3 • 20\' CORSA LENTA AEROBICA', nextText: 'Poi 5 allunghi da 80m' },
+            { sec: 1200, mode: 'work', noCount: true, hr: '130–140', label: '⚪ SCARICO −3 • 20\' CORSA LENTA AEROBICA', nextText: 'Poi 2\'00" di recupero' },
+            { sec: 120, mode: 'passive', hold: true, noCount: true, hr: '', label: '🛑 RECUPERO — 2\'00" (cammina, bevi)', nextText: 'Poi premi AVVIA: 5 allunghi da 80m' },
             ...[1, 2, 3, 4, 5].flatMap(n => {
               const out = [{ sec: 15, mode: 'work', hr: '', label: `⚪ SCARICO −3 • ALLUNGO ${n}/5 — 80m (80–85%)`, nextText: n < 5 ? 'Poi 1\'00" cammino a ritroso 🔄' : 'Fine seduta 🏁' }];
               if (n < 5) out.push({ sec: 60, mode: 'active', hr: '', label: '🔄 RECUPERO ATTIVO — 1\'00" CAMMINANDO A RITROSO', nextText: `Poi allungo ${n + 1}/5` });
@@ -3691,13 +3716,22 @@ service cloud.firestore {
       }
     }
 
-    function advanceGuidedStep(carryEnd) {
+    function advanceGuidedStep(carryEnd, manual) {
       const proto = buildGuidedProtocolSteps(gpKey);
       const base = typeof carryEnd === 'number' ? carryEnd : Date.now();
       if (gpStepIdx + 1 < proto.steps.length) {
+        const prevStep = proto.steps[gpStepIdx];
         gpStepIdx++;
         gpRemaining = proto.steps[gpStepIdx].sec;
         if (gpRunning) gpStepEnd = base + gpRemaining * 1000;
+        // Attesa del via: finito il recupero il timer si ferma e riparte solo quando premi AVVIA
+        if (prevStep.hold && !manual && gpRunning) {
+          gpRunning = false;
+          clearInterval(gpInterval);
+          const sb = document.getElementById('guided-start-btn');
+          if (sb) sb.textContent = '▶ AVVIA';
+          playBeep(1240, 0.3, 3);
+        }
         renderGuidedProtocolUI(false);
         return true;
       }
@@ -3746,7 +3780,7 @@ service cloud.firestore {
 
     function skipGuidedPhase() {
       playBeep(1100, 0.15, 1);
-      advanceGuidedStep();
+      advanceGuidedStep(undefined, true);
     }
 
     function stopGuidedProtocol() {
@@ -4090,6 +4124,106 @@ service cloud.firestore {
       openWaShareModal(`📲 Invia Settimana ${spWeek(p.key)} — ${p.label.replace(/^[^A-Za-zÀ-ú]+/, '')}`, buildStrengthShareText(p.key, spWeek(p.key)));
     }
 
+    // ===== TIMER SERIE (forza e salto): tocchi l'esercizio e parte con serie e recuperi =====
+    let stSteps = [], stIdx = 0, stRun = false, stEnd = 0, stRem = 0, stTimer = null, stM = null, stQ = [], stLast = -1;
+    function stResolve(text) {
+      return String(text).replace(/M\s*([÷−-])\s*(\d+)|M/g, (all, op, n) => {
+        if (!stM) return all;
+        const v = !op ? stM : (op === '÷' ? Math.ceil(stM / Number(n)) : Math.max(1, stM - Number(n)));
+        return `${v} (${all})`;
+      });
+    }
+    function stParse(v, rec) {
+      v = String(v).trim(); let m;
+      if ((m = /^(\d+) × (\d+)"\s*(.*)$/.exec(v))) return { n: +m[1], timed: +m[2], text: m[3], rec };
+      if ((m = /^(\d+) × (\d+) min/.exec(v))) return { n: +m[1], timed: +m[2] * 60, text: '', rec };
+      if ((m = /^(\d+) min da (.+)$/.exec(v))) return { emom: +m[1], text: m[2] };
+      if ((m = /^(\d+) × (.+)$/.exec(v))) return { n: +m[1], text: m[2], rec };
+      if ((m = /^(\d+) (scale.*)$/.exec(v))) return { n: +m[1], text: 'Scala 1-2-3-4 ' + m[2].replace(/^scale\s*/, ''), rec };
+      return { n: 1, text: v, rec: 0 };
+    }
+    function stBuild(items, wk) {
+      const steps = []; let usesM = false;
+      items.forEach((it, ei) => {
+        const val = it[1][wk - 1]; const q = stParse(val, it[2] || 0); const first = steps.length;
+        if (/M/.test(String(val))) usesM = true;
+        if (q.emom) {
+          for (let k = 1; k <= q.emom; k++) steps.push({ ex: ei, kind: 'timed', sec: 60, label: `MINUTO ${k}/${q.emom}`, text: `Appena scatta il minuto fai ${q.text} ripetizioni, poi riposi`, hold: k === 1 && ei > 0 });
+        } else {
+          for (let k = 1; k <= q.n; k++) {
+            if (q.timed) steps.push({ ex: ei, kind: 'timed', sec: q.timed, label: `SERIE ${k}/${q.n}`, text: q.text, hold: k === 1 && ei > 0 });
+            else steps.push({ ex: ei, kind: 'manual', label: `SERIE ${k}/${q.n}`, text: q.text, hold: false });
+            const lastOfAll = ei === items.length - 1 && k === q.n;
+            if (q.rec && !lastOfAll) steps.push({ ex: ei, kind: 'timed', rest: true, sec: q.rec, label: '🛑 RECUPERO', text: k === q.n ? 'Poi si cambia esercizio' : 'Poi la serie successiva', hold: false });
+          }
+        }
+        if (steps[first] && steps[first].hold === false && ei > 0 && steps[first].kind === 'manual') steps[first].hold = true;
+      });
+      return { steps, usesM };
+    }
+    function openSetTimer(sk, idx) {
+      const p = spProg(state.strengthDiscipline), wk = spWeek(p.key);
+      stQ = spItemsFor(p[sk], wk).slice(idx);
+      const b = stBuild(stQ, wk);
+      stSteps = b.steps; stIdx = 0; stRun = false; clearInterval(stTimer);
+      stRem = stSteps[0] && stSteps[0].kind === 'timed' ? stSteps[0].sec : 0;
+      document.getElementById('st-title').textContent = `${p.label.replace(/^[^A-Za-zÀ-ú]+/, '')} • Sett. ${wk} • ${p[sk].title.split('•')[0].trim()}`;
+      const mrow = document.getElementById('st-mrow'); mrow.classList.toggle('hidden', !b.usesM); mrow.classList.toggle('flex', b.usesM);
+      document.getElementById('st-m').value = stM || '';
+      const m = document.getElementById('st-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      stRender();
+    }
+    function closeSetTimer() { clearInterval(stTimer); stRun = false; const m = document.getElementById('st-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function stSetM(v) { stM = Number(v) > 0 ? Number(v) : null; stRender(); }
+    function stRender(done) {
+      const st = stSteps[stIdx];
+      const qEl = document.getElementById('st-queue');
+      if (!st || done) {
+        document.getElementById('st-ex').textContent = '';
+        document.getElementById('st-label').textContent = '✅ LAVORO COMPLETATO!';
+        document.getElementById('st-display').textContent = '00:00';
+        document.getElementById('st-hint').textContent = 'Ottimo lavoro. Chiudi o riparti.';
+        document.getElementById('st-main').textContent = '↺ RIPARTI';
+      } else {
+        const ex = stQ[st.ex];
+        document.getElementById('st-ex').textContent = ex[0];
+        document.getElementById('st-label').textContent = st.label + (st.text ? ' — ' + stResolve(st.text) : '');
+        const sec = Math.max(0, Math.ceil(stRem - 0.0001));
+        document.getElementById('st-display').textContent = st.kind === 'timed' ? `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}` : '▶';
+        document.getElementById('st-hint').textContent = st.kind === 'manual' ? 'Finita la serie? Premi FATTO.' : (stRun ? 'In esecuzione' : (st.hold ? 'Nuovo esercizio: premi AVVIA quando sei pronto' : 'Premi AVVIA'));
+        document.getElementById('st-main').textContent = st.kind === 'manual' ? '✅ FATTO' : (stRun ? '⏸ PAUSA' : '▶ AVVIA');
+        document.getElementById('st-box').className = `bg-tactical-950 border-2 ${st.rest ? 'border-rose-500/60' : 'border-amber-500/50'} rounded-2xl p-4 text-center`;
+      }
+      const cur = st && !done ? st.ex : -1;
+      qEl.innerHTML = stQ.map((it, i) => `<div class="flex justify-between gap-2 rounded-lg px-2.5 py-1.5 border ${i === cur ? 'bg-amber-500/15 border-amber-400 text-white' : (i < cur || done ? 'bg-tactical-950 border-tactical-800 text-slate-500 line-through' : 'bg-tactical-950 border-tactical-800 text-slate-300')}"><span class="truncate">${escapeHtml(it[0].replace(/\s*\(.*?\)/g, ''))}</span><b class="font-mono shrink-0">${escapeHtml(stResolve(it[1][spWeek(spProg(state.strengthDiscipline).key) - 1]))}</b></div>`).join('');
+    }
+    function stGo(carry) {
+      stIdx++;
+      const st = stSteps[stIdx];
+      if (!st) { clearInterval(stTimer); stRun = false; stRender(true); return false; }
+      stRem = st.kind === 'timed' ? st.sec : 0;
+      if (st.kind === 'manual' || st.hold) { stRun = false; clearInterval(stTimer); playBeep(1240, 0.25, 2); }
+      else if (stRun) { stEnd = (carry || Date.now()) + stRem * 1000; clearInterval(stTimer); stTimer = setInterval(stTick, 200); }
+      stRender();
+      return true;
+    }
+    function stTick() {
+      if (!stRun) return;
+      let adv = false, g = 0;
+      while (stRun && Date.now() >= stEnd && g++ < 200) { adv = true; const e = stEnd; if (!stGo(e)) break; }
+      if (adv) playBeep(1240, 0.2, 2);
+      if (stRun) { stRem = (stEnd - Date.now()) / 1000; const sh = Math.ceil(stRem); if (!adv && sh !== stLast && sh >= 1 && sh <= 3) playBeep(760, 0.15, 1); stLast = sh; stRender(); }
+    }
+    function stMain() {
+      const st = stSteps[stIdx];
+      if (!st) { stIdx = 0; stRun = false; stRem = stSteps[0].kind === 'timed' ? stSteps[0].sec : 0; stRender(); return; }
+      if (st.kind === 'manual') { playBeep(980, 0.12, 1); stRun = true; stGo(); return; }
+      if (!stRun) { stRun = true; stEnd = Date.now() + stRem * 1000; playBeep(980, 0.15, 1); clearInterval(stTimer); stTimer = setInterval(stTick, 200); }
+      else { stRem = Math.max(0, (stEnd - Date.now()) / 1000); stRun = false; clearInterval(stTimer); }
+      stRender();
+    }
+    function stSkip() { playBeep(1100, 0.12, 1); const wasRun = stRun; stRun = wasRun; stGo(); }
+
     function renderStrengthProtocolTab() {
       const c = getActiveContest();
       const contentEl = document.getElementById('trazioni-protocol-content');
@@ -4123,13 +4257,13 @@ service cloud.firestore {
           <div class="font-black text-sm ${cc[1]}">S${w.n}</div><div class="text-base leading-none">${w.icon}</div></button>`;
       }).join('');
 
-      const sessHtml = (s, letter) => {
-        const rows = spItemsFor(s, wk).map(item => {
+      const sessHtml = (s, letter, sk) => {
+        const rows = spItemsFor(s, wk).map((item, ix) => {
           const rec = item[2];
           return `<div class="bg-tactical-950 border border-tactical-800 rounded-xl p-3 space-y-1.5">
             <div class="font-bold text-slate-200 leading-snug">${escapeHtml(item[0])}</div>
             <div class="flex items-center justify-between gap-2">
-              <div class="font-black text-lg text-white font-mono">${escapeHtml(item[1][wk - 1])}</div>
+              <button onclick="openSetTimer('${sk}',${ix})" title="Apri il timer delle serie" class="btn-press text-left font-black text-lg text-white font-mono bg-amber-500/10 border border-amber-500/40 rounded-lg px-2.5 py-1">${escapeHtml(item[1][wk - 1])} <span class="text-amber-300 text-sm">▶</span></button>
               ${rec ? `<button onclick="switchTab('timer'); startCountdown(${rec}, '🛑 Recupero ${Math.floor(rec / 60)}:${String(rec % 60).padStart(2, '0')}', 'passive')" class="btn-press shrink-0 px-3 py-2 rounded-lg bg-rose-900/40 border border-rose-500/50 text-rose-200 font-mono font-black text-xs">⏱ Rec. ${mmss(rec)}</button>` : '<span class="text-[11px] text-slate-500">Al ritmo del minuto</span>'}
             </div></div>`;
         }).join('');
@@ -4169,7 +4303,7 @@ service cloud.firestore {
             <div class="text-[10px] text-slate-400 font-bold">Barra celeste/verde = quanto lavoro • Barra gialla = quanto è dura</div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sessHtml(p.A, '🅰️')}${sessHtml(p.B, '🅱️')}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${sessHtml(p.A, '🅰️', 'A')}${sessHtml(p.B, '🅱️', 'B')}</div>
 
           ${p.next ? `<button onclick="selectStrengthDiscipline('${p.next.key}')" class="w-full btn-press text-left rounded-xl border-2 border-emerald-500/50 bg-emerald-950/30 p-3 text-emerald-200 font-bold">🚀 ${escapeHtml(p.next.text)} <span class="underline">Apri</span></button>` : ''}
 
