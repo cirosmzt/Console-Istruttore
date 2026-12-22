@@ -676,6 +676,7 @@ service cloud.firestore {
               </span>
             </div>
             <div id="sw-preset" class="hidden"></div>
+            <div id="sw-single" class="hidden bg-sky-500/10 border border-sky-500/50 rounded-xl p-2.5 mb-2 space-y-2"></div>
             <div id="laps-list" class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 max-h-96 overflow-y-auto space-y-1.5 text-xs font-mono">
               <div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>
             </div>
@@ -1147,7 +1148,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '6.9';
+    const APP_VERSION = '7.0';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5127,6 +5128,7 @@ service cloud.firestore {
 
     function toggleStopwatch() {
       const btn = document.getElementById('sw-start-btn');
+      if (!swRunning && swIsSingle() && swSingleDone) { showToast('Premi "Prossimo allievo" per ripartire da zero', 'warning'); return; }
       if (!swRunning) {
         swRunning = true;
         document.getElementById('stopwatch-final-banner')?.classList.add('hidden');
@@ -5203,34 +5205,80 @@ service cloud.firestore {
       const isRun = swEvent === 'run';
       document.getElementById('sw-run-opts')?.classList.toggle('hidden', !isRun);
       document.getElementById('sw-rec-btn')?.classList.toggle('hidden', !isRun);
+      document.getElementById('sw-lap-btn')?.classList.toggle('hidden', swIsSingle());
+      renderSwSingle();
       if (!isRun && swInRecovery) { clearInterval(swRecInterval); swInRecovery = false; document.getElementById('stopwatch-recovery-box')?.classList.add('hidden'); }
     }
-    function setSwEvent(k) { swEvent = k; renderSwEventSelect(); renderLapsList(); }
+    function setSwEvent(k) { swEvent = k; swSingleReset(); renderSwEventSelect(); renderLapsList(); }
     function addManualEntry() { recordLap(true, true); }
+    // ---- Prove singole (nuoto...): un allievo alla volta, niente giro ----
+    let swSingleAthlete = '', swSingleDone = false, swReturn = false;
+    function swIsSingle() { return swEvent !== 'run' && !swIsCount(); }
+    function swSingleReset() {
+      swRunning = false; clearInterval(swInterval); swElapsed = 0; swSingleDone = false; swSingleAthlete = '';
+      const sb = document.getElementById('sw-start-btn'); if (sb) sb.textContent = '▶ START';
+      document.getElementById('stopwatch-final-banner')?.classList.add('hidden');
+      swUpdateDisplay(); renderSwSingle();
+    }
+    function renderSwSingle() {
+      const el = document.getElementById('sw-single'); if (!el) return;
+      if (!swIsSingle()) { el.className = 'hidden'; el.innerHTML = ''; return; }
+      el.className = 'bg-sky-500/10 border border-sky-500/50 rounded-xl p-2.5 mb-2 space-y-2';
+      const athletes = [...state.athletes].sort((a, b) => formatSurnameFirst(a).localeCompare(formatSurnameFirst(b), 'it'));
+      el.innerHTML = `<div class="text-[11px] font-black uppercase text-sky-300">👤 Allievo in prova (uno alla volta)</div>
+        <select onchange="setSwSingleAthlete(this.value)" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-2 text-sm text-slate-100 font-sans outline-none"><option value="">— scegli l'allievo —</option>${athletes.map(a => `<option value="${escapeHtml(a.id)}" ${a.id === swSingleAthlete ? 'selected' : ''}>${escapeHtml(formatSurnameFirst(a))}</option>`).join('')}</select>
+        <div class="text-[11px] text-slate-400 font-sans">Scegli l'allievo, premi START e poi STOP quando finisce. Poi salva e passa al prossimo: i tempi restano nella lista.</div>
+        <div class="grid grid-cols-2 gap-2 font-sans">
+          <button onclick="swNextAthlete(true)" class="btn-press py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">💾 Salva in scheda e prossimo</button>
+          <button onclick="swNextAthlete(false)" class="btn-press py-2.5 rounded-xl bg-tactical-800 border border-tactical-700 text-slate-200 font-black text-xs">⏭ Prossimo (salvo dopo)</button>
+        </div>`;
+    }
+    function setSwSingleAthlete(id) {
+      swSingleAthlete = id;
+      if (swSingleDone && swLaps[0] && !swLaps[0].saved) { swLaps[0].athleteId = id; renderLapsList(); }
+    }
+    function swNextAthlete(save) {
+      const l = swLaps[0];
+      if (swSingleDone && l) {
+        if (!l.athleteId && swSingleAthlete) l.athleteId = swSingleAthlete;
+        if (save) {
+          if (!l.athleteId) { showToast('Scegli prima l\'allievo', 'warning'); return; }
+          if (!l.saved && !saveLapToAthlete(l.lapNum, true)) return;
+          if (typeof renderAthletesTab === 'function') renderAthletesTab();
+          showToast('✅ Salvato nella scheda. Prossimo allievo');
+        }
+      } else if (swElapsed > 0 && !swSingleDone) { showToast('Premi STOP prima di passare al prossimo', 'warning'); return; }
+      swSingleReset(); renderLapsList();
+      if (swReturn && save) { swReturn = false; switchTab('athletes'); }
+    }
     // ---- "Avvia test" dalla scheda allievo: prova gia' scelta e allievo gia' assegnato ----
     let swPreset = null;
     function swRenderPreset() {
       const el = document.getElementById('sw-preset'); if (!el) return;
-      if (!swPreset) { el.className = 'hidden'; el.innerHTML = ''; return; }
+      if (!swPreset || swEvent !== 'run') { el.className = 'hidden'; el.innerHTML = ''; return; }
       const a = state.athletes.find(x => x.id === swPreset.athleteId);
       el.className = 'bg-sky-500/10 border border-sky-500/50 rounded-xl p-2.5 text-xs text-sky-200 flex items-center justify-between gap-2';
       el.innerHTML = `<span>▶ Test di <b>${escapeHtml(a ? formatSurnameFirst(a) : '')}</b>: premi AVVIA, poi GIRO quando arriva. Il tempo va nella sua scheda.</span><button onclick="swPreset=null;swRenderPreset()" class="text-rose-400 font-bold">✕</button>`;
     }
     function startTestFor(athleteId, contestId, key) {
       const a = state.athletes.find(x => x.id === athleteId); if (!a) return;
-      swEvent = key;
-      swPreset = { athleteId, contestId };
+      swEvent = key; swReturn = true;
+      swPreset = null;
       switchTab('timer');
       renderSwEventSelect();
       const it = contestEventItems(getActiveContest()).find(i => i.key === key) || { unit: 'time' };
       if (it.unit === 'rep' || it.unit === 'cm') {
-        swPreset = null;
         recordLap(true, true);
         const l = swLaps[0]; l.athleteId = athleteId; l.contestId = contestId;
         renderLapsList();
         showToast(`Scrivi il numero di ${formatSurnameFirst(a)} e premi Salva`);
-      } else {
+      } else if (key === 'run') {
+        swPreset = { athleteId, contestId };
         showToast(`Test di ${formatSurnameFirst(a)}: premi AVVIA`);
+      } else {
+        swSingleReset(); swSingleAthlete = athleteId; swPreset = { athleteId, contestId };
+        renderSwSingle();
+        showToast(`Test di ${formatSurnameFirst(a)}: START e poi STOP`);
       }
       swRenderPreset();
     }
@@ -5272,6 +5320,7 @@ service cloud.firestore {
       saveToStorage(true);
       renderLapsList();
       if (!quiet) showToast(`✅ ${formatSurnameFirst(a)}: ${val} salvato in ${item.label} (${target.name})`);
+      if (!quiet && swReturn && !swIsSingle()) { swReturn = false; if (typeof renderAthletesTab === 'function') renderAthletesTab(); switchTab('athletes'); }
       return true;
     }
     function saveAllLapsToAthletes() {
@@ -5326,7 +5375,7 @@ service cloud.firestore {
         <div class="bg-tactical-900 border border-tactical-800 rounded-lg px-2 py-1.5 space-y-1">
           <div class="grid grid-cols-[2.2rem_1fr_1fr] gap-2 items-center text-center">
             <span class="font-black ${col}">${String(l.lapNum).padStart(2, '0')}</span>
-            <span class="font-black text-sm ${col}">${formatCs(l.splitMs)}</span>
+            <span class="font-black text-sm ${col}">${swIsSingle() ? '—' : formatCs(l.splitMs)}</span>
             <span class="font-black text-sm ${col}">${formatCs(l.totalMs)}</span>
           </div>
           <div class="flex items-center gap-2">
@@ -5401,7 +5450,9 @@ service cloud.firestore {
       clearInterval(swRecInterval);
       // Lo STOP vale come arrivo dell'ultimo allievo: il tempo di stop diventa l'ultimo passaggio
       let added = false;
-      if (swElapsed > 0 && swElapsed - swLastTotal() > 30) { recordLap(true); added = true; }
+      if (swIsSingle()) {
+        if (swElapsed > 0 && !swSingleDone) { recordLap(true, true); swLaps[0].athleteId = swSingleAthlete; swLaps[0].contestId = (swPreset && swPreset.contestId) || ''; swSingleDone = true; added = true; }
+      } else if (swElapsed > 0 && swElapsed - swLastTotal() > 30) { recordLap(true); added = true; }
       swUpdateDisplay();
       const btn = document.getElementById('sw-start-btn');
       if (btn) btn.textContent = '▶ RIPRENDI';
