@@ -675,6 +675,7 @@ service cloud.firestore {
                 <button onclick="clearLaps()" class="text-rose-400 hover:underline">Pulisci</button>
               </span>
             </div>
+            <div id="sw-preset" class="hidden"></div>
             <div id="laps-list" class="bg-tactical-950 border border-tactical-800 rounded-xl p-2.5 max-h-96 overflow-y-auto space-y-1.5 text-xs font-mono">
               <div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>
             </div>
@@ -1146,7 +1147,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '6.8';
+    const APP_VERSION = '6.9';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5166,7 +5167,8 @@ service cloud.firestore {
       const mDiffSec = Math.round(swElapsed / 1000 - (c.run.mMin / c.runDistance) * distCovered);
       const fDiffSec = Math.round(swElapsed / 1000 - (c.run.fMin / c.runDistance) * distCovered);
       const splitMs = Math.max(0, swElapsed - swLastTotal());
-      swLaps.unshift({ lapNum, distCovered, totalMs: swElapsed, splitMs, mDiffSec, fDiffSec, athleteId: '', saved: false, value: '', day: localDateISO() });
+      swLaps.unshift({ lapNum, distCovered, totalMs: swElapsed, splitMs, mDiffSec, fDiffSec, athleteId: (swPreset ? swPreset.athleteId : ''), contestId: (swPreset ? swPreset.contestId : ''), saved: false, value: '', day: localDateISO() });
+      if (swPreset && !manual) { swPreset = null; swRenderPreset(); }
       if (!silent) playBeep(1000, 0.12, 1);
       swUpdateDisplay();
       renderLapsList();
@@ -5205,6 +5207,33 @@ service cloud.firestore {
     }
     function setSwEvent(k) { swEvent = k; renderSwEventSelect(); renderLapsList(); }
     function addManualEntry() { recordLap(true, true); }
+    // ---- "Avvia test" dalla scheda allievo: prova gia' scelta e allievo gia' assegnato ----
+    let swPreset = null;
+    function swRenderPreset() {
+      const el = document.getElementById('sw-preset'); if (!el) return;
+      if (!swPreset) { el.className = 'hidden'; el.innerHTML = ''; return; }
+      const a = state.athletes.find(x => x.id === swPreset.athleteId);
+      el.className = 'bg-sky-500/10 border border-sky-500/50 rounded-xl p-2.5 text-xs text-sky-200 flex items-center justify-between gap-2';
+      el.innerHTML = `<span>▶ Test di <b>${escapeHtml(a ? formatSurnameFirst(a) : '')}</b>: premi AVVIA, poi GIRO quando arriva. Il tempo va nella sua scheda.</span><button onclick="swPreset=null;swRenderPreset()" class="text-rose-400 font-bold">✕</button>`;
+    }
+    function startTestFor(athleteId, contestId, key) {
+      const a = state.athletes.find(x => x.id === athleteId); if (!a) return;
+      swEvent = key;
+      swPreset = { athleteId, contestId };
+      switchTab('timer');
+      renderSwEventSelect();
+      const it = contestEventItems(getActiveContest()).find(i => i.key === key) || { unit: 'time' };
+      if (it.unit === 'rep' || it.unit === 'cm') {
+        swPreset = null;
+        recordLap(true, true);
+        const l = swLaps[0]; l.athleteId = athleteId; l.contestId = contestId;
+        renderLapsList();
+        showToast(`Scrivi il numero di ${formatSurnameFirst(a)} e premi Salva`);
+      } else {
+        showToast(`Test di ${formatSurnameFirst(a)}: premi AVVIA`);
+      }
+      swRenderPreset();
+    }
     function setLapValue(lapNum, v) {
       const l = swLaps.find(x => x.lapNum === lapNum);
       if (l) { l.value = v; l.saved = false; }
@@ -5229,7 +5258,7 @@ service cloud.firestore {
       const a = state.athletes.find(x => x.id === l.athleteId);
       if (!a) return false;
       const key = swEventItem().key;
-      const target = swTargetContest(a, key);
+      const target = (l.contestId && athleteContests(a).find(c => c.id === l.contestId)) || swTargetContest(a, key);
       const item = contestEventItems(target).find(i => i.key === key) || swEventItem();
       const val = swResultValue(l, item);
       if (!val) { if (!quiet) showToast('Scrivi prima il numero ottenuto', 'warning'); return false; }
@@ -5397,7 +5426,7 @@ service cloud.firestore {
       renderLapsList();
     }
 
-    function clearLaps() { swLaps = []; swUpdateDisplay(); renderLapsList(); }
+    function clearLaps() { swLaps = []; swPreset = null; swRenderPreset(); swUpdateDisplay(); renderLapsList(); }
 
     let cdInterval = null, cdRemaining = 0, cdRunning = false, cdEnd = 0, cdLastShown = -1;
     function startCountdown(seconds, label, mode) {
@@ -6036,7 +6065,8 @@ service cloud.firestore {
             <div class="font-mono font-black ${st === 'fail' ? 'text-rose-300' : 'text-emerald-300'}">${escapeHtml(String(raw))}</div></div>
             <div class="text-slate-300 leading-snug">👉 ${escapeHtml(rec.text)}</div>
             <div class="text-[11px] text-sky-300">📅 ${escapeHtml(rec.days)}</div>
-            <button onclick="${rec.act}" class="btn-press px-3 py-1.5 rounded-lg bg-amber-500 text-tactical-950 font-black">Apri il lavoro ›</button></div>`);
+            <div class="flex flex-wrap gap-2"><button onclick="${rec.act}" class="btn-press px-3 py-1.5 rounded-lg bg-amber-500 text-tactical-950 font-black">Apri il lavoro ›</button>
+            <button onclick="startTestFor('${a.id}','${c.id}','${item.key}')" class="btn-press px-3 py-1.5 rounded-lg bg-sky-500 text-tactical-950 font-black">▶ Avvia test</button></div></div>`);
         });
       });
       if (!rows.length) return '';
