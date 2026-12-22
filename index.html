@@ -1148,7 +1148,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.0';
+    const APP_VERSION = '7.1';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5260,6 +5260,15 @@ service cloud.firestore {
       el.className = 'bg-sky-500/10 border border-sky-500/50 rounded-xl p-2.5 text-xs text-sky-200 flex items-center justify-between gap-2';
       el.innerHTML = `<span>▶ Test di <b>${escapeHtml(a ? formatSurnameFirst(a) : '')}</b>: premi AVVIA, poi GIRO quando arriva. Il tempo va nella sua scheda.</span><button onclick="swPreset=null;swRenderPreset()" class="text-rose-400 font-bold">✕</button>`;
     }
+    function swScrollToTimer() {
+      const go = () => {
+        const sel = document.getElementById('sw-event-select');
+        const el = sel && sel.parentElement; if (!el) return;
+        el.style.scrollMarginTop = '190px';
+        el.scrollIntoView({ block: 'start', behavior: 'auto' });
+      };
+      go(); setTimeout(go, 120); setTimeout(go, 400);
+    }
     function startTestFor(athleteId, contestId, key) {
       const a = state.athletes.find(x => x.id === athleteId); if (!a) return;
       swEvent = key; swReturn = true;
@@ -5281,6 +5290,7 @@ service cloud.firestore {
         showToast(`Test di ${formatSurnameFirst(a)}: START e poi STOP`);
       }
       swRenderPreset();
+      swScrollToTimer();
     }
     function setLapValue(lapNum, v) {
       const l = swLaps.find(x => x.lapNum === lapNum);
@@ -5357,7 +5367,7 @@ service cloud.firestore {
       const listEl = document.getElementById('laps-list');
       if (!listEl) return;
       if (!swLaps.length) {
-        listEl.innerHTML = `<div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>`;
+        listEl.innerHTML = (swIsCount() ? `<button onclick="addManualEntry()" class="btn-press w-full py-2.5 rounded-xl bg-sky-600 text-white font-black text-xs font-sans mb-2">➕ Aggiungi allievo</button>` : '') + `<div class="text-slate-500 text-center py-4">Nessun passaggio registrato. Premi GIRO al transito degli allievi (o ➕ Allievo per burpees, piegamenti, trazioni).</div>`;
         return;
       }
       const splits = swLaps.map(l => l.splitMs);
@@ -5386,7 +5396,7 @@ service cloud.firestore {
               : `<button onclick="saveLapToAthlete(${l.lapNum})" class="btn-press shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black font-sans">💾 Salva in scheda</button>`) : ''}
           </div>
         </div>`;
-      }).join('');
+      }).join('') + (count ? `<button onclick="addManualEntry()" class="btn-press w-full py-2.5 rounded-xl bg-sky-600 text-white font-black text-xs font-sans">➕ Aggiungi un altro allievo</button>` : '');
     }
 
     function startLapRecovery() {
@@ -5469,7 +5479,8 @@ service cloud.firestore {
       clearInterval(swInterval);
       clearInterval(swRecInterval);
       swElapsed = 0;
-      swLaps = [];
+      if (swEvent === 'run') swLaps = [];   // nelle altre prove la lista degli allievi resta (si cancella con Pulisci)
+      swSingleDone = false;
       const sb = document.getElementById('sw-start-btn'); if (sb) sb.textContent = '▶ START';
       swUpdateDisplay();
       document.getElementById('stopwatch-final-banner')?.classList.add('hidden');
