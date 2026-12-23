@@ -277,6 +277,7 @@ service cloud.firestore {
           <input type="checkbox" id="word-att-check" class="w-4 h-4 accent-amber-500" />
           <span>📅 Includi le presenze</span>
         </label>
+        <button onclick="createPdfFile()" class="w-full btn-press py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm uppercase tracking-wide mb-2">📕 Crea PDF</button>
         <button onclick="createWordFile()" class="w-full btn-press py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm uppercase tracking-wide">📄 Crea file Word</button>
       </div>
     </div>
@@ -1148,7 +1149,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.1';
+    const APP_VERSION = '7.2';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5974,14 +5975,11 @@ service cloud.firestore {
         const aText = a.age ? `${a.age} anni` : '';
         lines.push(`🎂 *Età:* ${[bText, aText].filter(Boolean).join(' • ')}`);
       }
-      const _la = (a.birthdate && calculateAgeFromBirthdate(a.birthdate)) || a.age || '';
-      const _fc = _la && _la >= 14 && _la <= 80 ? 220 - _la : (a.fcMax || '');
-      if (_fc) lines.push(`❤️ *FC Max:* ${_fc} BPM (Fondo ${Math.round(_fc * 0.65)}-${Math.round(_fc * 0.75)} • Soglia ${Math.round(_fc * 0.85)}-${Math.round(_fc * 0.90)})`);
       lines.push(`🎯 *${cs.length > 1 ? 'Concorsi' : 'Concorso'}:* ${cs.map(c => c.name).join(' e ')}`);
       cs.forEach(c => {
         const bucket = athleteBucket(a, c.id);
         lines.push('');
-        lines.push(`📋 *PROVE — ${c.name.toUpperCase()}:*`);
+        lines.push(cs.length > 1 ? `📋 *PROVE — ${c.name.toUpperCase()}:*` : '📋 *PROVE:*');
         if (bucket.examDate) lines.push(`📅 *Prove fisiche:* ${examDateText(bucket.examDate)}`);
         contestEventItems(c).forEach(item => {
           const res = String(bucket.res[item.key] || '').trim();
@@ -6313,7 +6311,6 @@ service cloud.firestore {
       migrateAthlete(a);
       const cs = athleteContests(a);
       const out = [];
-      out.push(wPara(wRun('CONCORSO: ' + cs.map(c => c.name).join(' e ').toUpperCase(), { b: true, sz: 26, color: '2F5496' }), { after: 40 }));
       out.push(wPara(wRun('SCHEDA ALLIEVO', { b: true, sz: 20, color: '808080' }), { after: 20 }));
       out.push(wPara(wRun(`${formatSurnameFirst(a)} (${a.gender === 'male' ? 'M' : 'F'})`, { b: true, sz: 36 }), { after: 120 }));
       if (a.birthdate || a.age) {
@@ -6321,13 +6318,10 @@ service cloud.firestore {
         const aText = a.age ? `${a.age} anni` : '';
         out.push(wPara([wRun('Età: ', { b: true }), wRun([bText, aText].filter(Boolean).join(' • '))]));
       }
-      const la = (a.birthdate && calculateAgeFromBirthdate(a.birthdate)) || a.age || '';
-      const fc = la && la >= 14 && la <= 80 ? 220 - la : (a.fcMax || '');
-      if (fc) out.push(wPara([wRun('FC Max: ', { b: true }), wRun(`${fc} BPM (Fondo ${Math.round(fc * 0.65)}-${Math.round(fc * 0.75)} • Soglia ${Math.round(fc * 0.85)}-${Math.round(fc * 0.90)})`)]));
       out.push(wPara([wRun(cs.length > 1 ? 'Concorsi: ' : 'Concorso: ', { b: true }), wRun(cs.map(c => c.name).join(' e '))]));
       cs.forEach(c => {
         const bucket = athleteBucket(a, c.id);
-        out.push(wPara(wRun(`PROVE — ${c.name.toUpperCase()}`, { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
+        out.push(wPara(wRun(cs.length > 1 ? `PROVE — ${c.name.toUpperCase()}` : 'PROVE', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
         if (bucket.examDate) out.push(wPara([wRun('Prove fisiche: ', { b: true }), wRun(examDateText(bucket.examDate))]));
         const rows = contestEventItems(c).map(item => {
           const res = String(bucket.res[item.key] || '').trim();
@@ -6374,6 +6368,50 @@ service cloud.firestore {
         { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
         { name: 'word/document.xml', data: doc }
       ]);
+    }
+    // ---- PDF: pagina pulita che si stampa/salva come PDF (una scheda per pagina) ----
+    function buildAthleteHtml(a, o) {
+      const op = shareOpts(o); const E = escapeHtml;
+      migrateAthlete(a);
+      const cs = athleteContests(a);
+      let h = `<section class="pg"><div class="lbl">SCHEDA ALLIEVO</div><h1>${E(formatSurnameFirst(a))} (${a.gender === 'male' ? 'M' : 'F'})</h1>`;
+      if (a.birthdate || a.age) h += `<p><b>Età:</b> ${E([a.birthdate ? 'Nato/a il ' + formatItalianDate(a.birthdate) : '', a.age ? a.age + ' anni' : ''].filter(Boolean).join(' • '))}</p>`;
+      h += `<p><b>${cs.length > 1 ? 'Concorsi' : 'Concorso'}:</b> ${E(cs.map(c => c.name).join(' e '))}</p>`;
+      cs.forEach(c => {
+        const b = athleteBucket(a, c.id);
+        h += `<h2>${cs.length > 1 ? 'PROVE — ' + E(c.name.toUpperCase()) : 'PROVE'}</h2>`;
+        if (b.examDate) h += `<p><b>Prove fisiche:</b> ${E(examDateText(b.examDate))}</p>`;
+        h += `<table><tr><th>Prova</th><th>Risultato</th><th>Data test</th><th>Riferimento</th><th>Esito</th></tr>`;
+        contestEventItems(c).forEach(item => {
+          const res = String(b.res[item.key] || '').trim();
+          const jst = judgeResult(item, a.gender, res).st;
+          h += `<tr><td>${E(item.label)}</td><td><b>${E(res || 'Da rilevare')}</b></td><td>${res ? E(formatItalianDate(b.dates[item.key] || '')) : ''}</td><td>${E(refText(item, a.gender))}</td><td class="${jst === 'fail' ? 'ko' : 'ok'}">${jst === 'none' ? '' : (jst === 'fail' ? 'NON IDONEO' : 'IDONEO')}</td></tr>`;
+        });
+        h += `</table>`;
+        const rec = athleteRecoLines(a, c);
+        if (op.reco && rec.length) { h += `<h3>Lavoro consigliato</h3>` + rec.map(r => `<p><b>${E(r[0].replace(/\s*\(.*?\)/g, ''))}:</b> ${E(r[1])}</p>`).join(''); }
+      });
+      const at = op.att ? attSummaryText(a) : '';
+      if (at) h += `<h2>Presenze agli allenamenti</h2><p>${E(at)}</p>`;
+      if (op.notes && a.notes && a.notes.trim()) h += `<h2>Note</h2>` + a.notes.trim().split(/\r?\n/).map(l => `<p>${E(l)}</p>`).join('');
+      return h + `</section>`;
+    }
+    function createPdfFile() {
+      const list = state.athletes.filter(a => wordSel[a.id]).sort((x, y) => formatSurnameFirst(x).localeCompare(formatSurnameFirst(y), 'it'));
+      if (!list.length) { showToast('Scegli almeno un allievo', 'warning'); return; }
+      const o = { notes: document.getElementById('word-notes-check').checked, reco: document.getElementById('word-reco-check').checked, att: document.getElementById('word-att-check').checked };
+      saveShareOpts('word', o);
+      const css = `body{font-family:Arial,sans-serif;color:#111;margin:0}.pg{page-break-after:always;padding:6px}.pg:last-child{page-break-after:auto}.lbl{color:#808080;font-weight:bold;font-size:12px}h1{font-size:24px;margin:2px 0 10px}h2{color:#2F5496;font-size:16px;margin:16px 0 6px}h3{color:#2F5496;font-size:14px;margin:12px 0 4px}p{font-size:13px;margin:3px 0}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #999;padding:4px 6px;text-align:left}th{background:#D9E2F3}.ok{color:#00803C;font-weight:bold}.ko{color:#C00000;font-weight:bold}@page{size:A4;margin:14mm}`;
+      const title = 'Schede_' + localDateISO();
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${list.map(a => buildAthleteHtml(a, o)).join('')}</body></html>`;
+      const old = document.getElementById('pdf-frame'); if (old) old.remove();
+      const f = document.createElement('iframe'); f.id = 'pdf-frame';
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      document.body.appendChild(f);
+      f.srcdoc = html;
+      f.onload = () => { setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { showToast('Stampa non riuscita', 'warning'); } }, 300); };
+      closeWordModal();
+      showToast('📕 Scegli "Salva come PDF" nella finestra di stampa');
     }
     function createWordFile() {
       const list = state.athletes.filter(a => wordSel[a.id]).sort((x, y) => formatSurnameFirst(x).localeCompare(formatSurnameFirst(y), 'it'));
