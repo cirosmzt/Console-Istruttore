@@ -253,7 +253,7 @@ service cloud.firestore {
     <div class="bg-tactical-900 border border-sky-500/40 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-tactical-700 flex items-center justify-between bg-sky-950/30">
         <div>
-          <h3 class="text-sm sm:text-base font-black text-sky-300 uppercase">📄 File Word — Schede Allievi</h3>
+          <h3 class="text-sm sm:text-base font-black text-sky-300 uppercase">📄 Crea file — Schede Allievi</h3>
           <p class="text-xs text-slate-300">Scegli gli allievi: ogni scheda va su una pagina.</p>
         </div>
         <button onclick="closeWordModal()" class="w-8 h-8 rounded-lg bg-tactical-800 text-slate-300 hover:text-white font-bold">✕</button>
@@ -274,9 +274,14 @@ service cloud.firestore {
           <span>🎯 Includi il lavoro consigliato</span>
         </label>
         <label class="flex items-center gap-2 bg-amber-950/30 border border-amber-500/40 rounded-xl px-3 py-2 cursor-pointer font-bold text-amber-200">
-          <input type="checkbox" id="word-att-check" class="w-4 h-4 accent-amber-500" />
+          <input type="checkbox" id="word-att-check" onchange="wordAttModeChange()" class="w-4 h-4 accent-amber-500" />
           <span>📅 Includi le presenze</span>
         </label>
+        <div id="word-att-opts" class="hidden bg-amber-950/30 border border-amber-500/40 rounded-xl px-3 py-2 space-y-2 text-amber-200 font-bold text-xs">
+          <label class="flex items-center gap-2"><input type="radio" name="word-att-mode" value="all" checked onchange="wordAttModeChange()" class="accent-amber-500"> Tutte le presenze</label>
+          <label class="flex items-center gap-2"><input type="radio" name="word-att-mode" value="month" onchange="wordAttModeChange()" class="accent-amber-500"> Solo un mese:
+            <input type="month" id="word-att-month" class="bg-tactical-900 border border-tactical-700 rounded-lg px-2 py-1 text-slate-100" /></label>
+        </div>
         <button onclick="createPdfFile()" class="w-full btn-press py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm uppercase tracking-wide mb-2">📕 Crea PDF</button>
         <button onclick="createWordFile()" class="w-full btn-press py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-sm uppercase tracking-wide">📄 Crea file Word</button>
       </div>
@@ -819,7 +824,7 @@ service cloud.firestore {
             ✅ Presenze
           </button>
           <button onclick="openWordModal()" class="btn-press bg-sky-700 hover:bg-sky-600 border border-sky-400/50 text-white font-extrabold text-xs px-3 py-2 rounded-xl">
-            📄 File Word
+            📄 Crea file
           </button>
           <button onclick="openAthleteModal()" class="btn-press bg-amber-500 hover:bg-amber-400 text-tactical-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-lg">
             + Nuovo Allievo
@@ -1149,7 +1154,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.2';
+    const APP_VERSION = '7.3';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -6198,6 +6203,24 @@ service cloud.firestore {
     // ===== Presenze =====
     function attDates(a) { return [...new Set((a.attendance || []).filter(Boolean))].sort().reverse(); }
     function shortDate(d) { const x = String(d).split('-'); return x.length === 3 ? `${x[2]}/${x[1]}` : d; }
+    function wordAttModeChange() {
+      const on = document.getElementById('word-att-check').checked;
+      document.getElementById('word-att-opts')?.classList.toggle('hidden', !on);
+      const m = document.getElementById('word-att-month'); if (m && !m.value) m.value = localDateISO().slice(0, 7);
+    }
+    // Presenze per Word/PDF: tutte oppure un solo mese (YYYY-MM)
+    function attPeriodText(a) {
+      const d = attDates(a); if (!d.length) return '';
+      const mode = document.querySelector('input[name="word-att-mode"]:checked')?.value || 'all';
+      if (mode === 'month') {
+        const ym = document.getElementById('word-att-month')?.value || localDateISO().slice(0, 7);
+        const mm = d.filter(x => x.startsWith(ym)).slice().reverse();
+        const [y, m] = ym.split('-');
+        const nome = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][parseInt(m, 10) - 1] + ' ' + y;
+        return mm.length ? `${mm.length} allenamenti a ${nome}: ${mm.map(shortDate).join(', ')}` : `Nessun allenamento a ${nome}`;
+      }
+      return `${d.length} allenamenti in totale: ${d.slice().reverse().map(x => { const t = String(x).split('-'); return `${t[2]}/${t[1]}/${t[0].slice(2)}`; }).join(', ')}`;
+    }
     function attSummaryText(a) {
       const d = attDates(a);
       if (!d.length) return '';
@@ -6269,7 +6292,7 @@ service cloud.firestore {
     function openWordModal() {
       wordSel = {};
       state.athletes.forEach(a => { wordSel[a.id] = a.id === state.selectedAthleteId; });
-      { const o = loadShareOpts('word'); document.getElementById('word-notes-check').checked = o.notes; document.getElementById('word-reco-check').checked = o.reco; document.getElementById('word-att-check').checked = o.att; }
+      { const o = loadShareOpts('word'); document.getElementById('word-notes-check').checked = o.notes; document.getElementById('word-reco-check').checked = o.reco; document.getElementById('word-att-check').checked = o.att; wordAttModeChange(); }
       renderWordList();
       const m = document.getElementById('word-modal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -6333,7 +6356,7 @@ service cloud.firestore {
         const _rec = athleteRecoLines(a, c);
         if (op.reco && _rec.length) { out.push(wPara(wRun('Lavoro consigliato', { b: true, sz: 22, color: '2F5496' }), { before: 140, after: 40 })); _rec.forEach(r => out.push(wPara([wRun(r[0].replace(/\s*\(.*?\)/g, '') + ': ', { b: true, sz: 20 }), wRun(r[1], { sz: 20 })], { after: 30 }))); }
       });
-      { const _at = op.att ? attSummaryText(a) : ''; if (_at) { out.push(wPara(wRun('Presenze agli allenamenti', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 })); out.push(wPara(wRun(_at))); } }
+      { const _at = op.att ? attPeriodText(a) : ''; if (_at) { out.push(wPara(wRun('Presenze agli allenamenti', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 })); out.push(wPara(wRun(_at))); } }
       if (includeNotes && a.notes && a.notes.trim()) {
         out.push(wPara(wRun('Note', { b: true, sz: 24, color: '2F5496' }), { before: 200, after: 60 }));
         a.notes.trim().split(/\r?\n/).forEach(l => out.push(wPara(wRun(l))));
@@ -6391,7 +6414,7 @@ service cloud.firestore {
         const rec = athleteRecoLines(a, c);
         if (op.reco && rec.length) { h += `<h3>Lavoro consigliato</h3>` + rec.map(r => `<p><b>${E(r[0].replace(/\s*\(.*?\)/g, ''))}:</b> ${E(r[1])}</p>`).join(''); }
       });
-      const at = op.att ? attSummaryText(a) : '';
+      const at = op.att ? attPeriodText(a) : '';
       if (at) h += `<h2>Presenze agli allenamenti</h2><p>${E(at)}</p>`;
       if (op.notes && a.notes && a.notes.trim()) h += `<h2>Note</h2>` + a.notes.trim().split(/\r?\n/).map(l => `<p>${E(l)}</p>`).join('');
       return h + `</section>`;
