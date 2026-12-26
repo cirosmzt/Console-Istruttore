@@ -1154,7 +1154,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.3';
+    const APP_VERSION = '7.4';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5255,7 +5255,7 @@ service cloud.firestore {
         }
       } else if (swElapsed > 0 && !swSingleDone) { showToast('Premi STOP prima di passare al prossimo', 'warning'); return; }
       swSingleReset(); renderLapsList();
-      if (swReturn && save) { swReturn = false; switchTab('athletes'); }
+      if (swReturn && save) { swReturn = false; switchTab('allievi'); }
     }
     // ---- "Avvia test" dalla scheda allievo: prova gia' scelta e allievo gia' assegnato ----
     let swPreset = null;
@@ -5336,7 +5336,7 @@ service cloud.firestore {
       saveToStorage(true);
       renderLapsList();
       if (!quiet) showToast(`✅ ${formatSurnameFirst(a)}: ${val} salvato in ${item.label} (${target.name})`);
-      if (!quiet && swReturn && !swIsSingle()) { swReturn = false; if (typeof renderAthletesTab === 'function') renderAthletesTab(); switchTab('athletes'); }
+      if (!quiet && swReturn && !swIsSingle()) { swReturn = false; if (typeof renderAthletesTab === 'function') renderAthletesTab(); switchTab('allievi'); }
       return true;
     }
     function saveAllLapsToAthletes() {
@@ -5706,7 +5706,7 @@ service cloud.firestore {
       }
       if (!filtered.some(a => a.id === state.selectedAthleteId)) state.selectedAthleteId = filtered[0].id;
       listEl.innerHTML = filtered.map(a => `
-        <button onclick="selectAthlete('${a.id}')" class="w-full text-left btn-press p-3.5 rounded-2xl border transition ${a.id === state.selectedAthleteId ? 'bg-amber-500/15 border-amber-500' : 'card-tactical'}">
+        <button onclick="selectAthlete('${a.id}', true)" class="w-full text-left btn-press p-3.5 rounded-2xl border transition ${a.id === state.selectedAthleteId ? 'bg-amber-500/15 border-amber-500' : 'card-tactical'}">
           <div class="font-black text-sm text-white">${a.gender === 'male' ? '🔵' : '🌸'} ${escapeHtml(formatSurnameFirst(a))}</div>
           <div class="text-[11px] text-slate-400 mt-1">${a.age ? `${a.age} anni • ` : ''}${athleteProveCount(a)} • 🗓️ ${attDates(a).length ? attDates(a).length + ' presenze (' + attDates(a).filter(x => x.startsWith(localDateISO().slice(0, 7))).length + ' questo mese)' : 'nessuna presenza'}${(a.contestIds && a.contestIds.length > 1) ? ` • ${a.contestIds.length} concorsi` : ''} • ${athleteDocChips(a)}</div>
           ${athleteListRecoHtml(a)}
@@ -5756,6 +5756,7 @@ service cloud.firestore {
               <div class="text-slate-400">${multi ? 'Concorsi' : 'Concorso'}: <strong class="text-slate-200">${contestsOfSel.map(c => escapeHtml(c.name)).join(' • ')}</strong></div>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
+              <button onclick="goAthleteList()" class="btn-press bg-tactical-800 border border-tactical-700 text-slate-200 font-black px-3 py-1.5 rounded-xl lg:hidden">⬆ Lista</button>
               <button onclick="sendAthleteCardToWhatsApp('${sel.id}')" class="btn-press bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3 py-1.5 rounded-xl shadow">📲 WhatsApp</button>
               <button onclick="openTestModal('${sel.id}')" class="btn-press bg-sky-600 hover:bg-sky-500 text-white font-black px-3 py-1.5 rounded-xl">+ Nuovo Test</button>
               <button onclick="openAthleteModal('${sel.id}')" class="btn-press bg-tactical-800 hover:bg-tactical-700 text-amber-400 px-3 py-1.5 rounded-xl font-bold border border-tactical-700">✏️ Modifica</button>
@@ -6188,7 +6189,7 @@ service cloud.firestore {
         const dt = b.examDate
           ? `<div class="font-bold text-rose-300">📅 Prova: ${escapeHtml(examDateText(b.examDate))}${D !== null ? ` • ${Math.floor(D / 7)} sett.` : ''}</div>`
           : `<div class="text-slate-500">📅 Data prova non inserita</div>`;
-        return `<div class="mt-1.5 pt-1.5 border-t border-tactical-700/70 text-[10px] leading-snug space-y-0.5">${multi ? `<div class="font-black text-sky-300 uppercase">${escapeHtml(c.name)}</div>` : ''}${dt}${rows}</div>`;
+        return `<div class="mt-1.5 pt-1.5 border-t border-tactical-700/70 text-[10px] leading-snug space-y-0.5"><div class="font-black text-sky-300 uppercase">🎯 ${escapeHtml(c.name)}</div>${dt}${rows}</div>`;
       }).join('');
     }
     function athleteRecoLines(a, c) {
@@ -6453,7 +6454,17 @@ service cloud.firestore {
       showToast(`📄 File Word creato: ${list.length} allievi`);
     }
 
-    function selectAthlete(id) { state.selectedAthleteId = id; saveToStorage(false); renderAthletesTab(); }
+    function selectAthlete(id, goDetail) {
+      state.selectedAthleteId = id; saveToStorage(false); renderAthletesTab();
+      if (goDetail) {
+        const el = document.getElementById('athlete-detail-container');
+        if (el) { el.style.scrollMarginTop = '190px'; el.scrollIntoView({ block: 'start', behavior: 'auto' }); }
+      }
+    }
+    function goAthleteList() {
+      const el = document.getElementById('athletes-list-container');
+      if (el) { el.style.scrollMarginTop = '190px'; el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    }
 
     function calculateAgeFromBirthdate(dateStr) {
       if (!dateStr) return '';
