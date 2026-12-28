@@ -1154,7 +1154,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.4';
+    const APP_VERSION = '7.5';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -4746,6 +4746,14 @@ service cloud.firestore {
     function goToTimerProtocol(protoKey) {
       switchTab('timer');
       selectGuidedProtocol(protoKey);
+      const go = () => {
+        const el = document.getElementById('guided-phase-box'), st = document.getElementById('guided-start-btn');
+        if (!el) return;
+        // il riquadro del timer in alto (sotto l'intestazione) e, se ci sta, anche il tasto AVVIA visibile
+        el.style.scrollMarginTop = '175px'; el.scrollIntoView({ block: 'start', behavior: 'auto' });
+        if (st && st.getBoundingClientRect().bottom > innerHeight - 90) window.scrollBy(0, st.getBoundingClientRect().bottom - (innerHeight - 90));
+      };
+      go(); setTimeout(go, 120); setTimeout(go, 400);
     }
 
     function renderSchedeTab() {
