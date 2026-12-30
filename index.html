@@ -813,7 +813,7 @@ service cloud.firestore {
           <p class="text-xs text-slate-400">Schede individuali (Cognome Nome), risultati e date per singola prova, storico progressi e condivisione su WhatsApp.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input type="text" id="athlete-search" oninput="renderAthletesTab()" placeholder="Cerca cognome o nome..." class="bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-xs text-white font-semibold outline-none focus:border-amber-500" />
+          <input type="text" id="athlete-search" oninput="renderAthletesTab()" onkeydown="if(event.key==='Enter'){this.blur();goAthleteList();}" placeholder="Cerca cognome o nome..." class="bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-xs text-white font-semibold outline-none focus:border-amber-500" />
           <select id="athlete-gender-filter" onchange="renderAthletesTab()" class="bg-tactical-950 border border-tactical-700 rounded-xl px-3 py-2 text-xs text-slate-200 font-bold outline-none">
             <option value="all">Tutti (M/F)</option>
             <option value="male">🔵 Solo Maschi</option>
@@ -960,6 +960,15 @@ service cloud.firestore {
             <option value="male">🔵 Maschio</option>
             <option value="female">🌸 Femmina</option>
           </select>
+        </div>
+        <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
+          <div class="font-black text-amber-400 uppercase text-[11px]">👥 Tipo di allenamento di questo allievo</div>
+          <select id="ath-trainmode" class="w-full bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-2 text-white"><option value="">Come impostato in Allievi (generale)</option><option value="collective">Collettivo (con la classe)</option><option value="personal">Personalizzato (dal suo arrivo)</option></select>
+        </div>
+        <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
+          <div class="font-black text-amber-400 uppercase text-[11px]">🏁 Primo allenamento</div>
+          <input type="date" id="ath-startdate" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-2 text-white" />
+          <div class="text-[11px] text-slate-400">Da questa data partono le settimane di lavoro. Se la lasci vuota, uso la data della prima presenza.</div>
         </div>
         <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
           <div class="font-black text-amber-400 uppercase text-[11px]">🎂 Data di nascita ed età</div>
@@ -1157,7 +1166,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '8.1';
+    const APP_VERSION = '8.4';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -1517,6 +1526,8 @@ service cloud.firestore {
       strengthStep: 1,
       strengthWave: {},
       weekSessions: null,
+      trainMode: 'personal',
+      classStart: {},
       pullupBarrierChecks: { step2: false, step3: false, final: false },
       poolStepIndex: 0,
       athletes: [],
@@ -1575,6 +1586,8 @@ service cloud.firestore {
           state.workoutLevel = parsed.workoutLevel || 0;
           state.strengthDiscipline = parsed.strengthDiscipline || 'pullups';
           state.strengthStep = [1, 2, 3].includes(Number(parsed.strengthStep)) ? Number(parsed.strengthStep) : 1;
+          state.trainMode = parsed.trainMode === 'collective' ? 'collective' : 'personal';
+          state.classStart = (parsed.classStart && typeof parsed.classStart === 'object') ? parsed.classStart : {};
           state.weekSessions = (parsed.weekSessions && (parsed.weekSessions.n === 2 || parsed.weekSessions.n === 3)) ? parsed.weekSessions : null;
           state.strengthWave = (parsed.strengthWave && typeof parsed.strengthWave === 'object') ? parsed.strengthWave : {};
           state.pullupBarrierChecks = parsed.pullupBarrierChecks || { step2: false, step3: false, final: false };
@@ -1638,6 +1651,8 @@ service cloud.firestore {
           strengthStep: state.strengthStep,
           strengthWave: state.strengthWave,
           weekSessions: state.weekSessions,
+          trainMode: state.trainMode,
+          classStart: state.classStart,
           pullupBarrierChecks: state.pullupBarrierChecks,
           poolStepIndex: state.poolStepIndex,
           selectedAthleteId: state.selectedAthleteId,
@@ -3456,14 +3471,70 @@ service cloud.firestore {
         <div class="text-[11px] font-black uppercase ${ok ? 'text-emerald-300' : 'text-amber-300'}">📅 Incontri di questa settimana ${ok ? '✅' : '— conferma'}</div>
         <div class="flex gap-2">${btn(2)}${btn(3)}</div>
         <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400"><span>${ok ? 'Le schede e i lavori consigliati seguono questa scelta.' : 'Segna le presenze: la settimana parte da quel giorno e l\'app ti chiede 2 o 3 incontri. Fino ad allora vale l\'ultima scelta (' + n + ').'}</span>${ok ? '<button onclick="startNewWeek()" class="btn-press shrink-0 px-2.5 py-1.5 rounded-lg bg-tactical-800 border border-tactical-700 text-sky-300 font-black">🔄 Nuova settimana</button>' : ''}</div></div>`;
-      document.querySelectorAll('.week-sess-bar').forEach(el => { el.innerHTML = html; });
+      const coll = state.trainMode === 'collective', c0 = getActiveContest();
+      const cs = c0 ? classStart(c0) : '';
+      const cw = (cs) ? Math.max(0, Math.floor(daysBetweenISO(cs, localDateISO()) / 7)) + 1 : null;
+      const mbtn = (m, lbl) => `<button onclick="setTrainMode('${m}')" class="btn-press flex-1 py-2 rounded-xl font-black text-sm border ${(coll ? 'collective' : 'personal') === m ? 'bg-sky-500 text-tactical-950 border-sky-300' : 'bg-tactical-800 text-slate-300 border-tactical-700'}">${lbl}</button>`;
+      const html2 = `<div class="card-tactical p-3 border-sky-500/40 space-y-2">
+        <div class="text-[11px] font-black uppercase text-sky-300">👥 Tipo di allenamento</div>
+        <div class="flex gap-2">${mbtn('collective', '👥 Collettivo')}${mbtn('personal', '🎯 Personalizzato')}</div>
+        ${coll ? `<div class="flex items-center gap-2 text-[11px] text-slate-300"><span class="shrink-0">Inizio della classe:</span><input type="date" value="${escapeHtml(cs)}" onchange="setClassStart('${escapeHtml(c0 ? c0.id : '')}', this.value)" class="min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-1 text-white" /></div>
+        <div class="text-[11px] text-sky-200">${cs ? `Tutti seguono la <b>settimana ${cw}</b> della classe, qualunque sia il loro risultato.` : 'Metti la data di inizio della classe: da lì conto le settimane.'} Per un singolo allievo puoi scegliere "Personalizzato" da Modifica.</div>`
+        : `<div class="text-[11px] text-slate-400">Ogni allievo segue il lavoro in base al suo risultato e a quando è arrivato. Per tutti insieme scegli Collettivo.</div>`}</div>`;
+      document.querySelectorAll('.week-sess-bar').forEach(el => { el.innerHTML = html + html2; });
     }
     // sedute di corsa della settimana: con 2 incontri solo le due dure (Seduta 1 e 3)
     function gpSessionsOf(arr) { return sessCount() === 2 ? [arr[0], arr[2]] : arr.slice(); }
     // settimana del percorso (indice nella fase) in base alle settimane che mancano alla prova
-    function gpAutoWeekIdx(n, W) {
+    function gpAutoWeekIdx(n, W, done = null) {
       const pl = GP_WEEK_PLAN[n]; if (!pl || pl.weeks.length < 2 || W === null || W > 20) return 0;
-      return Math.max(0, Math.min(pl.weeks.length - 1, (21 - W) - 1 - 4 * n));
+      const pw = Math.max(21 - W, done === null ? 0 : done + 1);   // settimana del percorso: dal conto alla rovescia, o da quante ne ha gia' fatte
+      return Math.max(0, Math.min(pl.weeks.length - 1, pw - 1 - 4 * n));
+    }
+    // ===== Primo allenamento: da qui parte il conteggio delle settimane di lavoro =====
+    function athleteStart(a) {
+      if (a.startDate) return a.startDate;
+      const d = (a.attendance || []).filter(Boolean).sort(); return d.length ? d[0] : '';
+    }
+    function daysBetweenISO(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+    // ===== Allenamento COLLETTIVO (tutti la stessa settimana) o PERSONALIZZATO (ognuno dal suo arrivo) =====
+    function effMode(a) { return (a && (a.trainMode === 'collective' || a.trainMode === 'personal')) ? a.trainMode : (state.trainMode === 'collective' ? 'collective' : 'personal'); }
+    function classStart(c) {
+      if (state.classStart && state.classStart[c.id]) return state.classStart[c.id];
+      const all = state.athletes.filter(x => athleteContests(x).some(k => k.id === c.id)).map(athleteStart).filter(Boolean).sort();
+      return all[0] || '';
+    }
+    function basisStart(a, c) { return (c && effMode(a) === 'collective') ? classStart(c) : athleteStart(a); }
+    // settimane di lavoro gia' fatte (0 = prima settimana) oppure null se non so quando e' iniziato
+    function athleteWeeksDone(a, c) {
+      const st = basisStart(a, c); if (!st) return null;
+      const d = daysBetweenISO(st, localDateISO()); return d < 0 ? 0 : Math.floor(d / 7);
+    }
+    function setTrainMode(m) { state.trainMode = m; saveToStorage(true); refreshAfterModeChange(); showToast(m === 'collective' ? '👥 Allenamento collettivo: tutti la stessa settimana' : '🎯 Allenamento personalizzato: ognuno dal suo arrivo'); }
+    function setClassStart(cid, v) { state.classStart = state.classStart || {}; if (v) state.classStart[cid] = v; else delete state.classStart[cid]; saveToStorage(true); refreshAfterModeChange(); }
+    function refreshAfterModeChange() {
+      renderWeekSessBars();
+      try { renderAthletesTab(); } catch (e) {}
+      try { renderSchedeTab(); } catch (e) {}
+      try { renderStrengthProtocolTab(); } catch (e) {}
+    }
+    function athletePathInfo(a, c) {
+      const st = basisStart(a, c), ex = athleteBucket(a, c.id).examDate;
+      if (!st && !ex) return null;
+      const D = ex ? examDaysLeft(ex) : null;
+      const done = st ? athleteWeeksDone(a, c) : null;
+      const total = (st && ex) ? Math.max(1, Math.ceil(daysBetweenISO(st, ex) / 7)) : null;
+      return { st, ex, D, W: D === null ? null : Math.floor(D / 7), done, cur: done === null ? null : done + 1, total, coll: effMode(a) === 'collective' };
+    }
+    function athletePathLine(a, c) {
+      const i = athletePathInfo(a, c); if (!i) return '';
+      const p = [];
+      if (i.coll) p.push('👥 Allenamento con la classe');
+      if (i.st) p.push(i.coll ? `🏁 Inizio classe: ${formatItalianDate(i.st)}` : `🏁 Primo allenamento: ${formatItalianDate(i.st)}${a.startDate ? '' : ' (dalla prima presenza)'}`);
+      if (i.cur !== null) p.push(i.total ? `Settimana ${i.cur} di ${i.total}` : `Settimana ${i.cur}`);
+      if (i.D !== null) p.push(i.D > 0 ? `Mancano ${i.D} giorni (${i.W} sett.) alla prova` : 'Prova oggi o già passata');
+      if (i.st && i.W !== null) p.push(`Settimane di lavoro ancora a disposizione: ${i.W}`);
+      return p.join(' • ');
     }
     function strengthWeekLine() {
       const n = sessCount(); if (n === 2) return 'Questa settimana (2 incontri): Seduta A e Seduta B.';
@@ -3674,7 +3745,10 @@ service cloud.firestore {
       if (!done && proto.steps[gpStepIdx] && proto.steps[gpStepIdx].noCount) return null;
       const doneInCycle = gpWorkOrdinal(proto, gpStepIdx) + 1;
       const n = done ? total : (doneInCycle === 0 && gpCycle === 1 ? 0 : (gpCycle - 1) * perCycle + doneInCycle);
-      return { n, total, unit: GP_UNITS[gpKey] || 'SERIE', sub: (cycles > 1 && perCycle > 1) ? `Serie ${Math.min(gpCycle, cycles)}/${cycles}` : '' };
+      const curStep = proto.steps[gpStepIdx];
+      const what = done ? `Fatte tutte e ${total}` : (curStep && curStep.mode === 'work' ? `In corso la numero ${n}` : (n >= total ? `Fatte ${n} su ${total}: finito` : `Fatte ${n} su ${total} • poi parte la numero ${n + 1}`));
+      const ser = (cycles > 1 && perCycle > 1) ? ` • Serie ${Math.min(gpCycle, cycles)}/${cycles}` : '';
+      return { n, total, unit: GP_UNITS[gpKey] || 'SERIE', sub: what + ser };
     }
     function gpStepRef(proto, step, upcoming) {
       const list = GP_STEP_REFS[gpKey];
@@ -3785,9 +3859,11 @@ service cloud.firestore {
         }
       }
       if (lbl) lbl.textContent = done ? `✅ ${phaseInfo.phaseShort.toUpperCase()} • PROTOCOLLO COMPLETATO!` : step.label;
-      if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
+      if (hint) hint.textContent = done ? 'Premi RESET o cambia protocollo per ripartire' : `${step.mode === 'work' && step.sec > 0 ? `⏱ Conta da 0 fino a ${Math.floor(step.sec / 60)}:${String(Math.round(step.sec % 60)).padStart(2, '0')} • ` : ''}${step.nextText || ''} • ${gpRunning ? 'In esecuzione' : 'Premi AVVIA per partire'}`;
       if (disp) {
-        const s = Math.max(0, Math.ceil(gpRemaining - 0.0001));
+        let s = Math.max(0, Math.ceil(gpRemaining - 0.0001));
+        // Lavoro: il tempo CONTA DA ZERO fino al tempo previsto. Recupero: conto alla rovescia.
+        if (!done && step.mode === 'work' && step.sec > 0) s = Math.min(step.sec, Math.max(0, step.sec - Math.ceil(gpRemaining - 0.0001)));
         disp.textContent = `${Math.floor(s / 60).toString().padStart(2, '0')}:${(s % 60).toString().padStart(2, '0')}`;
       }
       if (hrEl) {
@@ -5817,6 +5893,7 @@ service cloud.firestore {
           <div class="space-y-1.5 ${multi ? 'bg-tactical-900/60 border border-tactical-700 rounded-xl p-2.5' : ''}">
             <div class="font-black text-amber-400 uppercase text-[11px]">🎯 ${escapeHtml(c.name)} — Prove, Riferimenti &amp; Test</div>
             ${bucket.examDate ? `<div class="text-[11px] font-bold text-rose-300">📅 Prove fisiche: ${escapeHtml(examDateText(bucket.examDate))}</div>` : ''}
+            ${athletePathLine(sel, c) ? `<div class="text-[11px] font-bold text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-lg px-2 py-1.5">${escapeHtml(athletePathLine(sel, c))}</div>` : ''}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${contestEventItems(c).map(item => {
                 const rawRes = String(bucket.res[item.key] || '').trim();
@@ -6121,6 +6198,11 @@ service cloud.firestore {
     }
     // Il consiglio dipende dal risultato del test (tempo o numero) E dai giorni che mancano alla prova
     function recommendFor(a, c, item, raw) {
+      const r = recommendForCore(a, c, item, raw);
+      if (r && effMode(a) === 'collective') { const ci = athletePathInfo(a, c); r.text = `👥 Classe${ci && ci.cur ? ' (sett. ' + ci.cur + ')' : ''}: ` + r.text; }
+      return r;
+    }
+    function recommendForCore(a, c, item, raw) {
       const t = String(raw ?? '').trim();
       if (!t || !item) return null;
       const g = a.gender === 'female' ? 'female' : 'male';
@@ -6133,8 +6215,12 @@ service cloud.firestore {
       const D = examDaysLeft(athleteBucket(a, c.id).examDate);
       const W = D === null ? null : Math.floor(D / 7);
       const days = daysText(a, c);
+      const coll = effMode(a) === 'collective';
+      const wdw = athleteWeeksDone(a, c);
       const strength = (key, week, why) => {
         const pr = spProg(key);
+        if (coll) week = 1;
+        if (wdw !== null) week = Math.max(week, Math.min(8, wdw + 1));
         let w = week, adj = '';
         if (D !== null) {
           if (D <= 7) w = 8;
@@ -6153,25 +6239,27 @@ service cloud.firestore {
       }
       if (item.key === 'run') {
         const q = v / mn;
-        const n0 = q >= 1.25 ? 0 : q >= 1.12 ? 1 : q >= 1.04 ? 2 : q > 1 ? 3 : 4;
+        const n0 = coll ? 0 : (q >= 1.25 ? 0 : q >= 1.12 ? 1 : q >= 1.04 ? 2 : q > 1 ? 3 : 4);
         let n = n0;
+        if (D === null && wdw !== null) n = Math.min(4, Math.max(n0, Math.floor(wdw / 4)));
         if (D !== null) {
           if (D <= 7) n = 5;
-          else if (W < 20) n = Math.min(4, Math.max(n0, Math.floor((20 - W) / 4)));   // settimana del percorso = 20 - W + 1; ogni fase dura 4 settimane
+          else if (W < 20) { n = Math.min(4, Math.max(n0, Math.floor((20 - W) / 4), wdw === null ? 0 : Math.floor(wdw / 4))); }   // settimana del percorso = 20 - W + 1; ogni fase dura 4 settimane
         }
         const ph = GP_PHASES[n];
-        const adj = n !== n0 ? ` ⚠️ Il tempo è poco: dal risultato sarebbe la ${GP_PHASES[n0].short}.` : '';
-        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}. ${gpPlanLine(Math.min(n, 4), gpAutoWeekIdx(Math.min(n, 4), W))}${adj}`, days, act: `openRecommendation('run',${n},${gpAutoWeekIdx(Math.min(n, 4), W)})` };
+        const adj = (n !== n0 && !coll) ? ` ⚠️ Il tempo è poco: dal risultato sarebbe la ${GP_PHASES[n0].short}.` : '';
+        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}. ${gpPlanLine(Math.min(n, 4), gpAutoWeekIdx(Math.min(n, 4), W, wdw))}${adj}`, days, act: `openRecommendation('run',${n},${gpAutoWeekIdx(Math.min(n, 4), W, wdw)})` };
       }
       if (item.key === 'swim') {
         const q = v / mn;
-        const i0 = q >= 1.3 ? 0 : q >= 1.15 ? 1 : q > 1 ? 2 : 3;
+        const i0 = coll ? 0 : (q >= 1.3 ? 0 : q >= 1.15 ? 1 : q > 1 ? 2 : 3);
         let i = i0;
+        if (wdw !== null) i = Math.min(3, Math.max(i0, Math.floor(wdw / 5)));   // 4 step sulle 20 settimane: uno ogni 5 settimane
         if (D !== null) {
           if (D <= 7) i = 3;
-          else if (W < 4 - i0) i = Math.min(3, Math.max(i0, 4 - W));
+          else if (W < 4 - i0) i = Math.min(3, Math.max(i, 4 - W));
         }
-        const adj = i !== i0 ? ` ⚠️ Il tempo è poco: dal risultato sarebbe lo ${POOL_25M_STEPS[i0].shortLabel}.` : '';
+        const adj = (i !== i0 && !coll) ? ` ⚠️ Il tempo è poco: dal risultato sarebbe lo ${POOL_25M_STEPS[i0].shortLabel}.` : '';
         return { text: `Piscina — ${POOL_25M_STEPS[i].shortLabel}. ${gap}.${adj}`, days, act: `openRecommendation('pool',${i})` };
       }
       if (item.key === 'pullups') {
@@ -6281,7 +6369,7 @@ service cloud.firestore {
         }).join('');
         const D = examDaysLeft(b.examDate);
         const dt = b.examDate
-          ? `<div class="font-bold text-rose-300">📅 Prova: ${escapeHtml(examDateText(b.examDate))}${D !== null ? ` • ${Math.floor(D / 7)} sett.` : ''}</div>`
+          ? `<div class="font-bold text-rose-300">📅 Prova: ${escapeHtml(examDateText(b.examDate))}${D !== null ? ` • ${Math.floor(D / 7)} sett.` : ''}${(() => { const pi = athletePathInfo(a, c); return pi && pi.cur !== null ? ` • sett. ${pi.cur}${pi.total ? ' di ' + pi.total : ''}` : ''; })()}</div>`
           : `<div class="text-slate-500">📅 Data prova non inserita</div>`;
         return `<div class="mt-1.5 pt-1.5 border-t border-tactical-700/70 text-[10px] leading-snug space-y-0.5"><div class="font-black text-sky-300 uppercase">🎯 ${escapeHtml(c.name)}</div>${dt}${rows}</div>`;
       }).join('');
@@ -6703,6 +6791,8 @@ service cloud.firestore {
       document.getElementById('ath-name').value = existing ? existing.name : '';
       document.getElementById('ath-gender').value = existing ? existing.gender : 'male';
       document.getElementById('ath-birthdate').value = existing ? (existing.birthdate || '') : '';
+      document.getElementById('ath-startdate').value = existing ? (existing.startDate || '') : '';
+      document.getElementById('ath-trainmode').value = existing ? (existing.trainMode || '') : '';
       document.getElementById('ath-age').value = existing && existing.age ? existing.age : '';
       document.getElementById('ath-level').value = existing ? String(existing.level || 0) : '0';
       document.getElementById('ath-notes').value = existing ? (existing.notes || '') : '';
@@ -6745,6 +6835,8 @@ service cloud.firestore {
         name,
         gender: document.getElementById('ath-gender').value,
         birthdate,
+        startDate: document.getElementById('ath-startdate').value || '',
+        trainMode: document.getElementById('ath-trainmode').value || '',
         age: validAge,
         fcMax,
         level: parseInt(document.getElementById('ath-level').value, 10) || 0,
