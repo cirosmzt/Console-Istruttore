@@ -968,7 +968,7 @@ service cloud.firestore {
         <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
           <div class="font-black text-amber-400 uppercase text-[11px]">🏁 Primo allenamento</div>
           <input type="date" id="ath-startdate" class="w-full min-w-0 bg-tactical-950 border border-tactical-700 rounded-lg px-2 py-2 text-white" />
-          <div class="text-[11px] text-slate-400">Da questa data partono le settimane di lavoro. Se la lasci vuota, uso la data della prima presenza.</div>
+          <div id="ath-startdate-hint" class="text-[11px] text-slate-400">Da questa data partono le settimane di lavoro. Se la lasci vuota, uso la data della prima presenza.</div>
         </div>
         <div class="bg-tactical-950/60 border border-tactical-700 rounded-xl p-2.5 space-y-2">
           <div class="font-black text-amber-400 uppercase text-[11px]">🎂 Data di nascita ed età</div>
@@ -1166,7 +1166,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '8.4';
+    const APP_VERSION = '8.5';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -2813,7 +2813,15 @@ service cloud.firestore {
         events: { ...DEFAULT_CONTESTS[0].events, ...(found.events || {}) }
       };
     }
+    // Data del primo allenamento: se non l'hai scritta tu, e' quella della prima presenza (si aggiorna da sola)
+    function syncAthleteStart(a) {
+      if (a.startDate && !a.startAuto) return;
+      const e = (a.attendance || []).filter(Boolean).sort()[0] || '';
+      if (e) { a.startDate = e; a.startAuto = true; }
+      else if (a.startAuto) { a.startDate = ''; a.startAuto = false; }
+    }
     function migrateAthlete(a) {
+      syncAthleteStart(a);
       if (!a || typeof a !== 'object') return a;
       if (!Array.isArray(a.contestIds) || !a.contestIds.length) a.contestIds = [a.contestId || state.activeContestId || 'vvf'];
       if (!a.byContest || typeof a.byContest !== 'object') {
@@ -3530,7 +3538,7 @@ service cloud.firestore {
       const i = athletePathInfo(a, c); if (!i) return '';
       const p = [];
       if (i.coll) p.push('👥 Allenamento con la classe');
-      if (i.st) p.push(i.coll ? `🏁 Inizio classe: ${formatItalianDate(i.st)}` : `🏁 Primo allenamento: ${formatItalianDate(i.st)}${a.startDate ? '' : ' (dalla prima presenza)'}`);
+      if (i.st) p.push(i.coll ? `🏁 Inizio classe: ${formatItalianDate(i.st)}` : `🏁 Primo allenamento: ${formatItalianDate(i.st)}${a.startAuto ? ' (dalla prima presenza)' : ''}`);
       if (i.cur !== null) p.push(i.total ? `Settimana ${i.cur} di ${i.total}` : `Settimana ${i.cur}`);
       if (i.D !== null) p.push(i.D > 0 ? `Mancano ${i.D} giorni (${i.W} sett.) alla prova` : 'Prova oggi o già passata');
       if (i.st && i.W !== null) p.push(`Settimane di lavoro ancora a disposizione: ${i.W}`);
@@ -6416,6 +6424,7 @@ service cloud.firestore {
       const day = localDateISO(); const cur = new Set(a.attendance || []);
       if (cur.has(day)) cur.delete(day); else cur.add(day);
       a.attendance = [...cur].sort();
+      syncAthleteStart(a);
       saveToStorage(true); renderAthletesTab();
       showToast(cur.has(day) ? '✅ Presente oggi' : 'Presenza di oggi tolta');
       if (cur.has(day)) weekFromAttendance(day);
@@ -6424,6 +6433,7 @@ service cloud.firestore {
       const a = state.athletes.find(x => x.id === id); if (!a) return;
       if (!confirm(`Togliere la presenza del ${formatItalianDate(day)}?`)) return;
       a.attendance = (a.attendance || []).filter(x => x !== day);
+      syncAthleteStart(a);
       saveToStorage(true); renderAthletesTab();
     }
     function athleteAttendanceHtml(a) {
@@ -6465,7 +6475,7 @@ service cloud.firestore {
         const cur = new Set(a.attendance || []);
         const had = cur.has(day);
         if (i.checked) { cur.add(day); n++; } else cur.delete(day);
-        if (had !== i.checked) a.attendance = [...cur].sort();
+        if (had !== i.checked) { a.attendance = [...cur].sort(); syncAthleteStart(a); }
       });
       saveToStorage(true); closeAttendanceModal(); renderAthletesTab();
       showToast(`✅ Presenze del ${formatItalianDate(day)} salvate: ${n} presenti`);
@@ -6792,6 +6802,7 @@ service cloud.firestore {
       document.getElementById('ath-gender').value = existing ? existing.gender : 'male';
       document.getElementById('ath-birthdate').value = existing ? (existing.birthdate || '') : '';
       document.getElementById('ath-startdate').value = existing ? (existing.startDate || '') : '';
+      { const h = document.getElementById('ath-startdate-hint'); if (h) h.textContent = (existing && existing.startAuto) ? '✔ Presa dalla prima presenza. Se la cambi, resta quella che scrivi tu.' : 'Da questa data partono le settimane di lavoro. Se la lasci vuota, uso la data della prima presenza.'; }
       document.getElementById('ath-trainmode').value = existing ? (existing.trainMode || '') : '';
       document.getElementById('ath-age').value = existing && existing.age ? existing.age : '';
       document.getElementById('ath-level').value = existing ? String(existing.level || 0) : '0';
@@ -6836,6 +6847,7 @@ service cloud.firestore {
         gender: document.getElementById('ath-gender').value,
         birthdate,
         startDate: document.getElementById('ath-startdate').value || '',
+        startAuto: !!(editId && (() => { const ex = state.athletes.find(x => x.id === editId); return ex && ex.startAuto && ex.startDate === document.getElementById('ath-startdate').value; })()),
         trainMode: document.getElementById('ath-trainmode').value || '',
         age: validAge,
         fcMax,
@@ -6847,7 +6859,7 @@ service cloud.firestore {
       };
       if (editId) {
         const idx = state.athletes.findIndex(a => a.id === editId);
-        if (idx !== -1) state.athletes[idx] = { ...state.athletes[idx], ...payload };
+        if (idx !== -1) { state.athletes[idx] = { ...state.athletes[idx], ...payload }; syncAthleteStart(state.athletes[idx]); }
       } else {
         const newAth = { id: 'ath_' + Date.now(), ...payload, tests: [] };
         state.athletes.unshift(newAth);
