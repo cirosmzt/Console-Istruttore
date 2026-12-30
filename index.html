@@ -447,6 +447,7 @@ service cloud.firestore {
 
     <!-- TAB 2: SCHEDE & PROGRESSIONE METODOLOGICA -->
     <section id="tab-schede" class="hidden space-y-4">
+      <div class="week-sess-bar"></div>
       <div class="card-tactical p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -805,6 +806,7 @@ service cloud.firestore {
 
     <!-- TAB 5: ALLIEVI & TEST IN ITINERE -->
     <section id="tab-allievi" class="hidden space-y-4">
+      <div class="week-sess-bar"></div>
       <div class="card-tactical p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">🧑‍🎓 Allievi &amp; Registro Test in Itinere</h2>
@@ -862,6 +864,7 @@ service cloud.firestore {
 
     <!-- TAB 6: FORZA E SALTO (TRAZIONI DA ZERO STEP 1–3 + TEST DI SBARRAMENTO, TRAZIONI AVVIATE, PIEGAMENTI E SALTO IN ALTO) -->
     <section id="tab-trazioni" class="hidden space-y-4">
+      <div class="week-sess-bar"></div>
       <div class="card-tactical p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -1154,7 +1157,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.6';
+    const APP_VERSION = '8.1';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -1513,6 +1516,7 @@ service cloud.firestore {
       strengthDiscipline: 'pullups',
       strengthStep: 1,
       strengthWave: {},
+      weekSessions: null,
       pullupBarrierChecks: { step2: false, step3: false, final: false },
       poolStepIndex: 0,
       athletes: [],
@@ -1571,6 +1575,7 @@ service cloud.firestore {
           state.workoutLevel = parsed.workoutLevel || 0;
           state.strengthDiscipline = parsed.strengthDiscipline || 'pullups';
           state.strengthStep = [1, 2, 3].includes(Number(parsed.strengthStep)) ? Number(parsed.strengthStep) : 1;
+          state.weekSessions = (parsed.weekSessions && (parsed.weekSessions.n === 2 || parsed.weekSessions.n === 3)) ? parsed.weekSessions : null;
           state.strengthWave = (parsed.strengthWave && typeof parsed.strengthWave === 'object') ? parsed.strengthWave : {};
           state.pullupBarrierChecks = parsed.pullupBarrierChecks || { step2: false, step3: false, final: false };
           state.poolStepIndex = Number(parsed.poolStepIndex) || 0;
@@ -1632,6 +1637,7 @@ service cloud.firestore {
           strengthDiscipline: state.strengthDiscipline,
           strengthStep: state.strengthStep,
           strengthWave: state.strengthWave,
+          weekSessions: state.weekSessions,
           pullupBarrierChecks: state.pullupBarrierChecks,
           poolStepIndex: state.poolStepIndex,
           selectedAthleteId: state.selectedAthleteId,
@@ -3386,6 +3392,85 @@ service cloud.firestore {
       }
     };
 
+    // ===== Incontri della settimana (2 o 3): li sceglie l'istruttore, l'app adatta le sedute =====
+    function weekStartISO(d = new Date()) {
+      const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd);
+      return localDateISO(x);
+    }
+    function weekNumberOfYear(d = new Date()) {
+      const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn);
+      const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 86400000 + 1) / 7);
+    }
+    function sessCount() { return (state.weekSessions && state.weekSessions.n === 2) ? 2 : 3; }
+    // La "settimana" non e' legata ai giorni del calendario: parte quando la confermi tu e dura 7 giorni (poi l'app chiede di nuovo)
+    function sessConfirmed() {
+      const w = state.weekSessions; if (!w || !w.date) return false;
+      const days = Math.round((new Date(localDateISO() + 'T00:00:00') - new Date(w.date + 'T00:00:00')) / 86400000);
+      return days >= 0 && days < 7;
+    }
+    function setWeekSessions(n, newWeek) {
+      const prev = state.weekSessions || { seq: 0 };
+      if (sessConfirmed() && !newWeek) state.weekSessions = { n, date: prev.date, seq: prev.seq || 1 };
+      else state.weekSessions = { n, date: localDateISO(), seq: (prev.seq || 0) + 1 };
+      saveToStorage(true);
+      renderWeekSessBars();
+      if (typeof renderAthletesTab === 'function') renderAthletesTab();
+      if (typeof renderSchedeTab === 'function') renderSchedeTab();
+      try { renderStrengthProtocolTab(); } catch (e) {}
+      showToast(`📅 Questa settimana: ${n} incontri`);
+    }
+    function startNewWeek() { setWeekSessions(sessCount(), true); }
+    // La settimana parte dal giorno in cui segni la presenza dei ragazzi
+    function weekFromAttendance(day) {
+      if (!day) return;
+      const today = localDateISO();
+      const ago = Math.round((new Date(today + 'T00:00:00') - new Date(day + 'T00:00:00')) / 86400000);
+      if (ago < 0 || ago > 6) return;                       // presenze vecchie inserite a posteriori: non fanno partire niente
+      const w = state.weekSessions;
+      if (w && w.date) {
+        const since = Math.round((new Date(day + 'T00:00:00') - new Date(w.date + 'T00:00:00')) / 86400000);
+        if (since >= 0 && since < 7) return;                // sei gia' dentro la settimana in corso
+      }
+      state.weekSessions = { n: sessCount(), date: day, seq: ((w && w.seq) || 0) + 1 };
+      saveToStorage(true); renderWeekSessBars();
+      askWeekSessions(day);
+    }
+    function askWeekSessions(day) {
+      document.getElementById('week-ask')?.remove();
+      const el = document.createElement('div'); el.id = 'week-ask';
+      el.className = 'fixed inset-0 bg-black/80 z-[70] flex items-center justify-center p-4 no-print';
+      el.innerHTML = `<div class="bg-tactical-900 border border-amber-500/60 rounded-2xl p-5 max-w-sm w-full space-y-3 text-center">
+        <div class="text-lg font-black text-amber-300">📅 Nuova settimana</div>
+        <div class="text-sm text-slate-200">Parte da oggi (${escapeHtml(formatItalianDate(day))}).<br>Quanti incontri fai questa settimana?</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="document.getElementById('week-ask').remove();setWeekSessions(2)" class="btn-press py-3 rounded-xl bg-amber-500 text-tactical-950 font-black text-base">2 incontri</button>
+          <button onclick="document.getElementById('week-ask').remove();setWeekSessions(3)" class="btn-press py-3 rounded-xl bg-amber-500 text-tactical-950 font-black text-base">3 incontri</button>
+        </div>
+        <button onclick="document.getElementById('week-ask').remove()" class="text-xs text-slate-400 underline">Decido dopo (resta ${sessCount()})</button></div>`;
+      document.body.appendChild(el);
+    }
+    function renderWeekSessBars() {
+      const n = sessCount(), ok = sessConfirmed();
+      const btn = (v) => `<button onclick="setWeekSessions(${v})" class="btn-press flex-1 py-2 rounded-xl font-black text-sm border ${n === v ? 'bg-amber-500 text-tactical-950 border-amber-300' : 'bg-tactical-800 text-slate-300 border-tactical-700'}">${v} incontri</button>`;
+      const html = `<div class="card-tactical p-3 ${ok ? 'border-emerald-500/40' : 'border-amber-500'} space-y-2">
+        <div class="text-[11px] font-black uppercase ${ok ? 'text-emerald-300' : 'text-amber-300'}">📅 Incontri di questa settimana ${ok ? '✅' : '— conferma'}</div>
+        <div class="flex gap-2">${btn(2)}${btn(3)}</div>
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400"><span>${ok ? 'Le schede e i lavori consigliati seguono questa scelta.' : 'Segna le presenze: la settimana parte da quel giorno e l\'app ti chiede 2 o 3 incontri. Fino ad allora vale l\'ultima scelta (' + n + ').'}</span>${ok ? '<button onclick="startNewWeek()" class="btn-press shrink-0 px-2.5 py-1.5 rounded-lg bg-tactical-800 border border-tactical-700 text-sky-300 font-black">🔄 Nuova settimana</button>' : ''}</div></div>`;
+      document.querySelectorAll('.week-sess-bar').forEach(el => { el.innerHTML = html; });
+    }
+    // sedute di corsa della settimana: con 2 incontri solo le due dure (Seduta 1 e 3)
+    function gpSessionsOf(arr) { return sessCount() === 2 ? [arr[0], arr[2]] : arr.slice(); }
+    // settimana del percorso (indice nella fase) in base alle settimane che mancano alla prova
+    function gpAutoWeekIdx(n, W) {
+      const pl = GP_WEEK_PLAN[n]; if (!pl || pl.weeks.length < 2 || W === null || W > 20) return 0;
+      return Math.max(0, Math.min(pl.weeks.length - 1, (21 - W) - 1 - 4 * n));
+    }
+    function strengthWeekLine() {
+      const n = sessCount(); if (n === 2) return 'Questa settimana (2 incontri): Seduta A e Seduta B.';
+      const even = ((state.weekSessions && state.weekSessions.seq) || 1) % 2 === 1;
+      return `Questa settimana (3 incontri): ${even ? 'A, B, A' : 'B, A, B'}. La settimana dopo: ${even ? 'B, A, B' : 'A, B, A'}.`;
+    }
+
     // Scaletta della settimana: per ogni fase, quali lavori fare nelle sedute (3 incontri).
     // weeks = lista di settimane (ognuna con 3 sedute); se ha 1 sola voce vale per ogni settimana della fase.
     const GP_WEEK_PLAN = {
@@ -3396,10 +3481,10 @@ service cloud.firestore {
       4: { weeks: [['norvegese', 'facile_20', 'capannelle_400x3'], ['norvegese', 'facile_20', 'capannelle_642'], ['capannelle_400x3', 'facile_20', 'capannelle_642'], ['capannelle_642', 'facile_20', 'test_finale_1200']], first: 17, tip: 'Solo 2 sedute dure a settimana, la seduta di mezzo è corsa facile. Nella sett. 20 la simulazione dei 1200 m è l\'ultima seduta, a gambe fresche.' }
     };
     const GP_SCARICO_PLAN = ['scarico_m4', 'scarico_m3', 'scarico_m2', 'scarico_m1'];
-    function gpPlanLine(n) {
+    function gpPlanLine(n, wi0 = 0) {
       const pl = GP_WEEK_PLAN[n]; if (!pl) return '';
-      const w = pl.weeks[0];
-      return 'Nella settimana alterna: ' + w.map(k => (GP_META[k] || {}).title || k).filter((x, i, arr) => arr.indexOf(x) === i).join(' • ') + '.';
+      const w = gpSessionsOf(pl.weeks[Math.min(wi0, pl.weeks.length - 1)]);
+      return `Questa settimana (${sessCount()} incontri): ` + w.map(k => (GP_META[k] || {}).title || k).filter((x, i, arr) => arr.indexOf(x) === i).join(' • ') + '.';
     }
     function gpPlanWeekIdx(n) { const pl = GP_WEEK_PLAN[n]; const i = (state.planWeek && state.planWeek[n]) || 0; return pl ? Math.min(i, pl.weeks.length - 1) : 0; }
     function setPlanWeek(n, i) { state.planWeek = state.planWeek || {}; state.planWeek[n] = i; renderSchedeTab(); }
@@ -3411,10 +3496,10 @@ service cloud.firestore {
       const multi = pl.weeks.length > 1;
       const cur = gpPlanWeekIdx(n);
       const tabs = multi ? `<div class="flex gap-1.5">${pl.weeks.map((w, wi) => `<button onclick="setPlanWeek(${n},${wi})" class="btn-press flex-1 py-1.5 rounded-lg border font-black ${wi === cur ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-tactical-800 text-slate-300 border-tactical-700'}">S${pl.first + wi}</button>`).join('')}</div>` : '';
-      const blocks = tabs + `<div class="space-y-1.5"><div class="font-black text-sky-300 text-[11px] uppercase">${multi ? 'Settimana ' + (pl.first + cur) : 'Ogni settimana della fase'}</div>${pl.weeks[cur].map(item).join('')}</div>`;
-      return `<div class="space-y-2"><div class="font-black text-emerald-300 uppercase text-[11px]">📅 Scaletta della settimana (3 incontri)</div>
+      const blocks = tabs + `<div class="space-y-1.5"><div class="font-black text-sky-300 text-[11px] uppercase">${multi ? 'Settimana ' + (pl.first + cur) : 'Ogni settimana della fase'}</div>${gpSessionsOf(pl.weeks[cur]).map(item).join('')}</div>`;
+      return `<div class="space-y-2"><div class="font-black text-emerald-300 uppercase text-[11px]">📅 Scaletta della settimana (${sessCount()} incontri)</div>
         <p class="text-slate-300">${escapeHtml(pl.tip)}</p>${blocks}
-        <p class="text-[11px] text-slate-400">Fai anche forza o nuoto nello stesso giorno? Nella corsa tieni solo la seduta leggera. Le sedute dure di corsa e la forza pesante non vanno nello stesso giorno.<br>Hai solo 2 incontri? Fai la Seduta 1 e la Seduta 3 (le due dure), in giorni lontani tra loro (per esempio martedì e venerdì). La corsa facile falla fare da soli, se possono. Con 1 solo incontro, alterna: una volta la Seduta 1, la volta dopo la 2.</p></div>`;
+        <p class="text-[11px] text-slate-400">Fai anche forza o nuoto nello stesso giorno? Nella corsa tieni solo la seduta leggera. Le sedute dure di corsa e la forza pesante non vanno nello stesso giorno.</p></div>`;
     }
     function gpScaricoHtml() {
       const item = (k, i) => { const m = GP_META[k] || {}; return `<div class="flex items-center justify-between gap-2 bg-tactical-950 border border-tactical-700 rounded-xl p-2.5"><div class="min-w-0"><div class="font-black text-slate-200">${escapeHtml(m.title || k)}</div><div class="text-[11px] text-slate-300 font-mono">${escapeHtml(m.struct || '')}</div></div><button onclick="goToTimerProtocol('${k}')" class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-slate-600 text-white font-black">⏱ Timer</button></div>`; };
@@ -3816,6 +3901,7 @@ service cloud.firestore {
         }
       });
       if (tabName === 'timer') { try { renderSwEventSelect(); renderLapsList(); } catch (e) {} }
+      renderWeekSessBars();
       if (tabName === 'prova') renderProvaTab();
       if (tabName === 'allievi') renderAthletesTab();
       else if (tabName === 'schede') renderSchedeTab();
@@ -4121,7 +4207,7 @@ service cloud.firestore {
         its.forEach(it => out.push(`▫️ ${it[0].replace(/\s*\(.*?\)/g, '')}: *${it[1][w.n - 1]}*${it[2] ? ` — recupero ${mmss(it[2])}` : ''}`));
         out.push('');
       });
-      out.push('📅 Con 2 incontri: A e B. Con 3 incontri: A, B, A (la settimana dopo B, A, B).');
+      out.push('📅 ' + strengthWeekLine());
       if (p.legend) out.push(`ℹ️ ${p.legend}`);
       if (/M[÷−-]/.test(out.join(' '))) out.push('🔢 M = il tuo massimo nel test. M÷2 = la metà, M÷3 = un terzo, M−2 = il massimo meno 2.');
       return out.join('\n').trim();
@@ -4288,7 +4374,7 @@ service cloud.firestore {
               <p class="text-slate-300 leading-relaxed"><b class="text-sky-300">Per chi è:</b> ${escapeHtml(p.who)}</p>
               <p class="text-slate-300 leading-relaxed"><b class="text-emerald-300">Obiettivo:</b> ${escapeHtml(p.goal)}</p>
               ${refHtml}
-              <p class="text-emerald-200 bg-tactical-950 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">📅 <b>Nella settimana:</b> con 2 incontri fai Seduta A e Seduta B. Con 3 incontri: A, B, A. La settimana dopo: B, A, B. Così non fai sempre lo stesso lavoro.</p>
+              <p class="text-emerald-200 bg-tactical-950 border border-emerald-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">📅 <b>Nella settimana:</b> ${strengthWeekLine()}</p>
               <p class="text-slate-400 bg-tactical-950 border border-tactical-800 rounded-lg px-2.5 py-1.5 leading-relaxed">📖 <b>Come leggere:</b> «3 × 8» = 3 serie da 8 ripetizioni (una serie = un blocco fatto di fila). «3 × 20"» = 3 volte, ognuna da 20 secondi (appeso o fermo in posizione). Tra una serie e l'altra c'è il recupero (tasto ⏱).<br>🔢 <b>M</b> = il tuo massimo nel test. <b>M−2</b> = il massimo meno 2. <b>M÷2</b> = la metà, <b>M÷3</b> = un terzo (arrotonda per eccesso). Esempio: se M = 10 → M−2 = 8, M÷2 = 5, M÷3 = 4. Se il numero viene 0 o meno, fai almeno 1.<br>🪜 <b>Scala 1-2-3-4</b>: fai 1 ripetizione, pausa di 10–15 secondi, poi 2, pausa, poi 3, pausa, poi 4. Questa è <b>1 scala</b> (10 ripetizioni in tutto). Poi recuperi il tempo scritto (es. 2'00") e ne fai un'altra. «3 scale» = la ripeti 3 volte. Se la 4 è troppo dura, ferma la scala al 3.<br>⏲️ <b>«10 min da 3»</b> (a minuti): per 10 minuti, ogni volta che scatta il minuto fai 3 ripetizioni e riposi fino al minuto dopo. Con «da M÷3» fai un terzo di M a ogni minuto (M = 10 → 4 ripetizioni).</p>
           ${p.legend ? `<p class="text-amber-200 bg-amber-950/30 border border-amber-500/30 rounded-lg px-2.5 py-1.5 leading-relaxed">ℹ️ ${escapeHtml(p.legend)}</p>` : ''}
             </div>
@@ -4983,9 +5069,9 @@ service cloud.firestore {
         const pl = !titleOverride && level <= 4 ? GP_WEEK_PLAN[level] : null;
         if (pl) {
           const wi = gpPlanWeekIdx(level);
-          out.push(`📅 *${pl.weeks.length > 1 ? 'SETTIMANA ' + (pl.first + wi) : 'OGNI SETTIMANA DELLA FASE'}* — 3 sedute (con 2 incontri: Seduta 1 e 3)`);
+          out.push(`📅 *${pl.weeks.length > 1 ? 'SETTIMANA ' + (pl.first + wi) : 'OGNI SETTIMANA DELLA FASE'}* — ${sessCount()} incontri`);
           out.push('');
-          pl.weeks[wi].forEach((k, i) => { out.push(...gpProtoShareLines(k, 'Seduta ' + (i + 1))); out.push(''); });
+          gpSessionsOf(pl.weeks[wi]).forEach((k, i) => { out.push(...gpProtoShareLines(k, 'Seduta ' + (i + 1))); out.push(''); });
         } else ph.keys.forEach((k, i) => { out.push(...gpProtoShareLines(k, i + 1)); out.push(''); });
         out.push(`📐 *Ordine della seduta:* riscaldamento 10' corsa lentissima + 5' mobilità → corsa/intermittente a gambe fresche${level === 1 ? ' → allunghi' : ''} → forza → core → defaticamento 5' camminata + stretching.`);
         out.push(`🔄 Recupero attivo = non ci si ferma (corsa blanda / cammino veloce). 🛑 Recupero passivo = fermi in piedi, senza sedersi.`);
@@ -6071,11 +6157,11 @@ service cloud.firestore {
         let n = n0;
         if (D !== null) {
           if (D <= 7) n = 5;
-          else if (W < (5 - n0) * 4) n = Math.min(4, Math.max(n0, 5 - Math.floor(W / 4)));
+          else if (W < 20) n = Math.min(4, Math.max(n0, Math.floor((20 - W) / 4)));   // settimana del percorso = 20 - W + 1; ogni fase dura 4 settimane
         }
         const ph = GP_PHASES[n];
         const adj = n !== n0 ? ` ⚠️ Il tempo è poco: dal risultato sarebbe la ${GP_PHASES[n0].short}.` : '';
-        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}. ${gpPlanLine(Math.min(n, 4))}${adj}`, days, act: `openRecommendation('run',${n})` };
+        return { text: `${ph.short} (${ph.weeks}) — ${ph.title}. ${gap}. ${gpPlanLine(Math.min(n, 4), gpAutoWeekIdx(Math.min(n, 4), W))}${adj}`, days, act: `openRecommendation('run',${n},${gpAutoWeekIdx(Math.min(n, 4), W)})` };
       }
       if (item.key === 'swim') {
         const q = v / mn;
@@ -6120,7 +6206,7 @@ service cloud.firestore {
         openStrengthProtocol(a1);
         const sc = document.getElementById('trazioni-protocol-content'); if (sc) setTimeout(() => sc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
       } else if (kind === 'run') {
-        gpSetPhaseTab(a1); state.workoutLevel = Math.min(4, a1); saveToStorage(false); switchTab('schede'); renderSchedeTab(); const wc = document.getElementById('workout-content'); if (wc) setTimeout(() => wc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        if (a2 !== undefined) { state.planWeek = state.planWeek || {}; state.planWeek[a1] = a2; } gpSetPhaseTab(a1); state.workoutLevel = Math.min(4, a1); saveToStorage(false); switchTab('schede'); renderSchedeTab(); const wc = document.getElementById('workout-content'); if (wc) setTimeout(() => wc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
       } else if (kind === 'pool') {
         selectPoolStep(a1); switchTab('piscina');
       }
@@ -6244,6 +6330,7 @@ service cloud.firestore {
       a.attendance = [...cur].sort();
       saveToStorage(true); renderAthletesTab();
       showToast(cur.has(day) ? '✅ Presente oggi' : 'Presenza di oggi tolta');
+      if (cur.has(day)) weekFromAttendance(day);
     }
     function removeAttendance(id, day) {
       const a = state.athletes.find(x => x.id === id); if (!a) return;
@@ -6294,6 +6381,7 @@ service cloud.firestore {
       });
       saveToStorage(true); closeAttendanceModal(); renderAthletesTab();
       showToast(`✅ Presenze del ${formatItalianDate(day)} salvate: ${n} presenti`);
+      if (n > 0) weekFromAttendance(day);
     }
 
     // ===== File Word cumulativo (senza librerie: zip + XML scritti a mano) =====
@@ -6474,8 +6562,10 @@ service cloud.firestore {
       if (!el) { showToast('Per questa prova non c\'è ancora un lavoro consigliato', 'warning'); return; }
       el.style.scrollMarginTop = '190px';
       el.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      const old = el.style.boxShadow; el.style.boxShadow = '0 0 0 3px #f59e0b';
-      setTimeout(() => { el.style.boxShadow = old; }, 1600);
+      document.querySelectorAll('[id^="reco-"]').forEach(x => { x.style.boxShadow = ''; });
+      el.style.boxShadow = '0 0 0 3px #f59e0b';
+      clearTimeout(window._recoHlTimer);
+      window._recoHlTimer = setTimeout(() => { el.style.boxShadow = ''; }, 3500);
     }
     function goAthleteList() {
       const el = document.getElementById('athletes-list-container');
