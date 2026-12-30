@@ -1154,7 +1154,7 @@ service cloud.firestore {
 
   <script>
     const APP_AUTHOR = 'Ciro Accennato';
-    const APP_VERSION = '7.5';
+    const APP_VERSION = '7.6';
 
     function buildUnifiedAppIconsAndManifest() {
       try {
@@ -5739,7 +5739,7 @@ service cloud.firestore {
                 const jst = judgeResult(item, sel.gender, rawRes).st;
                 const bad = jst === 'fail';
                 return `
-                  <div class="${bad ? 'bg-rose-950/40 border-2 border-rose-500' : (jst === 'none' ? 'bg-tactical-950 border border-tactical-800' : 'bg-emerald-950/20 border border-emerald-500/60')} rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                  <div onclick="scrollToReco('${c.id}','${item.key}')" title="Vai al lavoro consigliato" class="cursor-pointer btn-press ${bad ? 'bg-rose-950/40 border-2 border-rose-500' : (jst === 'none' ? 'bg-tactical-950 border border-tactical-800' : 'bg-emerald-950/20 border border-emerald-500/60')} rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <div class="font-bold text-slate-200 leading-tight">${escapeHtml(item.label)}</div>
                       ${ref ? `<div class="text-[10px] text-sky-300 font-mono">${escapeHtml(ref)}</div>` : ''}
@@ -6134,7 +6134,7 @@ service cloud.firestore {
           const rec = recommendFor(a, c, item, raw);
           if (!rec) return;
           const st = judgeResult(item, a.gender, raw).st;
-          rows.push(`<div class="bg-tactical-950 border ${st === 'fail' ? 'border-rose-500/60' : 'border-emerald-500/40'} rounded-xl p-2.5 space-y-1.5">
+          rows.push(`<div id="reco-${c.id}-${item.key}" class="bg-tactical-950 border ${st === 'fail' ? 'border-rose-500/60' : 'border-emerald-500/40'} rounded-xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2"><div class="font-bold text-slate-200">${escapeHtml(item.label)}${cs.length > 1 ? ` <span class="text-sky-300 text-[10px]">${escapeHtml(c.name)}</span>` : ''}</div>
             <div class="font-mono font-black ${st === 'fail' ? 'text-rose-300' : 'text-emerald-300'}">${escapeHtml(String(raw))}</div></div>
             <div class="text-slate-300 leading-snug">👉 ${escapeHtml(rec.text)}</div>
@@ -6468,6 +6468,14 @@ service cloud.firestore {
         const el = document.getElementById('athlete-detail-container');
         if (el) { el.style.scrollMarginTop = '190px'; el.scrollIntoView({ block: 'start', behavior: 'auto' }); }
       }
+    }
+    function scrollToReco(cid, key) {
+      const el = document.getElementById('reco-' + cid + '-' + key);
+      if (!el) { showToast('Per questa prova non c\'è ancora un lavoro consigliato', 'warning'); return; }
+      el.style.scrollMarginTop = '190px';
+      el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      const old = el.style.boxShadow; el.style.boxShadow = '0 0 0 3px #f59e0b';
+      setTimeout(() => { el.style.boxShadow = old; }, 1600);
     }
     function goAthleteList() {
       const el = document.getElementById('athletes-list-container');
